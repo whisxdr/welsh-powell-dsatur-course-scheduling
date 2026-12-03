@@ -1,0 +1,243 @@
+{
+  "generated_by": "round3/hash_manifest.py",
+  "git_head": "33750e66890b9ed09b5fe3a06af4bbcaffba9d65",
+  "git_dirty_file_count": 95,
+  "note": "Frozen snapshots v1-v7 are unchanged by this round: only the v6 and v7 manifest files are hashed here, and both still verify through src/verify_claims.py --version v6/v7.",
+  "files": [
+    {
+      "path": "paper/main.tex",
+      "bytes": 56143,
+      "sha256": "651ed2834f2d6d3650f14c0456c21ccfa525323f50dd47e251bf3bdc66e6732e"
+    },
+    {
+      "path": "paper/supplementary.tex",
+      "bytes": 30658,
+      "sha256": "a1fdd2444a6a1ae4a9e22e5bd9b135152ff14abd999560fb188f232d7c4cad65"
+    },
+    {
+      "path": "paper/main.pdf",
+      "bytes": 362614,
+      "sha256": "170755e97155e9b8dc347410558dd9f776549ef27dad0d0172cc1db82197a274"
+    },
+    {
+      "path": "paper/supplementary.pdf",
+      "bytes": 264413,
+      "sha256": "7d4bfacdaf4da3ee9a9d685381178d9a3540d6874dcf83ea5ff91f36d58ca0f9"
+    },
+    {
+      "path": "paper/references.bib",
+      "bytes": 6811,
+      "sha256": "365442fb66cd5ae9e1902dbbeacf9ef9476dc28403d5154314c6456c8c34151d"
+    },
+    {
+      "path": "paper/tables/tab_stats.tex",
+      "bytes": 2070,
+      "sha256": "522f2618cc21acbedb675e3781a6095a6fabdeb65f327ee6d3ad153bebf125e8"
+    },
+    {
+      "path": "paper/tables/tab_relabelcert.tex",
+      "bytes": 1342,
+      "sha256": "9302d1a53b01369ab6954c57ac26ea899c8a266ba75dabccc8106d325531e6e2"
+    },
+    {
+      "path": "paper/tables/tab_relabel.tex",
+      "bytes": 1083,
+      "sha256": "c0953527c4199fbadf30055ccd8819a803a41a1e3dba8ed19d309da8cb356ea6"
+    },
+    {
+      "path": "paper/tables/tab_optimality.tex",
+      "bytes": 1975,
+      "sha256": "e95169b41fc3f95803e42e5e3908ac3ee90678ff0e2f5f603d77fa4b1c3ebaeb"
+    },
+    {
+      "path": "paper/figures/fig_certified_headroom.pdf",
+      "bytes": 18782,
+      "sha256": "a4b6d577140a19f3a93fcb0cddc460c68ca136ed8f1e4dcd50ca97740053e2a2"
+    },
+    {
+      "path": "paper/figures/fig_runtime_growth.pdf",
+      "bytes": 17444,
+      "sha256": "6410ad64e61a41354ca0620c094148bfa32de83f47cbb2092d53f6018ad33372"
+    },
+    {
+      "path": "paper/figures/fig_optimality.pdf",
+      "bytes": 15357,
+      "sha256": "5ec6444ef1e845009fdd91c651e263fe5c4be5c8854fe69eb4898401c6b4bcc5"
+    },
+    {
+      "path": "paper/figures/fig_example.pdf",
+      "bytes": 32571,
+      "sha256": "48cdbd965ba74b461579e84b8cec8c7867710470827d4ced6db7994079d1be50"
+    },
+    {
+      "path": "src/verify_claims.py",
+      "bytes": 19446,
+      "sha256": "0efe0c697a24bb30f1a77abf0ffd5ed029e1c8e8709bbf83a0605704c482129f"
+    },
+    {
+      "path": "src/make_tables.py",
+      "bytes": 29788,
+      "sha256": "02b8084c4d53212af0a4c9509c9f9e278709ecdbd4cadf3e6b93aca704db7902"
+    },
+    {
+      "path": "src/tiebreak_interventions.py",
+      "bytes": 12099,
+      "sha256": "7a11a0fcc00214c7fa0c507db3829675b911e5a7aa360c95de7911f9fdbebfe4"
+    },
+    {
+      "path": "src/exact_coloring.py",
+      "bytes": 6117,
+      "sha256": "cf28848e30123c8ddd1d0017b446b84ee78177569826c8a7795e532f0f6ff292"
+    },
+    {
+      "path": "src/analysis.py",
+      "bytes": 7484,
+      "sha256": "c73d06dd868938da6319a9cd2f0c8cafca09639a6b6d9ace7df3a014e99c370b"
+    },
+    {
+      "path": "src/relabel_robustness.py",
+      "bytes": 22266,
+      "sha256": "c7631d8d90eb6a9675a2c856be9c011780b76ff969595457979cfa9766c4a64e"
+    },
+    {
+      "path": "src/relabel_certification.py",
+      "bytes": 14532,
+      "sha256": "374a9e4f9485b4fc1f917744a9ae32e1bf63844ec04cfa1e5a97e6360c02b9ef"
+    },
+    {
+      "path": "src/freeze_results.py",
+      "bytes": 4982,
+      "sha256": "26c277f65a8e3f4cc739d9a4265881137f99c07da4dcfc010706a329b0440c05"
+    },
+    {
+      "path": "tests/test_exact_coloring.py",
+      "bytes": 5617,
+      "sha256": "1460b9f2d332e01cd84774aaaf69b3b880302916d345352bfbaacab33de8b012"
+    },
+    {
+      "path": "tests/test_tiebreak_interventions.py",
+      "bytes": 3625,
+      "sha256": "c5e7ee1f7b65303d114b0f48f7ebc79814147704002f17c32b047471ff2e76f0"
+    },
+    {
+      "path": "results/frozen/v6/FROZEN_MANIFEST.json",
+      "bytes": 3558,
+      "sha256": "11ba97a1ab88609bdad56218f80f1dfda2db99c1ad3b5e0ce2fdbac3ce1ecc80"
+    },
+    {
+      "path": "results/frozen/v7/FROZEN_MANIFEST.json",
+      "bytes": 3558,
+      "sha256": "f7b42e3ffe5d01105a341b2ccb5e10f13d32831eb5ba2b596172909fea027da2"
+    },
+    {
+      "path": "results/frozen/v7/raw_results.csv",
+      "bytes": 176587,
+      "sha256": "67e559a6a37e282a6e38e829ed5d1db8e44411122f4f0f059e0974105a7c8e3c"
+    },
+    {
+      "path": "results/frozen/v7/key_numbers.json",
+      "bytes": 2707,
+      "sha256": "09b491df2155bca4b00aa3e7f15fbe8335ccd692d281a12bb497c95247633c4a"
+    },
+    {
+      "path": "results/frozen/v7/optimality.csv",
+      "bytes": 45638,
+      "sha256": "f1c328e3b9694cf9a679f59ff13441a44eb9f3369cc5696120cf7c1a9c455ea3"
+    },
+    {
+      "path": "results/frozen/v7/optimality.json",
+      "bytes": 5799,
+      "sha256": "eb0bf14894c3712f074ceed5e9b5b04a379e9aeb9ce659ca9a2ce25ae19e2f02"
+    },
+    {
+      "path": "results/frozen/v7/bound_certification.json",
+      "bytes": 18376,
+      "sha256": "e2902274b44d9448fdc07a2ca0dfef1ded132b16f9f6a237d198c935bcd45dc1"
+    },
+    {
+      "path": "results/frozen/v7/headroom_decomposition.json",
+      "bytes": 2415,
+      "sha256": "cde4d269d8a156d4d7fdddc5b5404a2dbfb19320cfd5e06c3c38b1bf8b1b7fcc"
+    },
+    {
+      "path": "results/frozen/v7/relabel_robustness.json",
+      "bytes": 4389,
+      "sha256": "5c2d6ac298a3f8c50ab8e5232e15bd834348ad9591112be8a1ad4a6771b7c908"
+    },
+    {
+      "path": "results/frozen/v7/relabel_certification.json",
+      "bytes": 30309,
+      "sha256": "3d4489b71d7aabf31dee07a960e56377ce6bea9116b6171264d55c7acbeff482"
+    },
+    {
+      "path": "results/frozen/v7/stat_supplement.json",
+      "bytes": 5898,
+      "sha256": "40b29034c6dd787de9e5e35b8b93d9276fe1e2fc17732a3426173fd83cd57c3d"
+    },
+    {
+      "path": "results/frozen/v7/tiebreak_interventions.json",
+      "bytes": 6005,
+      "sha256": "94a85b28e85b57f62e5945572c01e655b15211d1a10646237a8ff8f6ad7bda5d"
+    },
+    {
+      "path": "results/frozen/v7/environment.json",
+      "bytes": 538,
+      "sha256": "ff3e5e926617a78d0a778522254aa42793ead6bcaf9548e7017338fc47ed1bd7"
+    },
+    {
+      "path": "results/frozen/v7/run_manifest.json",
+      "bytes": 2482,
+      "sha256": "046cdeb52e4aac2e617ca726abb349206ee0708b6431c3737de379c2d687d25b"
+    },
+    {
+      "path": "round3/PROOF_STATUS.csv",
+      "bytes": 35514,
+      "sha256": "02922ff953dacd14cae70dc4deaa23f38462fb5e8c055b06a81e560f3a45a3e7"
+    },
+    {
+      "path": "round3/proof_status_summary.json",
+      "bytes": 4611,
+      "sha256": "34aaed102fdf79e42df426be00c8b8e901a83bae8e3dac89a00cc6e2e248ddb9"
+    },
+    {
+      "path": "round3/CLAIM_LEDGER.csv",
+      "bytes": 4964,
+      "sha256": "e9c04d60d3e0c7c6a0d048b4a60a7296fa6a8af4c7cbc0efb500d819c6b3948c"
+    },
+    {
+      "path": "round3/REMEDIATION_REPORT.md",
+      "bytes": 29576,
+      "sha256": "f1ec5ba095e11e8f0916e18cc6cef8d488539c31c08de4b76885ddcd3666cbc7"
+    },
+    {
+      "path": "round3/RELABEL_PROTOCOLS.md",
+      "bytes": 9664,
+      "sha256": "20ecfddc1e646aeaa999445283aabf17e75c14ac290aac22d3ddaf2db4be34bf"
+    },
+    {
+      "path": "round3/STATISTICAL_ESTIMANDS.md",
+      "bytes": 5986,
+      "sha256": "cd079ca87ec799e768944449e1aea5e8a12c5f612ab713fc4d7c16123c4c961c"
+    },
+    {
+      "path": "round3/REPRODUCE.md",
+      "bytes": 7278,
+      "sha256": "8dd9b020692661d011041a21fbe5025c8ed2c7efc18926de15a5ef00053ec914"
+    },
+    {
+      "path": "round3/pytest.log",
+      "bytes": 878,
+      "sha256": "3688b5b891a384f0c8d09081daada4f12be1d12ea0c0aa7f2524f3d66e6c1eed"
+    },
+    {
+      "path": "round3/verify_v6.log",
+      "bytes": 204,
+      "sha256": "7d609e8222631455c079bf29e953d20d2e6ba1d883066d892fb714232d97e383"
+    },
+    {
+      "path": "round3/verify_v7.log",
+      "bytes": 204,
+      "sha256": "a02d8f5e7d0c4a0a33cb45ae8eb1b6d06bca99fa198278d5e14560de5f9989b0"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+id,claim,location,evidence,status
+C01,690 synthetic + 1 real instances,main.tex abstract/results,key_numbers.json instances_total=690; real_case_study.json,VERIFIED
+C02,DSATUR mean 11.10 vs WP 11.89 (7.17%),main.tex abstract/RQ1,key_numbers.json overall means; verify_claims --version v6,VERIFIED
+C03,Wilcoxon p=4.2e-66 r=-0.95,tab_stats.tex:12,statistics.json overall,VERIFIED
+C04,390 W / 285 T / 15 L,main.tex:546,key_numbers.json,VERIFIED
+C05,runtime ratio 3.09 (range 2.92-3.13),main.tex RQ3,key_numbers.json; tab_runtime.tex,VERIFIED
+C06,11.14->5.49 relative reduction; absolute peaks p=0.5,main.tex RQ2,stat_supplement.json; verify_claims,VERIFIED
+C07,headroom certified A 7.8%/33.95%, B 86.7%/0.80%,main.tex:624,bound_certification.json by_experiment,VERIFIED
+C08,capture ratio 0.12-0.61 median 0.25 over 22 blocks,main.tex:624; supp.tex:186,bound_certification.json by_block: 22 finite ratios; pooled-vs-mean mixing,NEEDS_REWRITE
+C09,headroom decomposition 58% true improvement on A (25.98 vs 25.97),main.tex:648-650,headroom_decomposition.json total_headroom_pct=25.97065 share=0.58009,NEEDS_REWRITE
+C10,448/450 proven; 2 unsolved LB23 UB24,main.tex:713-716,optimality.json; verify_claims,VERIFIED
+C11,real graph 156 courses 1029 edges chi=13 proven,main.tex:734-738,real_dataset.json; real_case_study.json,VERIFIED
+C12,relabel cert B 100->9.0 DS win 91%,main.tex:678-681,relabel_certification.json small_program,VERIFIED
+C13,relabel cert medium 80->82.5 large 80->80,main.tex:674-677,relabel_certification.json,VERIFIED
+C14,A relabel DS win 64.2 vs 64.3,main.tex:706,relabel_certification.json graph-weighted 385/600=64.1667 vs 386/600=64.325; block means 64.15/64.20,NEEDS_REWRITE
+C15,39/90 direction flips (43.3%),main.tex:663,relabel_robustness.json; definition includes original run,VERIFIED
+C16,7 seeds 33-37 alternative definition,main.tex:665; supp.tex:353,exploratory sweep not frozen,UNVERIFIED_EXPLORATORY
+C17,tiebreak cert 100/96.7/51.2/8.2,main.tex:692-694; supp.tex:316-320,tiebreak_interventions.json,VERIFIED
+C18,portfolio 0.514 ms 64.2% saving,main.tex:710,no artifact in v6; component estimate only,UNSUPPORTED
+C19,sqrt(20) SE shrinkage,main.tex:508,design effect 1+19*ICC; claim overstated,NEEDS_REWRITE
+C20,k(c)=1+max c,main.tex:230,graph_model.colors_used() uses |image(c)|; F08,WRONG_DEFINITION
+C21,h fraction vs percent; rho 100 factor,both tex Eq17 / S Eq5,h=(kW-L)/kW in main; supp multiplies 100; rho equation mixes,INCONSISTENT
+C22,sign test B p=0.453 / 0.500 / 1.000,main.tex:618-621; tab_stats,stat_supplement.json exact_sign_tests,NEEDS_REWRITE
+C23,WP greedy == 1967 class-color version verified,main.tex:305,527,test suite checks equivalence test,VERIFIED
+C24,exact solver 120 random graphs brute force,main.tex:530,tests pass 332; exact_coloring post-search bound check,VERIFIED
+C25,332 tests pass; 117 claims checked,main.tex:524; supp.tex:414,in-session pytest+verify_claims,VERIFIED
+C26,run_all.py v4 in reproduction commands,supp.tex:426-427,freeze_results.py --version v4 while text claims v6,NEEDS_REWRITE
+C27,real dataset Zenodo DOI 10.5281/zenodo.17129990 CC BY 4.0 sha256 b1833dc0,README.md; v6 real_dataset.json,dataset metadata,VERIFIED
+C28,Fig1/vector fig readability,figures/*.pdf,vector PDFs exist; review says unreadable one-column,NEEDS_REVIEW
+C29,novelty claims / 19 references unverified,main.tex related,references.bib 19 entries,UNVERIFIED_EXTERNAL
+C30,external validity one institution one snapshot,main.tex limitations,real_case_study.json single graph,VERIFIED

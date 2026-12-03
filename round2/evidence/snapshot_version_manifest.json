@@ -1,0 +1,33 @@
+{
+  "canonical_snapshot": "results/frozen/v7",
+  "canonical_snapshot_directory_digest_sha256": "260cff9d659e17986e67e9f5a92ecae6efb5b6552c763da0f9e0b3b4c49bb392",
+  "verification_only_commands": [
+    "python src/verify_claims.py --version v7",
+    "python src/verify_claims.py --version v6"
+  ],
+  "verification_semantics": "Read-only. Reads only results/frozen/<version>; refuses to run if any SHA-256 digest mismatches. Writes nothing.",
+  "fresh_generation_commands": [
+    "python -m pytest",
+    "python -m ruff check src tests",
+    "python src/benchmark.py --repeats 7",
+    "python src/graph_audit.py",
+    "python src/optimality_study.py",
+    "python src/real_case_study.py",
+    "python src/bound_certification.py",
+    "python src/relabel_robustness.py",
+    "python src/relabel_certification.py",
+    "python src/stat_supplement.py",
+    "python src/tiebreak_interventions.py",
+    "python src/make_tables.py",
+    "python src/visualization.py",
+    "python src/plot_figures.py"
+  ],
+  "snapshot_creation_command": "python src/freeze_results.py --version v8  (next unused; refuses to overwrite v1-v7)",
+  "snapshot_creation_semantics": "Writes a NEW immutable snapshot only; never overwrites an existing version.",
+  "version_relationship": {
+    "v6": "earlier freeze; data files byte-identical to v7 except FROZEN_MANIFEST.json version label/timestamp",
+    "v7": "canonical snapshot cited by the corrected manuscript and read by the verifier",
+    "v1-v5": "preserved unchanged"
+  },
+  "paper_citations": "paper/main.tex and paper/supplementary.tex cite results/frozen/v7 as canonical."
+}

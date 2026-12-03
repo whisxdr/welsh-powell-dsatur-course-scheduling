@@ -32,6 +32,8 @@ Assumptions stated in the manuscript:
 
 from __future__ import annotations
 
+from math import comb
+
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -42,9 +44,23 @@ ALPHA = 0.05
 
 
 def holm_adjust(pvalues: dict[str, float]) -> dict[str, float]:
-    """Holm step-down adjusted p-values, with monotonicity enforced."""
+    """Holm step-down adjusted p-values, with monotonicity enforced.
+
+    Two invariants are asserted rather than assumed, because a violation is
+    always a bug and never a property of the data:
+
+    * an adjusted value never falls below its raw value (``adjusted >= raw``);
+    * adjusted values are monotone in the raw order and never exceed 1.
+
+    ``None`` is rejected here on purpose.  A test that is undefined for want of
+    informative pairs is *not* ``p = 1``; callers must drop it from the family
+    before adjusting (see :func:`holm_family`).
+    """
     if not pvalues:
         return {}
+    for key, value in pvalues.items():
+        if value is None:
+            raise ValueError(f"holm_adjust received an undefined p-value for {key!r}")
     ordered = sorted(pvalues.items(), key=lambda item: item[1])
     total = len(ordered)
     adjusted: dict[str, float] = {}
@@ -53,7 +69,22 @@ def holm_adjust(pvalues: dict[str, float]) -> dict[str, float]:
         candidate = min(1.0, (total - rank) * value)
         running = max(running, candidate)
         adjusted[key] = running
+        assert running >= value, f"Holm adjustment decreased p for {key!r}"
+        assert 0.0 <= running <= 1.0, f"Holm adjustment out of range for {key!r}"
     return adjusted
+
+
+def holm_family(pvalues: dict[str, float | None]) -> dict[str, float | None]:
+    """Holm adjustment over a family that may contain undefined tests.
+
+    Undefined tests (``None``) are excluded from the family size and stay
+    ``None`` in the result.  Excluding them is what keeps the family honest: a
+    test with no informative pairs carries no information and must not enlarge
+    the denominator of the correction.
+    """
+    defined = {key: value for key, value in pvalues.items() if value is not None}
+    adjusted = holm_adjust(defined)
+    return {key: (adjusted[key] if key in adjusted else None) for key in pvalues}
 
 
 def _rank_biserial(differences: np.ndarray) -> float:
@@ -142,6 +173,26 @@ def paired_block(frame: pd.DataFrame, rng: np.random.Generator) -> dict[str, obj
     return block
 
 
+def exact_sign_test(wins: int, losses: int) -> float | None:
+    """Two-sided exact sign test on the non-tied pairs; ``None`` when undefined.
+
+    ``None`` (not ``1.0``) is returned when there is no informative pair: with
+    no data the test has no value, and reporting ``p = 1`` would read as
+    evidence of equivalence.
+    """
+    n = wins + losses
+    if n == 0:
+        return None
+    tail = sum(comb(n, i) for i in range(min(wins, losses) + 1))
+    return min(1.0, 2.0 * tail / 2**n)
+
+
+def _sign_counts(block: pd.DataFrame) -> tuple[int, int]:
+    """Wins and losses for DSATUR on colour count, ties dropped."""
+    difference = block["ds_colors"].astype(int) - block["wp_colors"].astype(int)
+    return int((difference < 0).sum()), int((difference > 0).sum())
+
+
 def paired_analysis(frame: pd.DataFrame) -> dict[str, object]:
     """Full paired analysis: primary outcomes plus Holm-adjusted subgroups."""
     rng = np.random.default_rng(BOOTSTRAP_SEED)
@@ -166,7 +217,15 @@ def paired_analysis(frame: pd.DataFrame) -> dict[str, object]:
     experiment_b = frame[frame["experiment"] == "B"]
     by_scenario: dict[str, object] = {}
     for scenario, group in experiment_b.groupby("scenario"):
-        by_scenario[str(scenario)] = paired_block(group, rng)
+        block = paired_block(group, rng)
+        wins, losses = _sign_counts(group)
+        block["sign_test"] = {
+            "wins": wins,
+            "losses": losses,
+            "usable_pairs": wins + losses,
+            "p_value": exact_sign_test(wins, losses),
+        }
+        by_scenario[str(scenario)] = block
     out["by_scenario"] = by_scenario
 
     by_size: dict[str, object] = {}
@@ -174,13 +233,40 @@ def paired_analysis(frame: pd.DataFrame) -> dict[str, object]:
         by_size[str(int(n))] = paired_block(group, rng)
     out["by_size"] = by_size
 
-    # Holm adjustment within each secondary family (colours only; runtime is
-    # reported descriptively for subgroups).
-    for family in ("by_probability", "by_size", "by_scenario"):
+    # Holm adjustment within each secondary family.  The scenario family is
+    # adjusted over the *sign-test* p-values, because that is the test the
+    # manuscript reports for Experiment B: adjusting the Wilcoxon values while
+    # printing the sign-test values produced the invalid 0.472 next to a raw
+    # 0.500 in an earlier revision.  ``holm_family`` keeps an undefined test
+    # undefined instead of treating it as p = 1.
+    for family in ("by_probability", "by_size"):
         blocks: dict[str, dict] = out[family]  # type: ignore[assignment]
         raw = {key: block["colors_wilcoxon"]["p_value"] for key, block in blocks.items()}
-        adjusted = holm_adjust(raw)
+        adjusted = holm_family(raw)
         for key, block in blocks.items():
             block["colors_wilcoxon"]["holm_adjusted_p"] = adjusted[key]
-            block["colors_wilcoxon"]["significant_holm"] = adjusted[key] < ALPHA
+            block["colors_wilcoxon"]["significant_holm"] = (
+                adjusted[key] is not None and adjusted[key] < ALPHA
+            )
+            block["colors_wilcoxon"]["holm_family"] = family
+            block["colors_wilcoxon"]["holm_family_size"] = sum(
+                1 for value in raw.values() if value is not None
+            )
+
+    scenario_blocks: dict[str, dict] = out["by_scenario"]  # type: ignore[assignment]
+    sign_raw = {key: block["sign_test"]["p_value"] for key, block in scenario_blocks.items()}
+    sign_adjusted = holm_family(sign_raw)
+    for key, block in scenario_blocks.items():
+        block["sign_test"]["holm_adjusted_p"] = sign_adjusted[key]
+        block["sign_test"]["significant_holm"] = (
+            sign_adjusted[key] is not None and sign_adjusted[key] < ALPHA
+        )
+        block["sign_test"]["holm_family"] = "by_scenario_sign"
+        block["sign_test"]["holm_family_size"] = sum(
+            1 for value in sign_raw.values() if value is not None
+        )
+        # The Wilcoxon block for Experiment B is reported as context only.
+        block["colors_wilcoxon"]["holm_adjusted_p"] = None
+        block["colors_wilcoxon"]["significant_holm"] = False
+        block["colors_wilcoxon"]["holm_family"] = None
     return out

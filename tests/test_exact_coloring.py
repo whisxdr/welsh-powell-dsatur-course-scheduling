@@ -134,3 +134,24 @@ def test_uses_best_heuristic_as_upper_bound():
     assert result.proven
     assert result.chromatic_number == wp.num_colors
     assert result.nodes == 0
+
+
+def test_timeout_still_proves_when_bounds_meet():
+    """A cut-short search must still certify chi(G) when the bounds coincide.
+
+    Regression test.  The search can find a colouring better than the heuristic
+    upper bound and then hit the node limit.  If that improved incumbent equals
+    the clique lower bound, the bounds meet and chi(G) is proven even though
+    ``timed_out`` is true.  Checking only before the search missed this case and
+    reported a provable instance as unproven.
+    """
+    from enrollment_generator import SCENARIOS, generate_enrollment_instance
+
+    # This medium-program instance has clique bound 13; the heuristics use 14,
+    # and the search finds a 13-colouring only after the pre-search check.
+    graph = generate_enrollment_instance(SCENARIOS[1], 823880911).graph
+    result = exact_chromatic(graph, time_limit_s=60, node_limit=8_000_000)
+    assert result.lower_bound == 13
+    assert result.upper_bound == 13
+    assert result.chromatic_number == 13
+    assert result.proven is True

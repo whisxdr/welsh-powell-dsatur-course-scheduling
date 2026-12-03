@@ -1,0 +1,40 @@
+{
+  "audit_date": "2026-11-29T10:25:00+07:00",
+  "purpose": "Round-2 Phase A baseline lineage and hash audit; hashes are SHA-256 lowercase hex.",
+  "reviewed_pdfs": [
+    {
+      "path": "C:\\Users\\ASUS\\Downloads\\main(20261129-031359).pdf",
+      "expected_sha256": "515b51a09988945bd1f8bd5e13f2a7917f37b009c4f09a5a2c61685ac80ab3c3",
+      "present": false,
+      "status": "BLOCKED_SOURCE_MISMATCH"
+    },
+    {
+      "path": "C:\\Users\\ASUS\\Downloads\\supplementary(2).pdf",
+      "expected_sha256": "3211d553ae40ca97dd749ec46fe8d035ff9c3222398f1e9e2a484b8fe6bc5445",
+      "present": false,
+      "status": "BLOCKED_SOURCE_MISMATCH"
+    }
+  ],
+  "prompt_file": {
+    "path": "C:\\Users\\ASUS\\Downloads\\strict_round2_review_and_correction_prompt.md",
+    "sha256": "bedf2a69aa8b6b31bd8da0f07ed0a25ed7be5020eb6f0979e32eab9cd3cb7314",
+    "copied_to": "round2/raw_materials/round2_prompt.md"
+  },
+  "repository": {
+    "root": "D:\\.1Kuliah\\Semester 3\\MTK. Diskrit\\project",
+    "head": "33750e66890b9ed09b5fe3a06af4bbcaffba9d65",
+    "working_tree": "dirty (round-1 uncommitted modifications and untracked files)",
+    "note": "Current LaTeX and PDF sources were not proven to be the exact inputs of the two reviewed PDFs."
+  },
+  "frozen_serial_hash": "5a34ef6b7a9401f8f92846309933c6cbdacd18ef873a124a17bbb05d090a8241",
+  "frozen_serial_hash_recipe": "SHA-256 over newline-joined lines 'sha256_two_spaces_filename' for all 24 files in results/frozen/v7, sorted by filename; computed outside the snapshot directory.",
+  "frozen_directory": "results/frozen/v7 (24 files; include FROZEN_MANIFEST.json)",
+  "immutable_prior_snapshots": ["results/frozen/v1", "results/frozen/v2", "results/frozen/v3", "results/frozen/v4", "results/frozen/v5", "results/frozen/v6", "results/frozen/v7"],
+  "environment": {
+    "python": "3.13.15",
+    "pytest": "9.2.0",
+    "pdflatex": "C:\\Users\\ASUS\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\pdflatex.exe",
+    "bibtex": "C:\\Users\\ASUS\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\bibtex.exe"
+  },
+  "disposition": "BLOCKED_SOURCE_MISMATCH: two reviewed PDFs absent; all PDF-level line/page locators come from the review text only; repository corrections are grounded in frozen raw artifacts, not in the missing PDFs."
+}

@@ -1,0 +1,167 @@
+{
+  "generator": {
+    "name": "small_program",
+    "n_courses": 24,
+    "n_students": 90,
+    "n_semesters": 8,
+    "min_courses": 4,
+    "max_courses": 6,
+    "window": 2,
+    "concentration": 0.8
+  },
+  "allowed_edges": 87,
+  "parity_coloring_colors": 6,
+  "graphs": [
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "3fe68b572f1cf451",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 84
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    },
+    {
+      "graph_id": "4ec9597fce0f63e6",
+      "status": "BLOCKED_EDGES_NOT_FROZEN",
+      "m_reported": 87
+    }
+  ],
+  "all_pass": false
+}

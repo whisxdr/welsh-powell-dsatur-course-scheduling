@@ -1,0 +1,187 @@
+{
+  "source_snapshot": "results\\frozen\\v2",
+  "by_probability": {
+    "0.1": {
+      "instances": 150,
+      "mean_absolute_colors_saved": 0.5733333333333334,
+      "median_absolute_colors_saved": 1.0,
+      "mean_relative_reduction_pct": 11.14285714285714,
+      "relative_denominator_instances": 150,
+      "relative_excluded_zero_denominator": 0,
+      "mean_wp_colors": 4.786666666666667,
+      "mean_ds_colors": 4.213333333333333,
+      "dsatur_wins": 82,
+      "ties": 67,
+      "wp_wins": 1
+    },
+    "0.3": {
+      "instances": 150,
+      "mean_absolute_colors_saved": 0.82,
+      "median_absolute_colors_saved": 1.0,
+      "mean_relative_reduction_pct": 8.192041292041294,
+      "relative_denominator_instances": 150,
+      "relative_excluded_zero_denominator": 0,
+      "mean_wp_colors": 8.973333333333333,
+      "mean_ds_colors": 8.153333333333334,
+      "dsatur_wins": 94,
+      "ties": 55,
+      "wp_wins": 1
+    },
+    "0.5": {
+      "instances": 150,
+      "mean_absolute_colors_saved": 1.1533333333333333,
+      "median_absolute_colors_saved": 1.0,
+      "mean_relative_reduction_pct": 8.038299603160285,
+      "relative_denominator_instances": 150,
+      "relative_excluded_zero_denominator": 0,
+      "mean_wp_colors": 13.413333333333334,
+      "mean_ds_colors": 12.26,
+      "dsatur_wins": 109,
+      "ties": 36,
+      "wp_wins": 5
+    },
+    "0.7": {
+      "instances": 150,
+      "mean_absolute_colors_saved": 1.0866666666666667,
+      "median_absolute_colors_saved": 1.0,
+      "mean_relative_reduction_pct": 5.488522405710669,
+      "relative_denominator_instances": 150,
+      "relative_excluded_zero_denominator": 0,
+      "mean_wp_colors": 18.846666666666668,
+      "mean_ds_colors": 17.76,
+      "dsatur_wins": 100,
+      "ties": 44,
+      "wp_wins": 6
+    }
+  },
+  "by_scenario": {
+    "small_program": {
+      "instances": 30,
+      "mean_absolute_colors_saved": 0.0,
+      "median_absolute_colors_saved": 0.0,
+      "mean_relative_reduction_pct": 0.0,
+      "relative_denominator_instances": 30,
+      "relative_excluded_zero_denominator": 0,
+      "mean_wp_colors": 6.0,
+      "mean_ds_colors": 6.0,
+      "dsatur_wins": 0,
+      "ties": 30,
+      "wp_wins": 0
+    },
+    "medium_program": {
+      "instances": 30,
+      "mean_absolute_colors_saved": 0.06666666666666667,
+      "median_absolute_colors_saved": 0.0,
+      "mean_relative_reduction_pct": 0.47619047619047616,
+      "relative_denominator_instances": 30,
+      "relative_excluded_zero_denominator": 0,
+      "mean_wp_colors": 13.4,
+      "mean_ds_colors": 13.333333333333334,
+      "dsatur_wins": 2,
+      "ties": 28,
+      "wp_wins": 0
+    },
+    "large_program": {
+      "instances": 30,
+      "mean_absolute_colors_saved": 0.03333333333333333,
+      "median_absolute_colors_saved": 0.0,
+      "mean_relative_reduction_pct": 0.10911286780851996,
+      "relative_denominator_instances": 30,
+      "relative_excluded_zero_denominator": 0,
+      "mean_wp_colors": 24.033333333333335,
+      "mean_ds_colors": 24.0,
+      "dsatur_wins": 3,
+      "ties": 25,
+      "wp_wins": 2
+    }
+  },
+  "by_family": {
+    "random_experiment_a": {
+      "instances": 600,
+      "mean_absolute_colors_saved": 0.9083333333333333,
+      "median_absolute_colors_saved": 1.0,
+      "mean_relative_reduction_pct": 8.215430110942346,
+      "relative_denominator_instances": 600,
+      "relative_excluded_zero_denominator": 0,
+      "mean_wp_colors": 11.505,
+      "mean_ds_colors": 10.596666666666666,
+      "dsatur_wins": 385,
+      "ties": 202,
+      "wp_wins": 13
+    },
+    "structured_experiment_b": {
+      "instances": 90,
+      "mean_absolute_colors_saved": 0.03333333333333333,
+      "median_absolute_colors_saved": 0.0,
+      "mean_relative_reduction_pct": 0.19510111466633204,
+      "relative_denominator_instances": 90,
+      "relative_excluded_zero_denominator": 0,
+      "mean_wp_colors": 14.477777777777778,
+      "mean_ds_colors": 14.444444444444445,
+      "dsatur_wins": 5,
+      "ties": 83,
+      "wp_wins": 2
+    },
+    "all_synthetic": {
+      "instances": 690,
+      "mean_absolute_colors_saved": 0.7942028985507247,
+      "median_absolute_colors_saved": 1.0,
+      "mean_relative_reduction_pct": 7.1693002418628655,
+      "relative_denominator_instances": 690,
+      "relative_excluded_zero_denominator": 0,
+      "mean_wp_colors": 11.892753623188407,
+      "mean_ds_colors": 11.09855072463768,
+      "dsatur_wins": 390,
+      "ties": 285,
+      "wp_wins": 15
+    }
+  },
+  "reduction_shape": {
+    "relative_monotone_decreasing": true,
+    "absolute_monotone_decreasing": false,
+    "absolute_peak_p": 0.5
+  },
+  "exact_sign_tests": {
+    "experiment_a": {
+      "usable_pairs": 398,
+      "wins": 385,
+      "losses": 13,
+      "p_value": 2.6552776896785495e-96
+    },
+    "experiment_b": {
+      "usable_pairs": 7,
+      "wins": 5,
+      "losses": 2,
+      "p_value": 0.453125
+    },
+    "all_synthetic": {
+      "usable_pairs": 405,
+      "wins": 390,
+      "losses": 15,
+      "p_value": 1.915075125556889e-95
+    },
+    "small_program": {
+      "usable_pairs": 0,
+      "wins": 0,
+      "losses": 0,
+      "p_value": null
+    },
+    "medium_program": {
+      "usable_pairs": 2,
+      "wins": 2,
+      "losses": 0,
+      "p_value": 0.5
+    },
+    "large_program": {
+      "usable_pairs": 5,
+      "wins": 3,
+      "losses": 2,
+      "p_value": 1.0
+    }
+  },
+  "notes": [
+    "Absolute and relative reductions are different quantities; neither supersedes the other and both are reported.",
+    "The sign test ignores ties, so a small number of usable pairs means low power, not evidence that the algorithms are equivalent.",
+    "Subgroup results are exploratory and are not corrected for multiplicity here."
+  ]
+}

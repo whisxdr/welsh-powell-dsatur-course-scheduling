@@ -1,0 +1,168 @@
+{
+  "solver": "src/exact_coloring.py:exact_chromatic",
+  "node_limit": 2000000,
+  "time_limit_s": 60.0,
+  "attempted": 450,
+  "proven": 448,
+  "unresolved": 2,
+  "benchmark_instances": 690,
+  "not_attempted": 240,
+  "proof_reason_counts": {
+    "CLIQUE_MATCH_PRE_SEARCH": 184,
+    "EXHAUSTIVE_INFEASIBILITY": 232,
+    "CLIQUE_MATCH_POST_SEARCH": 32,
+    "UNRESOLVED_NODE_LIMIT": 2
+  },
+  "per_cell": {
+    "A/n20_p0.1": {
+      "attempted": 30,
+      "proven": 30,
+      "unresolved": 0,
+      "CLIQUE_MATCH_PRE_SEARCH": 26,
+      "CLIQUE_MATCH_POST_SEARCH": 1,
+      "EXHAUSTIVE_INFEASIBILITY": 3,
+      "UNRESOLVED_NODE_LIMIT": 0,
+      "UNRESOLVED_TIMEOUT": 0
+    },
+    "A/n20_p0.3": {
+      "attempted": 30,
+      "proven": 30,
+      "unresolved": 0,
+      "CLIQUE_MATCH_PRE_SEARCH": 23,
+      "CLIQUE_MATCH_POST_SEARCH": 4,
+      "EXHAUSTIVE_INFEASIBILITY": 3,
+      "UNRESOLVED_NODE_LIMIT": 0,
+      "UNRESOLVED_TIMEOUT": 0
+    },
+    "A/n20_p0.5": {
+      "attempted": 30,
+      "proven": 30,
+      "unresolved": 0,
+      "CLIQUE_MATCH_PRE_SEARCH": 7,
+      "CLIQUE_MATCH_POST_SEARCH": 3,
+      "EXHAUSTIVE_INFEASIBILITY": 20,
+      "UNRESOLVED_NODE_LIMIT": 0,
+      "UNRESOLVED_TIMEOUT": 0
+    },
+    "A/n20_p0.7": {
+      "attempted": 30,
+      "proven": 30,
+      "unresolved": 0,
+      "CLIQUE_MATCH_PRE_SEARCH": 18,
+      "CLIQUE_MATCH_POST_SEARCH": 1,
+      "EXHAUSTIVE_INFEASIBILITY": 11,
+      "UNRESOLVED_NODE_LIMIT": 0,
+      "UNRESOLVED_TIMEOUT": 0
+    },
+    "A/n40_p0.1": {
+      "attempted": 30,
+      "proven": 30,
+      "unresolved": 0,
+      "CLIQUE_MATCH_PRE_SEARCH": 16,
+      "CLIQUE_MATCH_POST_SEARCH": 6,
+      "EXHAUSTIVE_INFEASIBILITY": 8,
+      "UNRESOLVED_NODE_LIMIT": 0,
+      "UNRESOLVED_TIMEOUT": 0
+    },
+    "A/n40_p0.3": {
+      "attempted": 30,
+      "proven": 30,
+      "unresolved": 0,
+      "CLIQUE_MATCH_PRE_SEARCH": 0,
+      "CLIQUE_MATCH_POST_SEARCH": 4,
+      "EXHAUSTIVE_INFEASIBILITY": 26,
+      "UNRESOLVED_NODE_LIMIT": 0,
+      "UNRESOLVED_TIMEOUT": 0
+    },
+    "A/n40_p0.5": {
+      "attempted": 30,
+      "proven": 30,
+      "unresolved": 0,
+      "CLIQUE_MATCH_PRE_SEARCH": 0,
+      "CLIQUE_MATCH_POST_SEARCH": 1,
+      "EXHAUSTIVE_INFEASIBILITY": 29,
+      "UNRESOLVED_NODE_LIMIT": 0,
+      "UNRESOLVED_TIMEOUT": 0
+    },
+    "A/n40_p0.7": {
+      "attempted": 30,
+      "proven": 30,
+      "unresolved": 0,
+      "CLIQUE_MATCH_PRE_SEARCH": 0,
+      "CLIQUE_MATCH_POST_SEARCH": 0,
+      "EXHAUSTIVE_INFEASIBILITY": 30,
+      "UNRESOLVED_NODE_LIMIT": 0,
+      "UNRESOLVED_TIMEOUT": 0
+    },
+    "A/n60_p0.1": {
+      "attempted": 30,
+      "proven": 30,
+      "unresolved": 0,
+      "CLIQUE_MATCH_PRE_SEARCH": 11,
+      "CLIQUE_MATCH_POST_SEARCH": 1,
+      "EXHAUSTIVE_INFEASIBILITY": 18,
+      "UNRESOLVED_NODE_LIMIT": 0,
+      "UNRESOLVED_TIMEOUT": 0
+    },
+    "A/n60_p0.3": {
+      "attempted": 30,
+      "proven": 30,
+      "unresolved": 0,
+      "CLIQUE_MATCH_PRE_SEARCH": 0,
+      "CLIQUE_MATCH_POST_SEARCH": 0,
+      "EXHAUSTIVE_INFEASIBILITY": 30,
+      "UNRESOLVED_NODE_LIMIT": 0,
+      "UNRESOLVED_TIMEOUT": 0
+    },
+    "A/n60_p0.5": {
+      "attempted": 30,
+      "proven": 30,
+      "unresolved": 0,
+      "CLIQUE_MATCH_PRE_SEARCH": 0,
+      "CLIQUE_MATCH_POST_SEARCH": 0,
+      "EXHAUSTIVE_INFEASIBILITY": 30,
+      "UNRESOLVED_NODE_LIMIT": 0,
+      "UNRESOLVED_TIMEOUT": 0
+    },
+    "A/n80_p0.1": {
+      "attempted": 30,
+      "proven": 30,
+      "unresolved": 0,
+      "CLIQUE_MATCH_PRE_SEARCH": 1,
+      "CLIQUE_MATCH_POST_SEARCH": 8,
+      "EXHAUSTIVE_INFEASIBILITY": 21,
+      "UNRESOLVED_NODE_LIMIT": 0,
+      "UNRESOLVED_TIMEOUT": 0
+    },
+    "B/small_program": {
+      "attempted": 30,
+      "proven": 30,
+      "unresolved": 0,
+      "CLIQUE_MATCH_PRE_SEARCH": 30,
+      "CLIQUE_MATCH_POST_SEARCH": 0,
+      "EXHAUSTIVE_INFEASIBILITY": 0,
+      "UNRESOLVED_NODE_LIMIT": 0,
+      "UNRESOLVED_TIMEOUT": 0
+    },
+    "B/medium_program": {
+      "attempted": 30,
+      "proven": 30,
+      "unresolved": 0,
+      "CLIQUE_MATCH_PRE_SEARCH": 26,
+      "CLIQUE_MATCH_POST_SEARCH": 2,
+      "EXHAUSTIVE_INFEASIBILITY": 2,
+      "UNRESOLVED_NODE_LIMIT": 0,
+      "UNRESOLVED_TIMEOUT": 0
+    },
+    "B/large_program": {
+      "attempted": 30,
+      "proven": 28,
+      "unresolved": 2,
+      "CLIQUE_MATCH_PRE_SEARCH": 26,
+      "CLIQUE_MATCH_POST_SEARCH": 1,
+      "EXHAUSTIVE_INFEASIBILITY": 1,
+      "UNRESOLVED_NODE_LIMIT": 2,
+      "UNRESOLVED_TIMEOUT": 0
+    }
+  }
+}

@@ -1,0 +1,498 @@
+                                                                                                                             1
+
+
+
+
+          Supplementary Material: Welsh–Powell dan
+          DSATUR untuk Penjadwalan Mata Kuliah
+                                           Muhammad Akbar Yurizal Saputra
+
+
+
+Algorithm 1 Welsh–Powell (versi greedy)                                         II. A NALISIS KOMPLEKSITAS
+Require: graf G = (V, E)                                        A. Welsh–Powell
+Ensure: pemetaan warna c : V → N0
+                                                                   Pengurutan memerlukan O(n log n). Pewarnaan memeriksa
+ 1: σ ← urutan V menurun menurut deg(v), seri menaik
+                                                                setiap sisi satu kali dari sisi simpul yang sedang diwarnai,
+    menurut v
+                                                                sehingga total O(n + m) bila himpunan warna terlarang
+ 2: for all v ∈ σ do
+                                                                disimpan sebagai topeng bit dan pewaktu diabaikan. Ruang
+ 3:     F ← { c(u) : u ∈ N (v), c(u) terdefinisi }
+                                                                yang dibutuhkan O(n + m). Dengan demikian biaya totalnya
+ 4:     c(v) ← min{ j ∈ N0 : j ∈/F}
+                                                                O(n log n + m).
+ 5: end for
+ 6: return c
+                                                                B. DSATUR
+                                                                   Implementasi yang diuji memakai lazy binary heap dengan
+Algorithm 2 DSATUR greedy                                       kunci (− sat(v), − deg(v), v). Setiap simpul diwarnai tepat
+Require: graf G = (V, E)                                        sekali dan setiap pewarnaan memeriksa seluruh tetangganya,
+Ensure: pemetaan warna c : V → N0                               sehingga total pemeriksaan O(m). Setiap kali sebuah simpul
+ 1: c(v) ← belum berwarna untuk semua v ∈ V                     diwarnai, derajat saturasi tetangganya yang belum berwarna
+ 2: while ada simpul belum berwarna do                          dapat naik; satu kenaikan didorong ke heap dengan biaya
+ 3:     pilih v belum berwarna dengan sat(v) maksimum;          O(log n). Karena setiap sisi berorientasi dari simpul berwarna
+    seri: deg(v) maksimum; seri: v minimum                      ke simpul belum berwarna menyumbang paling banyak satu
+ 4:     c(v) ← min{ j ∈ N0 : j ∈/ {c(u) : u ∈ N (v)} }          kenaikan, jumlah kenaikan paling banyak m, bukan 2m; batas
+ 5:     for all u ∈ N (v) yang belum berwarna do                aman 2m tetap sah bila setiap sisi dihitung dari kedua arah.
+ 6:         perbarui sat(u)                                     Karena itu waktu totalnya O((n + m) log n) dengan ruang
+ 7:     end for                                                 O(n + m), termasuk entri usang. Analisis ini mengasumsikan
+ 8: end while                                                   topeng bit seluruh warna dapat diuji dalam waktu konstan;
+ 9: return c                                                    tanpa asumsi tersebut faktor ∆(G) atau n/w (dengan w lebar
+                                                                kata mesin) harus dimasukkan. Pada Python, bilangan bulat
+                                                                berlebar sembarang membuat uji topeng bit tidak lagi waktu
+   Abstract—Berkas ini memuat materi pendukung yang             konstan untuk ∆(G) besar, sehingga konstanta sebenarnya
+tidak dimuat pada makalah utama karena keterbatasan             tumbuh seiring ∆(G); analisis di atas adalah batas asimptotik
+ruang. Isinya: pseudokode kedua algoritma, analisis kom-        terhadap model biaya kata mesin, bukan prediksi waktu dind-
+pleksitas lengkap, penurunan rumus ruang tersertifikasi,        ing.
+tabel optimalitas per sel, rincian studi penomoran simpul,         Entri usang muncul karena kunci simpul dapat berubah
+dan catatan reproduksibilitas. Seluruh angka berasal dari
+artefak yang dibekukan pada results/frozen/v8 dan               setelah entri lama dimasukkan. Implementasi lazy tidak meng-
+diperiksa oleh src/verify_claims.py; tabel dihasilkan oleh      hapus entri lama, melainkan memeriksa saat pop apakah
+src/make_tables.py dari artefak itu, sehingga tidak ada         derajat saturasi yang tercatat masih sesuai; bila tidak, entri
+angka yang diketik manual.                                      dibuang. Jumlah entri yang mungkin ada adalah O(n + m),
+                                                                dan setiap entri dibuang paling banyak sekali, sehingga biaya
+                                                                totalnya tetap terbatas.
+                                                                   Sebagai pembanding, implementasi acuan DSATUR yang
+               I. P SEUDOKODE A LGORITMA                        memindai seluruh simpul belum berwarna pada setiap langkah
+                                                                berjalan dari O(n2 + m). Kedua implementasi diujikan dan
+   Kedua algoritma memakai pengenal simpul v sebagai pe-        diwajibkan menghasilkan urutan pemilihan serta pewarnaan
+mecah seri terakhir. Inilah mekanisme yang membuat hasil-       yang identik, sehingga optimisasi struktur data tidak mengubah
+nya bergantung pada penomoran: dua graf isomorfik yang          perilaku algoritma.
+hanya berbeda penomoran dapat menghasilkan jumlah warna
+berbeda, walaupun χ(G) dan ω(G) identik. Pseudokode di          C. Pencarian Eksak
+atas mencatat aturan itu secara eksplisit; pada makalah utama     Pencarian branch-and-bound berurut DSATUR berjalan ek-
+aturan yang sama dinyatakan dalam prosa pada Bagian IV.         sponensial pada kasus terburuk. Cakupan eksak karena itu
+                                                                                                                                   2
+
+
+
+ditentukan secara empiris: sel dimasukkan hanya bila pen-          dari H(G) warna pada instans itu. Untuk bentuk relatifnya,
+carian selesai secara andal dalam batas 60 detik dan batas         k ≥ L memberi
+2.000.000 simpul. Status PROVEN ditetapkan bila dan hanya                        kWP − k   kWP − L
+bila pencarian meninggalkan salah satu dari dua bukti yang                               ≤         = hf (G),                    (5)
+                                                                                  kWP        kWP
+sah, dan keduanya dapat diperoleh sebelum maupun sesudah
+batas tercapai:                                                    dengan penyebut kWP > 0 yang sama pada kedua ruas. Per-
+   1) sertifikat klika: batas bawah klik sama dengan batas atas,   hatikan bahwa ketidaksamaan (5) membandingkan perbaikan
+      yaitu klika berukuran k dan pewarnaan sah dengan k           relatif terhadap basis kWP , bukan terhadap k; interpretasi “h
+      warna sekaligus, sehingga L = χ = k dan pewarnaan            persen lebih baik daripada Welsh–Powell” karena itu tepat,
+      itu diperiksa ulang dengan check_coloring;                   sedangkan interpretasi “h persen dari optimum” tidak.
+   2) bukti ketidakmungkinan: seluruh cabang yang dapat               Kapan H = 0 berarti optimal. Bila H(G) = 0 maka
+      menghasilkan pewarnaan dengan kurang dari k warna            kWP (G) = L(G), dan dari (2) diperoleh L(G) = χ(G) =
+      telah dieksplorasi atau dipangkas secara sah oleh aturan     kWP (G). Jadi H(G) = 0 membuktikan bahwa Welsh–Powell
+      branch-and-bound, tanpa penghentian oleh batas waktu         optimal pada instans itu, dan tidak ada algoritma yang dapat
+      atau batas simpul yang menyisakan cabang tersebut,           memperbaikinya. Sebaliknya H(G) > 0 tidak membuktikan
+      sehingga χ = k walaupun L < k.                               apa pun tentang optimalitas: bisa jadi Welsh–Powell masih
+                                                                   optimal dan L(G) hanya batas bawah yang lemah.
+Pencarian yang berhenti karena batas waktu atau batas simpul
+                                                                      Mengapa h terdefinisi pada semua instans bermasalah.
+tanpa salah satu bukti itu dilaporkan “tidak terbukti” bersama
+                                                                   Berbeda dengan celah optimalitas GH = (kH − χ)/χ, yang
+selang [L, U ] yang tetap sah; penghentian oleh batas tidak
+                                                                   hanya terdefinisi bila χ(G) diketahui, hf hanya memerlukan
+dengan sendirinya berarti tidak terbukti. Dari 450 instans
+                                                                   L(G) dan kWP (G), keduanya dapat dihitung pada setiap graf
+yang dicoba, 448 terbukti: 184 oleh sertifikat klika sebelum
+                                                                   tanpa pencarian eksak. Domainnya ditentukan oleh penyebut,
+pencarian, 32 oleh sertifikat klika sesudah pencarian, dan
+                                                                   dan dua kasus batas harus dibedakan. Graf nol (n = 0,
+232 oleh bukti ketidakmungkinan. Dua sisanya (sel B besar,
+                                                                   m = 0) mempunyai kWP = L = χ = 0; di sana hf
+L = 23, U = 24) berhenti pada batas simpul 2.000.001, bukan
+                                                                   dan ρ sama-sama NA karena pembilang dan penyebutnya
+pada batas waktu, dan keduanya tetap “tidak terbukti” dengan
+                                                                   nol, dan celah optimalitas juga NA. Graf tanpa sisi dengan
+selang yang sah. Rincian per instans, termasuk jenis buktinya,
+                                                                   n ≥ 1 mempunyai kWP = L = χ = 1, karena pencari
+dimuat pada round4/PROOF_STATUS.csv.
+                                                                   klika greedy mengembalikan satu simpul sebagai klika sepele
+                                                                   dan pewarnaan sah dengan satu warna ada; di sana H = 0
+         III. P ENURUNAN RUANG T ERSERTIFIKASI                     sehingga hf = 0 dan h = 0 terdefinisi, sedangkan ρ NA
+   Misalkan L(G) adalah ukuran klik yang ditemukan secara          karena penyebutnya H = 0. Syarat kWP > L karena itu
+greedy pada G. Karena klika berukuran L adalah subgraf             hanya diperlukan oleh ρ (6), bukan oleh h. Seluruh 690
+lengkap, pewarnaan sah apa pun harus memberikan warna              instans sintetis dan instans nyata yang dianalisis memiliki sisi,
+berbeda kepada seluruh anggotanya, sehingga                        sehingga h terdefinisi; celah optimalitas hanya dilaporkan pada
+                                                                   448 instans yang χ(G)-nya terbukti.
+                  L(G) ≤ ω(G) ≤ χ(G).                        (1)      Batas atas, bukan perkiraan. h mengukur ruang yang
+                                                                   mungkin diperbaiki, bukan ruang yang benar-benar diperbaiki
+Untuk setiap algoritma yang menghasilkan k warna berlaku           algoritma mana pun. Nisbah antara keduanya dilaporkan ter-
+k ≥ χ(G), sebab k adalah jumlah warna suatu pewarnaan sah          pisah sebagai
+dan χ adalah minimumnya. Menggabungkan keduanya,
+                                                                             (kWP − kDSATUR )/kWP   kWP − kDSATUR
+                 L(G) ≤ χ(G) ≤ kH (G)                        (2)    ρ(G) =                        =               , (6)
+                                                                                (kWP − L)/kWP          kWP − L
+untuk setiap heuristik H.                                          dan hanya terdefinisi bila kWP > L. Kedua bentuk di atas
+  Ruang absolut yang didefinisikan pada makalah utama              identik dan tidak memuat persen, sehingga ρ adalah nisbah
+adalah                                                             berdimensi satu: ρ = 1 berarti DSATUR mencapai batas
+                 H(G) = kWP (G) − L(G),            (3)             bawah, ρ = 0 berarti kedua algoritma seri, dan ρ < 0 be-
+                                                                   rarti DSATUR memakai lebih banyak warna daripada Welsh–
+dan ruang relatifnya                                               Powell. Karena kDSATUR ≥ L, nilai ρ ≤ 1 selalu berlaku.
+                            kWP (G) − L(G)                         Nisbah ini tidak konstan antarsel; pada 22 blokPA dan B
+                 hf (G) =                  .                 (4)   yang memiliki                                           (kWP −
+                               kWP (G)                                         P penyebut tak-nol, nisbah agregat
+                                                                   kDSATUR )/ (kWP −L) berkisar 0.115–0.605 dengan median
+Bentuk persen yang dipakai pada makalah utama adalah               0.248 (dihitung dari data yang dibekukan). Ringkasan dengan
+h(G) = 100 hf (G); seluruh nisbah pada bagian ini memakai          rentang 0.12–0.61 dan median 0.25 adalah pembulatan dua
+hf sehingga faktor 100 gugur.                                      desimal dari rentang yang sama, bukan estimator kedua;
+  Mengapa H adalah batas atas perbaikan. Ambil algoritma           keduanya tidak dapat diklaim sebagai laju penyerapan tetap.
+apa pun yang menghasilkan k warna. Dari (2), k ≥ L(G),             Dua cara meringkasnya
+                                                                                  P        dilaporkan: rata-rata
+                                                                                                         P       ρ per instans, dan
+sehingga kWP (G) − k ≤ kWP (G) − L(G) = H(G). Jadi tidak           nisbah agregat (kWP −kDSATUR )/ (kWP −L). Keduanya
+ada algoritma yang dapat memperbaiki Welsh–Powell lebih            menjawab pertanyaan berbeda dan nilainya berbeda (0.2628
+                                                                                                                                             3
+
+
+
+berbanding 0.2438 pada Eksperimen A). Nisbah agregat men-                                             TABLE I
+jawab “berapa bagian dari total ruang yang terletak di atas                 PARAMETER LENGKAP PEMBANGKIT PENDAFTARAN . KOLOM konsentrasi
+                                                                            ADALAH PARAMETER D IRICHLET YANG MENGATUR SEBERAPA TIMPANG
+batas bawah klik dapat dijelaskan oleh perbaikan Welsh–                       POPULARITAS MATA KULIAH ; jendela ADALAH BANYAK SEMESTER
+Powell ke DSATUR”; rata-rata per instans memberi bobot                           BERURUTAN YANG BOLEH DIAMBIL SEORANG MAHASISWA .
+sama pada setiap graf. Keduanya adalah ringkasan deskriptif
+dari ruang yang dapat diperbaiki, bukan bukti bahwa ruang                               Parameter               Kecil Menengah Besar
+itu benar-benar diambil oleh algoritma; karena itu keduanya                             Mata kuliah (n)          24         40     60
+                                                                                        Mahasiswa                90        300    900
+disebut “nisbah penjelasan ruang” dan bukan “laju penyerapan                            Semester kurikulum         8          8      8
+algoritma”.                                                                             Beban minimum              4          5      5
+                                                                                        Beban maksimum             6          7      8
+                                                                                        Jendela semester           2          3      4
+IV. C ONTOH K ERJA YANG DAPAT D IVERIFIKASI M ANUAL                                     Konsentrasi Dirichlet    0.8        0.8    0.8
+                                                                                        Ulangan (benih)           30         30     30
+   Contoh kecil ini bukan bagian dari benchmark dan tidak
+boleh dibaca sebagai perkiraan kinerja; tujuannya hanya me-
+nunjukkan bahwa kedua algoritma berperilaku sebagaimana
+didefinisikan pada satu instans yang dapat diperiksa dengan                   2) Mata kuliah i ditetapkan ke semester min(nsem − 1, ⌊i ·
+tangan.                                                                          nsem /n⌋), sehingga blok semester bersifat deterministik
+   Contoh         ini    terdiri    dari     tujuh      mata     kuliah          dan berurutan, dengan ukuran ⌈n/nsem ⌉ atau ⌊n/nsem ⌋;
+dan      lima        mahasiswa,       dibangkitkan       ulang      oleh         untuk ketiga skenario ini bloknya berisi 3, 5, dan 7–8
+src/illustrative_example.py; ia bukan dari                                       mata kuliah. Inilah struktur yang diuji pada Bagian X.
+dataset pendaftaran yang dianalisis. Kelima mahasiswa                         3) Untuk setiap mahasiswa, semester awal a diundi ser-
+mengambil mata kuliah sebagai berikut: S1 : {C1 , C4 },                          agam dari {0, . . . , nsem − w} dengan w lebar jendela;
+S2 : {C2 , C3 }, S3 : {C1 , C5 , C6 }, S4 : {C2 , C6 , C7 },                     kandidat mata kuliah adalah seluruh mata kuliah pada
+dan S5          :      {C5 , C7 }. Dari pendaftaran ini timbul                   semester a sampai a + w − 1.
+sembilan         sisi:    {C1 , C4 }, {C1 , C5 }, {C1 , C6 }, {C2 , C3 },     4) Beban studi k diundi seragam dari {kmin , . . . , kmax }
+{C2 , C6 }, {C2 , C7 }, {C5 , C6 }, {C5 , C7 }, {C6 , C7 }.         Graf         lalu dipotong agar tidak melebihi banyak kandidat.
+memuat segitiga {C5 , C6 , C7 }, sehingga χ(G) ≥ 3. Sebuah                       Mata kuliah dipilih tanpa pengembalian dengan peluang
+pewarnaan tiga warna yang sah (warna untuk C1 , . . . , C7 )                     sebanding bobot popularitas yang dinormalkan dalam
+adalah (2, 3, 1, 1, 3, 1, 2), sehingga χ(G) = 3. Welsh–Powell                    jendela itu.
+menghasilkan (2, 2, 1, 1, 3, 1, 4) dengan empat slot, sedangkan               5) Dua mata kuliah bertetangga jika paling sedikit satu
+DSATUR tiga, (2, 3, 1, 1, 3, 1, 2). Keduanya dapat dicek sisi                    mahasiswa mengambil keduanya.
+demi sisi. Warna di sini ditulis mulai dari 1 agar mudah
+dibaca; di dalam kode warna diindeks mulai dari 0, jadi                        Untuk Eksperimen C, berkas sumbernya adalah
+(2, 3, 1, 1, 3, 1, 2) pada tabel sama dengan (1, 2, 0, 0, 2, 0, 1)          StudentSubjectUnique.csv               dari        repositori
+pada keluaran program. Pergeseran satu itu hanya konvensi                   Zenodo [1] (CC BY 4.0), dengan sidik jari SHA-256
+penyajian dan tidak mengubah banyaknya warna, yaitu 3 dan                   penuh          b1833dc0f3112c254658033dd6cc3f6b
+4.                                                                          858c4ea78a5fd1b163efd7c5fecba829 yang dipatok
+   Perlu dicatat bahwa contoh ini tidak membuktikan keung-                  dan diperiksa ulang saat pemuatan; berkas yang berbeda
+gulan umum DSATUR: satu instans dengan sembilan sisi                        digest ditolak, bukan dipakai. Berkas itu berupa matriks
+tidak memberi informasi tentang distribusi kinerja, dan jus-                kepesertaan biner 975 × 156 tanpa baris tajuk: baris adalah
+tru makalah utama menunjukkan bahwa arah perbandingan                       mahasiswa, kolom adalah mata kuliah, dan sel bernilai 1
+bergantung pada keluarga graf dan pada penomoran simpul.                    bila mahasiswa itu mengambil mata kuliah itu. Sebuah sisi
+                                                                            ditambahkan bila dua kolom bernilai 1 pada baris yang
+                                                                            sama. Jumlah pengambilan (3.129), banyak mahasiswa
+        V. PARAMETER P EMBANGKIT P ENDAFTARAN
+                                                                            (975), banyak mata kuliah (156), dan digest tercatat pada
+   Eksperimen B tidak memberi graf secara langsung; tabel                   results/frozen/v8/real_dataset.json. Berkas
+pendaftaran disimulasikan lebih dahulu lalu graf diturunkan                 itu tidak memuat nama, nomor induk, atau nilai; seluruh data
+melalui definisi sisi pada makalah utama. Parameter yang                    eksperimen lain bersifat sintetis.
+menentukan simulasi dicantumkan di bawah agar pembangk-                        Benih      setiap    instans      diturunkan        determin-
+itan ulang dapat diperiksa terhadap nilai yang ditetapkan;                  istik          dari          (indeks skenario, nkuliah , ulangan)
+daftar ini tidak menggantikan kode dan tidak menjamin angka                 melalui       instance_seed,            yang      menjalankan
+snapshot lama akan muncul kembali (setelah perbaikan aliran                 numpy.random.SeedSequence([a,b,c])                            lalu
+acak, lihat Bagian X).                                                      mengambil satu kata 32-bit pertama dan mereduksinya
+   Prosedur pembangkitan untuk satu instans, dengan benih s:                modulo 231 − 1. Sidik jari graf dihitung sha256 atas
+   1) Bobot popularitas mata kuliah diambil dari                            daftar sisi kanonik yang sudah terurut, yaitu pasangan u-v
+      Dirichlet(α, . . . , α) dengan α = 0.8 dan banyak                     digabung dengan titik koma, dan dipotong menjadi 16 digit
+      komponen n; sebagian mata kuliah menjadi mata kuliah                  heksadesimal pertama; potongan itu dipakai sebagai pengenal
+      layanan berderajat tinggi.                                            baris pada artefak, bukan sebagai bukti kriptografis.
+                                                                                                                                                                  4
+
+
+
+                            TABLE II                                                                         TABLE V
+KOMPOSISI DAN STRUKTUR HIMPUNAN DATA . d(G) ADALAH KEPADATAN                   P ERBANDINGAN BERPASANGAN JUMLAH WARNA PADA E KSPERIMEN B,
+           TERAMATI , C̄ KOEFISIEN KLASTER RATA - RATA .                        BERDASARKAN UJI TANDA EKSAK DUA SISI . n BANYAKNYA PASANGAN
+                                                                               TAK - NOL ; r KESEIMBANGAN TANDA ARAH , r = (n− − n+ )/n DENGAN
+
+     Blok            n         |V |             |E|         d(G)          C̄        n+ BANYAKNYA INSTANS YANG DIMENANGI DSATUR DAN n−
+                                                                                   BANYAKNYA INSTANS YANG DIMENANGI W ELSH –P OWELL ( SERI
+     A (acak)    600        20–100     10–3533        0.053–0.789     0.397     DIBUANG ); INI BUKAN STATISTIK PERINGKAT BERTANDA W ILCOXON ;
+     B, kecil     30            24       84–87        0.304–0.315     0.759        psign UJI TANDA EKSAK ; pHolm PENYESUAIAN H OLM DI DALAM
+     B, menengah  30            40     303–368        0.388–0.472     0.771      KELUARGA INI . K ELUARGA INI EKSPLORATIF. PADA PROGRAM KECIL
+     B, besar     30            60    845–1029        0.477–0.581     0.797       n = 0, SEHINGGA UJI DAN r TIDAK TERDEFINISI (NA) DAN SEL ITU
+     C (nyata)     1           156        1029              0.085     0.649      DIKELUARKAN DARI KELUARGA , BUKAN DIHITUNG SEBAGAI p = 1.
+
+
+                                                                                                Blok              ∆k       Rk         r     n    psign
+                                TABLE III
+ P ERBANDINGAN BERPASANGAN JUMLAH WARNA PADA E KSPERIMEN A.                                     kecil        +0.000 0.00    NA              0   NA
+  ∆k ADALAH RATA - RATA kDSATUR − kWP ; Rk ADALAH RATA - RATA                                   menengah     -0.067 0.48 -1.000             2 0.500
+REDUKSI RELATIF PER GRAF DALAM PERSEN ( BUKAN RASIO RATA - RATA );                              besar        -0.033 0.11 -0.200             5 1.000
+ r KORELASI PERINGKAT- BISERIAL ; pW NILAI -p W ILCOXON DUA SISI ; n
+    BANYAKNYA PASANGAN TAK - NOL . N ILAI -p TERSESUAIKAN H OLM
+     UNTUK KEEMPAT SEL INI ADA PADA TABEL VI. K ELUARGA INI                                                TABLE VI
+              EKSPLORATIF, BUKAN KELUARGA PRIMER .                              N ILAI -p MENTAH DAN TERSESUAIKAN H OLM UNTUK TIGA KELUARGA
+                                                                                  EKSPLORATIF. K ELUARGA A- KEPADATAN MEMUAT EMPAT SEL ( UJI
+                                                                                 W ILCOXON , m = 4); KELUARGA A- UKURAN MEMUAT LIMA SEL ( UJI
+         Blok        ∆k        Rk           r              pW         n        W ILCOXON , m = 5); KELUARGA B MEMUAT TIGA SKENARIO ( UJI TANDA
+         p = 0.1   -0.573    11.14    -0.977      4.4 × 10−18        83             EKSAK , m = 2 KARENA PROGRAM KECIL TIDAK TERDEFINISI ).
+         p = 0.3   -0.820     8.19    -0.985      2.0 × 10−18        95        P ENYESUAIAN DILAKUKAN DI DALAM KELUARGA MASING - MASING DAN
+         p = 0.5   -1.153     8.04    -0.938      5.4 × 10−19       114                        TIDAK PERNAH MELINTASI KELUARGA .
+         p = 0.7   -1.087     5.49    -0.941      7.9 × 10−18       106
+                                                                                           Keluarga      Blok               p mentah              pHolm
+                                                                                           A-d           p = 0.1       4.4 × 10−18        8.8 × 10−18
+                                TABLE IV                                                   A-d           p = 0.3       2.0 × 10−18        6.0 × 10−18
+ P ERBANDINGAN BERPASANGAN JUMLAH WARNA MENURUT UKURAN                                     A-d           p = 0.5       5.4 × 10−19        2.2 × 10−18
+GRAF (|V |) PADA E KSPERIMEN A, 120 INSTANS PER SEL . KOLOM SAMA
+                                                                                           A-d           p = 0.7       7.9 × 10−18        8.8 × 10−18
+     DENGAN TABEL III. K ELUARGA LIMA SEL UKURAN INI JUGA
+ EKSPLORATIF, DAN NILAI -p TERSESUAIKAN H OLM - NYA ( KELUARGA                             A-s           |V | = 20      6.8 × 10−7         6.8 × 10−7
+m = 5) ADA PADA TABEL VI, DIHITUNG DI DALAM KELUARGA INI SAJA .                            A-s           |V | = 40     4.4 × 10−13        8.7 × 10−13
+                                                                                           A-s           |V | = 60     1.6 × 10−17        6.3 × 10−17
+            |V |   ∆k        Rk         r                pW      n                         A-s           |V | = 80     6.8 × 10−16        2.0 × 10−15
+                                                                                           A-s           |V | = 100    1.2 × 10−18        6.0 × 10−18
+            20  -0.317       5.23 -0.794         6.8 × 10−7      43
+            40  -0.633       7.90 -0.886 4.4 × 10−13             75                        B             kecil                      NA                NA
+            60  -1.083      10.34 -0.986 1.6 × 10−17             92                        B             menengah                 0.500             1.000
+            80  -1.175       9.00 -0.969 6.8 × 10−16             88                        B             besar                    1.000             1.000
+            100 -1.333       8.61 -0.988 1.2 × 10−18            100
+                                                                                                            TABLE VII
+                                                                                R ATA - RATA JUMLAH WARNA ( SLOT WAKTU ) PADA E KSPERIMEN A, 30
+                                                                                 INSTANS PER SEL . S ETIAP SEL BERISI W ELSH –P OWELL / DSATUR.
+    VI. KOMPOSISI DAN S TRUKTUR H IMPUNAN DATA
+                                                                                   |V |        p = 0.1          p = 0.3           p = 0.5           p = 0.7
+  VII. H ASIL PER S EL : J UMLAH WARNA , WAKTU , DAN
+                        S TATISTIK                                                 20      2.93 / 2.73       4.43 / 4.23          6.47 / 6.03     8.60 / 8.17
+                                                                                   40      4.03 / 3.57       7.07 / 6.53         10.33 / 9.47    14.00 / 13.33
+   Tiga tabel berikut memuat rincian per sel. Tabel III memuat                     60      4.90 / 4.13       9.20 / 8.23        13.77 / 12.47    19.23 / 17.93
+                                                                                   80      5.63 / 4.97      11.23 / 9.90        16.63 / 15.23    23.83 / 22.53
+perbandingan berpasangan jumlah warna pada Eksperimen A                            100     6.43 / 5.67     12.93 / 11.87        19.87 / 18.10    28.57 / 26.83
+menurut kepadatan sisi, Tabel IV menurut ukuran graf, dan
+Tabel V menurut skenario pada Eksperimen B. Ketiganya
+                                                                                                           TABLE VIII
+keluarga eksploratif; nilai-p mentah dan tersesuaikan Holm                     WAKTU EKSEKUSI MEDIAN ( MS ) PADA E KSPERIMEN A, 30 INSTANS PER
+untuk ketiga keluarga dikumpulkan pada Tabel VI. Pada                           SEL , DARI MEDIAN TUJUH PENGUKURAN BERULANG PER INSTANS .
+Eksperimen B uji yang dilaporkan adalah uji tanda eksak,                                 S ETIAP SEL BERISI W ELSH –P OWELL / DSATUR.
+bukan Wilcoxon, karena banyaknya pasangan tak-nol hanya
+                                                                                  |V |         p = 0.1           p = 0.3           p = 0.5           p = 0.7
+0, 2, dan 5 pada ketiga skenario; Wilcoxon pada kelompok itu
+                                                                                  20      0.018 / 0.042     0.029 / 0.078        0.041 / 0.121    0.052 / 0.167
+dilaporkan hanya sebagai keterangan.                                              40      0.048 / 0.129     0.092 / 0.279        0.136 / 0.421    0.190 / 0.605
+                                                                                  60      0.091 / 0.265     0.182 / 0.571        0.295 / 0.908    0.676 / 2.101
+                                                                                  80      0.235 / 0.693     0.512 / 1.560        0.833 / 2.494    1.173 / 3.640
+      VIII. RUANG T ERSERTIFIKASI PER K ELUARGA                                   100     0.334 / 1.015     0.786 / 2.385        1.297 / 3.829    1.829 / 5.588
+
+                   IX. O PTIMALITAS PER S EL
+   Tabel berikut memuat versi per sel yang lengkap. Setiap sel                           X. I NTERVENSI P EMECAH S ERI T ERKENDALI
+berisi GWP /GDSATUR dalam persen; tanda – berarti sel itu                         Studi penomoran acak pada Bagian XI menghancurkan
+di luar cakupan pencarian eksak.                                               seluruh struktur yang bergantung pada nomor sekaligus,
+                                                                                                                                  5
+
+
+
+                           TABLE IX                               kebetulan hampir sama adalah proporsi sertifikat agregatnya
+      RUANG PERBAIKAN YANG TERSERTIFIKASI . KOLOM KETIGA          (57.1% berbanding 57.2%), bukan undiannya; kesamaan itu
+    MENGHITUNG INSTANS DENGAN kWP = L, YAITU INSTANS YANG
+   OPTIMALITASNYA TERBUKTI OLEH BATAS BAWAH KLIK L. KOLOM         hanya deskriptif dan tidak dipakai sebagai bukti bahwa kedua
+ KEEMPAT ADALAH RATA - RATA SISA RUANG RELATIF (kWP − L)/kWP      modul setara.
+PER KELOMPOK . KOLOM KELIMA ADALAH RATA - RATA REDUKSI RELATIF
+            P WARNA TERHADAP W ELSH –P OWELL ,
+R̄ = 100 n−1 i (kWP,i − kDS,i )/kWP,i , BUKAN NISBAH PENJELASAN            XI. R INCIAN S TUDI P ENOMORAN S IMPUL
+        RUANG ρ DAN BUKAN LAJU PENYERAPAN ALGORITMA .
+                                                                  A. Dua Definisi Perubahan Arah
+       Keluarga           n     kWP = L      Ruang (%)   R̄ (%)      Pada makalah utama dilaporkan bahwa arah perbandingan
+       A (acak)          600     47 (7.8%)       33.95     8.22   berubah pada 39 dari 90 graf (43.3%). Definisi yang dipakai
+       B (pendaftaran)    90    78 (86.7%)        0.80     0.20   adalah: tanda kDSATUR − kWP tidak konstan bila jalankan asli
+       C (nyata)           1    1 (100.0%)        0.00     0.00   ikut diperhitungkan bersama R = 20 penomoran acak. Definisi
+       Total             691   126 (18.2%)       29.59     7.16   alternatif yang hanya melihat ke-20 penomoran acak bergan-
+                                                                  tung pada benih permutasi. Sweep tujuh benih menghasilkan
+                                                                  kisaran 33–37 dari 90 graf, tetapi sweep itu tidak dibekukan
+sehingga ia tidak dapat mengidentifikasi mekanisme mana           sebagai artefak dan tidak dapat diverifikasi dari snapshot;
+yang menentukan. Bagian ini memisahkannya dengan lima             karena itu kisaran tersebut tidak dipakai sebagai bukti stabili-
+protokol yang hanya mengubah pemetaan mata kuliah ke              tas. Definisi pertama dipilih karena klaim makalah adalah ten-
+nomor simpul; topologi dan barisan derajat tidak pernah           tang hasil protokol asli: jalankan asli bersifat tetap, sehingga
+disentuh. Pemetaan semester(i) = ⌊i · nsem /n⌋ adalah             variasi hanya berasal dari 20 penomoran yang dibangkitkan,
+blok berurutan dengan ukuran ⌈n/nsem ⌉ atau ⌊n/nsem ⌋,            bukan dari perbandingan yang ikut berubah.
+bukan blok dengan ukuran sama; tiap skenario memuat
+30 graf dan tiap protokol teracak memakai 20 undian               B. Mengapa      Tingkat   Pensertifikatan   Bergantung     pada
+dengan benih 20240517. Rata-rata dihitung per graf,               Penomoran
+lalu disamakan bobotnya lintas graf. Aliran acak tiap
+                                                                     Setiap sertifikat individual sah di bawah penomoran apa
+protokol dibenihkan dari instance_seed(20240517,
+                                                                  pun: klika berukuran L membuktikan χ(G) ≥ L terlepas
+benih_graf, id_protokol) dengan id_protokol
+                                                                  dari nama simpul. Yang bergantung pada penomoran adalah
+∈ {1, 2, 3} untuk acak-di-dalam-semester, acak-blok, dan
+                                                                  tingkat terbuktinya kWP = L, karena kedua sisi kesamaan
+acak-penuh; ketiga id itu konstanta eksplisit, bukan ni-
+                                                                  itu bergerak. kWP bergantung pada urutan pemecah seri, dan
+lai hash() Python yang bergantung pada proses. Dengan
+                                                                  L(G) berasal dari pencarian greedy yang mulai dari simpul
+demikian satu protokol menghasilkan undian yang sama pada
+                                                                  0 dan naik, sehingga klika yang ditemukan dapat berbeda
+setiap jalankan dan setiap mesin, dan pemetaan yang dipakai
+                                                                  antarpenomoran. Pada seluruh 90 graf Eksperimen B, nilai
+dapat direproduksi dari benih yang tercatat.
+                                                                  L(G) yang ditemukan tidak berubah antarpenomoran (0 dari
+   Hasilnya menolak hipotesis awal. Hipotesis yang diuji
+                                                                  90 graf), sehingga seluruh variasi berasal dari kWP .
+adalah bahwa pemecah seri berbasis nomor terkecil membuat
+urutan Welsh–Powell selaras dengan struktur semester. Bila
+itu benar, mengacak nomor di dalam setiap semester seharus-       C. Artefak pada Program Kecil
+nya menghancurkan keselarasan itu. Yang terjadi sebaliknya:          Pembangkit pendaftaran menomori mata kuliah secara beru-
+pensertifikatan tetap 100.0% pada program kecil, dan 96.7%        rutan dalam blok semester yang berurutan. Ukuran blok diten-
+ketika urutan dibalik sepenuhnya. Yang menjatuhkan hasil          tukan oleh semester(i) = min(nsem − 1, ⌊i · nsem /nkuliah ⌋),
+adalah mengacak blok semester (52.3%) dan mengacak seluruh        sehingga blok berisi ⌈nkuliah /nsem ⌉ atau ⌊nkuliah /nsem ⌋
+nomor (8.8%).                                                     kursus. Untuk konfigurasi yang benar-benar dipakai pem-
+   Karena itu data yang ada mendukung penjelasan tentatif         bangkit, ukurannya adalah 3, 3, 3, 3, 3, 3, 3, 3 pada program ke-
+berikut: arah hasil terkait dengan urutan blok semester, bukan    cil (24/8), 5, 5, 5, 5, 5, 5, 5, 5 pada program menengah (40/8),
+kedekatan nomor, meski satu mekanisme internal belum di-          dan 8, 7, 8, 7, 8, 7, 8, 7 pada program besar (60/8). Program
+isolasi secara definitif. Jendela semester membuat mata kuliah    besar karena itu memuat dua ukuran blok yang berselang-
+dari blok berurutan saling bertetangga, sehingga urutan derajat   seling, bukan blok 7–8 kursus yang seragam, dan program
+Welsh–Powell cenderung mengikuti urutan blok selama blok          kecil tidak pernah memuat blok 7–8 kursus. Mahasiswa
+itu sendiri terurut; efek mengacak di dalam blok tidak teramati   mengambil mata kuliah dalam jendela W semester. Akibatnya
+pada intervensi ini. Intervensi ini karena itu memperbaiki        nomor yang berdekatan cenderung menjadi tetangga. Welsh–
+hipotesis di atas, bukan mengonfirmasinya; ini contoh kasus di    Powell memecah seri dengan nomor terkecil, sehingga uru-
+mana uji yang dirancang untuk mengonfirmasi justru menolak        tannya kebetulan selaras dengan struktur semester. Penjelasan
+hipotesis yang diuji.                                             struktural yang konsisten dengan data: 30 graf pendaftaran
+   Protokol acak penuh menghasilkan angka agregat 57.1%           kecil mempunyai |V | = 24 (delapan blok semester berisi
+yang hampir sama dengan studi penomoran simpul (57.2%).           tiga mata kuliah), |E| antara 84 dan 87 dari maksimum
+Kedua angka itu dihitung oleh modul yang berbeda dengan           8 32 + 7 · 9 = 87, dan derajat maksimum 8. Pada graf ideal,
+aliran acak yang berbeda pula: benih alirannya tidak sama,        gabungan dua blok bersebelahan membentuk klika berukuran
+dan himpunan 20 permutasi yang dipakai tidak beririsan. Yang      6, dengan tujuh jendela sedemikian. Satu sisi yang hilang
+                                                                                                                                      6
+
+
+
+                                                               TABLE X
+C ELAH OPTIMALITAS PADA INSTANS YANG χ(G)- NYA TERBUKTI . S ETIAP SEL BERISI GWP /GDS DALAM PERSEN DIIKUTI (nTERBUKTI /nDICOBA ), YAITU
+CACAH INSTANS YANG χ(G)- NYA TERBUKTI DIBAGI CACAH INSTANS YANG DICOBA ; TANDA – BERARTI SEL ITU DI LUAR CAKUPAN PENCARIAN EKSAK .
+   N ILAI CELAH DIRATA - RATAKAN HANYA ATAS INSTANS YANG TERBUKTI , SEHINGGA PENYEBUT SETIAP RATA - RATA ADALAH nTERBUKTI . DARI 450
+ INSTANS YANG DICOBA , 448 TERBUKTI ; DUA INSTANS PADA PROGRAM BESAR TIDAK , KEDUANYA BERHENTI PADA BATAS SIMPUL 2.000.001 DENGAN
+  L = 23 DAN U = 24. R EKAPITULASI STATUS : 360 INSTANS A DAN 90 INSTANS B DICOBA ; 448 TERBUKTI (216 OLEH SERTIFIKAT KLIKA , 232 OLEH
+                  BUKTI KETIDAKMUNGKINAN ); 2 BELUM TERBUKTI ; 240 INSTANS A DI LUAR CAKUPAN KARENA TIDAK DICOBA .
+
+
+                                          p = 0.1               p = 0.3               p = 0.5             p = 0.7
+                          Eksperimen A (acak)
+                          |V | = 20 10.56/1.11 (30/30)  9.17/4.17 (30/30)   11.37/3.56 (30/30)  7.53/1.73 (30/30)
+                          |V | = 40 23.33/7.50 (30/30) 20.78/11.67 (30/30) 25.19/14.58 (30/30) 17.75/12.21 (30/30)
+                          |V | = 60 22.50/3.33 (30/30) 30.89/17.14 (30/30) 28.09/15.91 (30/30)          –
+                          |V | = 80 26.33/11.67 (30/30)         –                    –                  –
+                          Eksperimen B (pendaftaran)
+                          kecil                                     0.00/0.00 (30/30)
+                          menengah                                  1.01/0.49 (30/30)
+                          besar                                     0.45/0.47 (28/30)
+                          Total                                    15.73/7.06 (448/450)
+
+
+                                                               TABLE XI
+ T INGKAT PENSERTIFIKATAN (kWP = L) PADA 90 GRAF PENDAFTARAN DI BAWAH LIMA PROTOKOL PENOMORAN , PER SKENARIO DAN TOTAL , DALAM
+    PERSEN . T IAP SKENARIO MEMUAT 30 GRAF. S ELANG KEPERCAYAAN 95% BERASAL DARI bootstrap YANG MERESAMPEL GRAF, DENGAN 10.000
+RESAMPEL ; LEBAR SELANG PADA SEL 30 GRAF KARENA ITU MENCERMINKAN KETIDAKPASTIAN GRAF, BUKAN KETIDAKPASTIAN UNDIAN PENOMORAN .
+S ELANG YANG RUNTUH MENJADI SATU TITIK BERARTI KE -30 GRAF PADA SEL ITU TERSERTIFIKASI PADA SETIAP UNDIAN , SEHINGGA SETIAP RESAMPEL
+                    MEMBERI NILAI YANG SAMA ; SELANG ITU TIDAK BOLEH DIBACA SEBAGAI KETEPATAN YANG TAK TERHINGGA .
+
+
+                                               Program kecil       Program menengah       Program besar        Total
+                      Protokol                %        CI 95%       %      CI 95%         %     CI 95%     %        CI 95%
+                      Menaik (asli)       100.0 100.0–100.0 80.0          63.3–93.3       80.0 63.3–93.3 86.7 78.9–93.3
+                      Menurun             96.7  90.0–100.0 83.3           70.0–96.7       80.0 63.3–93.3 86.7 78.9–93.3
+                      Acak dalam semester 100.0 100.0–100.0 79.8          65.0–92.3       81.7 67.3–93.7 87.2 80.3–93.3
+                      Acak antarsemester   52.3  48.7–55.8  81.3          66.7–93.3       78.2 63.0–91.5 70.6 63.4–77.6
+                      Acak penuh           8.8   6.3–11.8   83.3          69.8–94.5       79.2 64.7–91.8 57.1 47.6–66.5
+
+
+
+merusak paling banyak dua jendela (sisi internal blok tengah              ekuivalensi. Penjelasan bahwa hubungan nomor dan struktur
+muncul di dua jendela), sehingga dengan paling banyak tiga                melemah pada 40–60 mata kuliah adalah hipotesis yang kon-
+sisi hilang paling sedikit 7 − 2 · 3 = 1 jendela tetap utuh dan           sisten dengan data, bukan mekanisme yang diuji tersendiri.
+ω(G) ≥ 6. Pewarnaan sah dengan enam warna (blok ganjil
+warna 1,2,3 dan blok genap 4,5,6) memberikan χ(G) ≤ 6,
+jadi χ(G) = 6 pada seluruh 30 graf (Tabel X). Ini penjelasan
+                                                                                          XII. C ATATAN R EPRODUKSIBILITAS
+yang konsisten, bukan pembuktian mekanisme unik: intervensi
+mengubah arah hasil, tetapi tidak mengisolasi satu mekanisme
+internal.                                                                 A. Artefak yang Dibekukan
+   Pada 30 graf program kecil, Welsh–Powell mencapai batas                   Seluruh angka pada makalah dan berkas ini berasal
+bawah klik pada seluruh 30 graf dengan penomoran asli,                    dari results/frozen/v8/, snapshot beku kanonik
+dan hanya pada 9.0% pengamatan di bawah penomoran acak                    yang dibaca oleh verify_claims.py. Snapshot
+(selang kepercayaan bootstrap graf 95%: 6.7–11.5%). Ke-                   v8 dibuat pada putaran revisi ini karena dua artefak
+dua angka tidak sejenis: 100% adalah proporsi graf pada                   berubah isinya, bukan karena pengukuran diulang:
+satu penomoran, sedangkan 9.0% adalah rata-rata proporsi                  statistics.json kini menyesuaikan Holm pada
+penomoran tersertifikasi per graf. Tidak satu pun dari 30 graf            keluarga uji tanda yang benar-benar dilaporkan untuk
+itu tersertifikasi pada keseluruhan 20 penomoran acaknya, dan             Eksperimen B, dan tiebreak_interventions.* kini
+pada 5 graf bahkan tidak ada satu pun penomoran acak yang                 dihasilkan oleh modul yang aliran acaknya deterministik.
+tersertifikasi. DSATUR memenangi 91.0% penomoran acak                     Kesembilan belas artefak lain byte-identik dengan v7.
+pada skenario itu (88.5–93.3%). Keselarasan antara nomor                  Snapshot v7 dan v6 dipertahankan tanpa perubahan dan
+dan struktur itulah yang hilang ketika nomor diacak, bukan                tetap dapat diperiksa; keduanya berkas datanya byte-identik
+struktur grafnya; mekanisme itu penjelasan yang konsisten                 kecuali manifest versi. Snapshot v1–v5 juga dipertahankan.
+dengan data, bukan hasil uji tersendiri.                                  src/verify_claims.py membaca satu snapshot yang
+  Pada program menengah dan besar, efeknya jauh lebih                     ditunjuk secara eksplisit dan menolak berjalan bila digest
+kecil: tingkat pensertifikatan 80.0% menjadi 82.5% dan 80.0%              SHA-256 tidak cocok. Menjalankan ulang benchmark tidak
+menjadi 80.0%; angka ini deskriptif dan bukan hasil uji                   dapat mengubah angka yang diperiksa tanpa terdeteksi.
+                                                                                                                                            7
+
+
+
+B. Lingkungan Perangkat Keras dan Pustaka                          untuk satu graf dibenihkan dari benih pembangkit instans itu
+   Seluruh eksperimen dijalankan pada Windows 11 (ARM64,           sendiri, bukan dari posisinya dalam satu jalankan, sehingga
+Qualcomm Snapdragon, 8 inti logis) dengan Python 3.13.15,          jalankan yang hanya memuat Eksperimen B dan jalankan yang
+NumPy 2.5.3, pandas 3.1.0, NetworkX 3.6.1, SciPy 1.18.1,           memuat A+B menghasilkan baris yang identik untuk setiap
+dan Matplotlib 3.11.2. Versi pustaka dan identitas prosesor        graf B.
+direkam otomatis ke results/environment.json. Net-                    Satu-satunya besaran yang tidak dapat direproduksi persis
+workX hanya dipakai untuk audit struktur dan validasi silang;      adalah waktu eksekusi; itu sebabnya seluruh klaim tentang
+kedua algoritma yang dievaluasi diimplementasikan secara           waktu dibaca dari snapshot yang dibekukan, dan pola pertum-
+independen.                                                        buhan asimtotik dilaporkan sebagai pengganti nilai milidetik
+   Keluarga graf uji yang dipakai untuk memvalidasi imple-         absolut.
+mentasi dan pencari eksak meliputi graf kosong, satu simpul,          Satu catatan jujur tentang intervensi pemecah seri: versi
+tanpa sisi, lengkap, lintasan, siklus ganjil dan genap, bintang,   modul yang menghasilkan snapshot v7 membenihkan ali-
+bipartit lengkap, Petersen, Grötzsch, hiperkubus, dan kisi.        ran acak tiap protokol dari hash(nama), yang di Python
+                                                                   bergantung pada proses, sehingga sel tabel intervensi pada
+C. Perintah Reproduksi                                             snapshot itu tidak dapat direproduksi persis dari kode saat
+                                                                   itu. Modul kini memakai id protokol eksplisit {1, 2, 3}
+   Perintah berikut dibagi menjadi dua jalur yang tidak boleh      dan menjadi deterministik; dua jalankan terpisah dengan
+dicampur. Jalur pertama menulis: ia membangkitkan ulang            PYTHONHASHSEED berbeda menghasilkan berkas yang byte-
+hasil dari awal dan membekukannya sebagai versi baru yang          identik. Jalankan ulang itu menggeser sel paling banyak 1.5
+belum dipakai (di sini v9), bukan menimpa v6, v7, atau v8.         poin persentase, seluruhnya di dalam selang bootstrap yang
+Jalur kedua hanya membaca dan memeriksa snapshot yang              dilaporkan, dan mengubah bacaan agregat dari 57.2% menjadi
+sudah dibekukan.                                                   57.1%. Angka pada tabel ini diambil dari snapshot v8, yang
+# jalur pembangkitan (menulis; versi baru)                         memuat hasil deterministik itu; snapshot v7 tidak ditimpa
+python -m pytest                                                   dan tetap dapat diperiksa. Rincian selisih per sel ada di
+python -m ruff check src tests                                     round4/ROUND4_FINDINGS.csv.
+python src/benchmark.py --repeats 7
+python src/graph_audit.py                                                                       R EFERENCES
+python src/optimality_study.py                                     [1] P. C. Le, “Dataset for ETP,” 2025, zenodo, doi:10.5281/zenodo.17129990.
+python src/real_case_study.py
+python src/bound_certification.py
+python src/relabel_robustness.py
+python src/relabel_certification.py
+python src/stat_supplement.py
+python src/tiebreak_interventions.py
+python src/make_tables.py
+python src/visualization.py
+python src/plot_figures.py
+python src/freeze_results.py --version v9
+# jalur verifikasi (hanya membaca)
+python src/verify_claims.py --version v8
+Seluruh perintah dijalankan dari akar repositori. Di jalur
+pembangkitan, pytest menulis direktori tembolok,
+ruff check hanya membaca, dan tiga belas perintah
+lainnya menulis berkas hasil di luar direktori beku.
+freeze_results.py membuat snapshot baru dan
+menolak menimpa versi yang sudah ada, termasuk v6, v7,
+dan v8; karena itu nomor versi pada baris itu harus versi
+yang belum terpakai (v9 di atas). Di jalur verifikasi, hanya
+verify_claims.py yang dijalankan, dan ia tidak menulis
+berkas apa pun: ia memeriksa klaim terhadap manifest beku.
+Perintah plot_figures.py sengaja dipindahkan ke jalur
+pembangkitan karena ia menulis figure turunan dari data beku
+dan karena itu bukan operasi hanya-baca.
+
+D. Determinisme
+ Pembangkit graf, pembangkit pendaftaran, dan aliran per-
+mutasi semuanya dibenihkan secara deterministik. Permutasi
+

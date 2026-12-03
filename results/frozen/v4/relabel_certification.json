@@ -1,0 +1,146 @@
+{
+  "by_block": [
+    {
+      "experiment": "B",
+      "block": "large_program",
+      "graphs": 30,
+      "relabelings_per_graph": 20,
+      "certified_base_rate": 0.8,
+      "certified_relabelled_rate": 0.8,
+      "certified_relabelled_ci": [
+        0.6566666666666666,
+        0.9283333333333333
+      ],
+      "certified_base_ci": [
+        0.6333333333333333,
+        0.9333333333333333
+      ],
+      "headroom_base_pct": 0.9500000000000001,
+      "headroom_relabelled_pct": 0.9692948717948717,
+      "headroom_relabelled_ci": [
+        0.3416666666666667,
+        1.7023290598290601
+      ],
+      "headroom_base_ci": [
+        0.27222222222222225,
+        1.7555555555555558
+      ],
+      "ds_win_share_relabelled": 0.07833333333333332,
+      "ds_win_share_ci": [
+        0.015000000000000001,
+        0.16
+      ],
+      "lower_bound_varies_graphs": 0
+    },
+    {
+      "experiment": "B",
+      "block": "medium_program",
+      "graphs": 30,
+      "relabelings_per_graph": 20,
+      "certified_base_rate": 0.8,
+      "certified_relabelled_rate": 0.8249999999999998,
+      "certified_relabelled_ci": [
+        0.6866666666666668,
+        0.94
+      ],
+      "certified_base_ci": [
+        0.6333333333333333,
+        0.9333333333333333
+      ],
+      "headroom_base_pct": 1.4493284493284493,
+      "headroom_relabelled_pct": 1.273931623931624,
+      "headroom_relabelled_ci": [
+        0.4341880341880342,
+        2.281257631257631
+      ],
+      "headroom_base_ci": [
+        0.47863247863247865,
+        2.608058608058608
+      ],
+      "ds_win_share_relabelled": 0.06666666666666667,
+      "ds_win_share_ci": [
+        0.005,
+        0.15333333333333332
+      ],
+      "lower_bound_varies_graphs": 0
+    },
+    {
+      "experiment": "B",
+      "block": "small_program",
+      "graphs": 30,
+      "relabelings_per_graph": 20,
+      "certified_base_rate": 1.0,
+      "certified_relabelled_rate": 0.09000000000000001,
+      "certified_relabelled_ci": [
+        0.06666666666666667,
+        0.115
+      ],
+      "certified_base_ci": [
+        1.0,
+        1.0
+      ],
+      "headroom_base_pct": 0.0,
+      "headroom_relabelled_pct": 15.823412698412701,
+      "headroom_relabelled_ci": [
+        15.253968253968253,
+        16.365079365079364
+      ],
+      "headroom_base_ci": [
+        0.0,
+        0.0
+      ],
+      "ds_win_share_relabelled": 0.91,
+      "ds_win_share_ci": [
+        0.885,
+        0.9333333333333333
+      ],
+      "lower_bound_varies_graphs": 0
+    }
+  ],
+  "overall": {
+    "experiment": "(all)",
+    "block": "(all)",
+    "graphs": 90,
+    "relabelings_per_graph": 20,
+    "certified_base_rate": 0.8666666666666667,
+    "certified_relabelled_rate": 0.5716666666666667,
+    "certified_relabelled_ci": [
+      0.4777777777777778,
+      0.6655555555555556
+    ],
+    "certified_base_ci": [
+      0.7888888888888889,
+      0.9333333333333333
+    ],
+    "headroom_base_pct": 0.7997761497761499,
+    "headroom_relabelled_pct": 6.022213064713066,
+    "headroom_relabelled_ci": [
+      4.532139804639805,
+      7.547922262922262
+    ],
+    "headroom_base_ci": [
+      0.39047619047619053,
+      1.2613960113960114
+    ],
+    "ds_win_share_relabelled": 0.3516666666666666,
+    "ds_win_share_ci": [
+      0.2627777777777778,
+      0.44166666666666665
+    ],
+    "lower_bound_varies_graphs": 0
+  },
+  "configuration": {
+    "relabelings_b": 20,
+    "relabelings_a": null,
+    "include_experiment_a": false,
+    "permutation_seed": 20240517,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20240517,
+    "unit_of_analysis": "graph"
+  },
+  "notes": [
+    "Every certificate is valid under any relabelling: a clique of size L proves chi(G) >= L regardless of vertex names. Only the rate at which k_WP == L holds is labelling-dependent.",
+    "Confidence intervals come from a bootstrap that resamples graphs, not relabellings; the graph is the unit of analysis.",
+    "The greedy clique bound is itself label-dependent in principle, so the number of graphs on which it varies is reported."
+  ]
+}

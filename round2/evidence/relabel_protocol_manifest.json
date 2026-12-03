@@ -1,0 +1,63 @@
+{
+  "purpose": "Relabeling protocol identity, permutation hashes and estimator definitions.",
+  "relabel_certification_config": {
+    "relabelings_b": 20,
+    "relabelings_a": 20,
+    "include_experiment_a": true,
+    "permutation_seed": 20240517,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20240517,
+    "unit_of_analysis": "graph"
+  },
+  "relabel_robustness_config": {
+    "experiment_b_relabelings": 20,
+    "experiment_a_relabelings": null,
+    "include_experiment_a": false,
+    "permutation_seed": 20240517,
+    "instances": 90,
+    "timer": "no-op (colour counts only)",
+    "baseline_reproduction": "matches results/frozen/v2/raw_results.csv",
+    "wall_clock_seconds": 10.84
+  },
+  "tiebreak_config": {
+    "draws_per_randomised_protocol": 20,
+    "draw_seed": 20240517,
+    "bootstrap_resamples": 10000,
+    "protocols": [
+      "ascending",
+      "descending",
+      "shuffle_within_semester",
+      "shuffle_blocks",
+      "shuffle_all"
+    ],
+    "unit_of_analysis": "graph"
+  },
+  "fixed_seed": 20240517,
+  "estimators": {
+    "graph_mean_win_share_A": 0.64325,
+    "graph_weighted_win_count_A": "385/600",
+    "random_win_share_A": 0.6433333333333333,
+    "note": "graph-mean, graph win count and random-rounded mean are distinct estimators; not interchangeable"
+  },
+  "notes": {
+    "relabel_certification": [
+      "Every certificate is valid under any relabelling: a clique of size L proves chi(G) >= L regardless of vertex names. Only the rate at which k_WP == L holds is labelling-dependent.",
+      "Confidence intervals come from a bootstrap that resamples graphs, not relabellings; the graph is the unit of analysis.",
+      "The greedy clique bound is itself label-dependent in principle, so the number of graphs on which it varies is reported."
+    ],
+    "relabel_robustness": [
+      "A heuristic whose colour count is constant across relabelings is label-invariant on that instance; variation means the result depends on the arbitrary vertex numbering.",
+      "best_of_r compares the smallest WP count over the R random relabelings with the as-labelled DSATUR count. The as-labelled labelling is not one of the R draws, so best_of_r can be worse than the baseline comparison for a finite R.",
+      "winner_flip means the sign of k_DS - k_WP is not constant once the as-labelled run is included alongside the R relabelings, which is the definition matching the manuscript's claim that the as-labelled comparison changes. winner_flip_relabel_only considers the R relabelings alone and is seed-dependent."
+    ],
+    "tiebreak_interventions": [
+      "Topology and degree sequence are never altered; only the course-to-id map changes.",
+      "descending preserves every adjacency relation and reverses only its direction.",
+      "shuffle_within_semester preserves block order and block sizes.",
+      "shuffle_blocks preserves within-block order and permutes blocks as units.",
+      "Randomised protocols are averaged per graph before aggregation; the graph remains the unit of analysis and CIs resample graphs."
+    ]
+  },
+  "stability": "No cross-seed stability claim retained; only the frozen seed is named. Seven-seed sweep not frozen and not used as evidence.",
+  "source": "results/frozen/v7/relabel_certification.{json,csv}, relabel_robustness.{json,csv}, tiebreak_interventions.{json,csv}"
+}

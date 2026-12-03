@@ -1,0 +1,9 @@
+fig_certified_headroom: BW_PASS size=1376x439 coloured_pixels=0 maxdiff=(np.int64(0), np.int64(0))
+fig_density_effect: BW_PASS size=1376x399 coloured_pixels=0 maxdiff=(np.int64(0), np.int64(0))
+fig_example: BW_PASS size=1105x344 coloured_pixels=0 maxdiff=(np.int64(0), np.int64(0))
+fig_optimality: BW_PASS size=670x449 coloured_pixels=0 maxdiff=(np.int64(0), np.int64(0))
+fig_outcomes: BW_PASS size=1376x458 coloured_pixels=0 maxdiff=(np.int64(0), np.int64(0))
+fig_relabel_robustness: BW_PASS size=636x437 coloured_pixels=0 maxdiff=(np.int64(0), np.int64(0))
+fig_runtime_growth: BW_PASS size=671x450 coloured_pixels=0 maxdiff=(np.int64(0), np.int64(0))
+fig_size_effects: BW_PASS size=1377x425 coloured_pixels=0 maxdiff=(np.int64(0), np.int64(0))
+OVERALL: ALL FIGURES PURE BLACK/WHITE

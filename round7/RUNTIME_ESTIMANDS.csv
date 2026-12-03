@@ -1,0 +1,9 @@
+estimator,formula,value_full,value_2dp,equals_3.09,note
+T_mean,sum(t_DS)/sum(t_WP),3.116819,3.12,NO,ratio of sums of per-instance medians
+T_median,median(t_DS)/median(t_WP),3.091213,3.09,YES,median of per-instance 7-repeat medians; SOURCE OF 3.09
+T_paired,mean(t_DS/t_WP),3.061369,3.06,NO,mean of per-instance ratios
+T_colmean,mean(t_DS_column)/mean(t_WP_column),3.126016,3.13,NO,ratio of column means of per-instance mean times
+frozen_overall_runtime_ratio,analysis.py median-of-medians,3.091200,3.09,YES,frozen key_numbers.json
+counterexample_mean,110/103,1.067961,1.07,NA,"WP=[1,2,100] DS=[2,8,100]"
+counterexample_median,8/2,4.000000,4.00,NA,counterexample median ratio
+counterexample_paired,(2+4+1)/3,2.333333,2.33,NA,counterexample paired mean ratio

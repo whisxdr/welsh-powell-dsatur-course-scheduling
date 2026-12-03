@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from analysis import holm_adjust
-from freeze_results import FROZEN_FILES, freeze, verify
+from freeze_results import BASE_FROZEN_FILES, FROZEN_FILES, freeze, verify
 
 
 def test_holm_matches_worked_example():
@@ -92,6 +92,9 @@ def test_frozen_snapshot_in_repository_is_intact():
         pytest.skip("no frozen snapshot in this checkout")
     manifest = verify(root / "results", "v1")
     assert manifest["version"] == "v1"
-    assert len(manifest["files"]) == len(FROZEN_FILES)
+    # v1 predates the supplementary analyses, so it holds exactly the base set.
+    # Asserting the exact set is stronger than comparing counts: it still fails
+    # if a file is swapped for a different one of the same number.
+    assert set(manifest["files"]) == set(BASE_FROZEN_FILES)
     payload = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert payload["files"] == manifest["files"]

@@ -1,0 +1,143 @@
+{
+  "date": "2026-11-29",
+  "task": "strict_round6_v8_release_closure + master_revision_prompt",
+  "decision": "HOLD",
+  "gate_g10": "BLOCKED",
+  "git_head": "33750e66890b9ed09b5fe3a06af4bbcaffba9d65",
+  "git_dirty_file_count": 105,
+  "frozen_snapshot": "results/frozen/v8",
+  "frozen_immutable": true,
+  "final_pdfs": {
+    "main.pdf": {
+      "pages": 11,
+      "bytes": 368546
+    },
+    "supplementary.pdf": {
+      "pages": 7,
+      "bytes": 282447
+    }
+  },
+  "files": {
+    "paper/main.pdf": {
+      "sha256": "3e93fe0fb236de323116ebb57d79bb27ff718e3cf08545b2d4a68f43a81da316",
+      "bytes": 368546
+    },
+    "paper/supplementary.pdf": {
+      "sha256": "1a5df4b547136a8ce46a2e00ee3656dd51360ae1653d3b0f9c8e35b39472e191",
+      "bytes": 282447
+    },
+    "paper/main.tex": {
+      "sha256": "5a0dfef1f73de35f179b014cc19af45d757d758dd5d26e07aa056eb75a8a853e",
+      "bytes": 60914
+    },
+    "paper/supplementary.tex": {
+      "sha256": "bf293e64b5e2cc8d6e6d2d59eecea67cc62a73c7a088c101085dbac9b7bc7631",
+      "bytes": 32006
+    },
+    "paper/build_main.log": {
+      "sha256": "6330f1467bdc64b844af7982c530e50bd8599a4eb27eca72b9648735616f5a73",
+      "bytes": 33213
+    },
+    "paper/build_supp.log": {
+      "sha256": "88d3b85c58a4b29f6469e57f82fdb712ef0f45c328b080c792a96ae4cdf02d46",
+      "bytes": 40731
+    },
+    "src/make_tables.py": {
+      "sha256": "be0f6c539a2926255af751993a3d5f81016c3f49c78c5a2fa0c383d523a78803",
+      "bytes": 38150
+    },
+    "src/verify_claims.py": {
+      "sha256": "41acdda87a127eb7ab65255199ccbc14bbc8992858701e5692192404277044bb",
+      "bytes": 19500
+    },
+    "src/tiebreak_interventions.py": {
+      "sha256": "7a11a0fcc00214c7fa0c507db3829675b911e5a7aa360c95de7911f9fdbebfe4",
+      "bytes": 12099
+    },
+    "src/analysis.py": {
+      "sha256": "78623890f5e79d907364744569ce295b3c0e2be55cc63c9905b9b53010507602",
+      "bytes": 11449
+    },
+    "src/exact_coloring.py": {
+      "sha256": "cf28848e30123c8ddd1d0017b446b84ee78177569826c8a7795e532f0f6ff292",
+      "bytes": 6117
+    },
+    "src/enrollment_generator.py": {
+      "sha256": "288986e5961259ef128b245518df38b5c834293db993d9a7da2f84d442c8dbb1",
+      "bytes": 6072
+    },
+    "src/benchmark.py": {
+      "sha256": "b0d5ba24cefc3198d0fa084cfb13638b9f58b9f52b191f92d32f12e102e03102",
+      "bytes": 13863
+    },
+    "round6/f601_regression.py": {
+      "sha256": "365f7c381ad4e5412344afbeb5dfa982dd709b35cb002ea3a952f417b9e5506c",
+      "bytes": 4969
+    },
+    "round6/audit.py": {
+      "sha256": "ded8c942a3623624befe6f9fb53b974d6fcd47a12fcc4d4450f64de8879cdbf9",
+      "bytes": 6018
+    },
+    "round6/f601_regression.out": {
+      "sha256": "07202e6be5788c75adfedf2f19ea3f5a986d4692bb316c34ca6c4509efc20830",
+      "bytes": 292
+    },
+    "round6/audit.out": {
+      "sha256": "f4b80cb9eeaf2a563fb7328234e907bf289e937c0ce69bf71dc69015f535a358",
+      "bytes": 3636
+    },
+    "round6/pytest.log": {
+      "sha256": "9dd937c18c8e964fc333dbecd36d5716f3148b2ff2c7309a36e6a715a3718497",
+      "bytes": 878
+    },
+    "round6/verify_v8.log": {
+      "sha256": "5f47b236fd9a52814869af95f736a0beefe77fa9116b73a972155bef0220e99e",
+      "bytes": 204
+    },
+    "round6/claim_ledger.py": {
+      "sha256": "bbaa07f5c6c2aae71b8c87d1545760edd25b286b4290e01348aa55c664ff407e",
+      "bytes": 1567
+    },
+    "round6/CLAIM_LEDGER.csv": {
+      "sha256": "3ac4995ce762aea36f44fbec041cf723ce90a1e630b150f7c67d333e29f3dabd",
+      "bytes": 4976
+    },
+    "round6/PROOF_STATUS.csv": {
+      "sha256": "02922ff953dacd14cae70dc4deaa23f38462fb5e8c055b06a81e560f3a45a3e7",
+      "bytes": 35514
+    },
+    "round6/ROUND6_FINDINGS.csv": {
+      "sha256": "9667fa1a26364c2af27ea72ded9318a8e4c22c0af63562c2b750170e953181c2",
+      "bytes": 5324
+    },
+    "round6/ROUND6_CLOSURE.md": {
+      "sha256": "3dd0f2bb7f7c9aaab52012c0da2c3f8c96cb0969c6f13c39ca8c2ea239788677",
+      "bytes": 4485
+    },
+    "round6/CHANGELOG.md": {
+      "sha256": "312197315184901c1f62c7f9499570c0703e0e81e738e9a67b562fdcffa85a05",
+      "bytes": 2520
+    },
+    "round6/REPRODUCE.md": {
+      "sha256": "027acbdd63a0f0606f8117bcc8cee19dec4f8fc904322b579c34319aa226a9f2",
+      "bytes": 2391
+    },
+    "round6/COMMAND_LOG.md": {
+      "sha256": "70bd78f646d60fa164e1b9ba7e8edceaac873463c2843888a504b339a4af8778",
+      "bytes": 2584
+    },
+    "round6/RENDER_REPORT.md": {
+      "sha256": "ac77e43ce8e61202fcdcbe20d56d71b407dd8f42d4b583cacf5194be258adbee",
+      "bytes": 1951
+    },
+    "round6/STATISTICAL_PLAN.md": {
+      "sha256": "c9b371f6c2fdbc848bc9f7b26d387e73167f8c2884eae0a8ccc44d9c61a4242e",
+      "bytes": 2260
+    },
+    "results/frozen/v8/FROZEN_MANIFEST.json": {
+      "sha256": "3c224ee5a98389acb1b70da74174b655d7352003622c198607b22cf0ec983ea4",
+      "bytes": 3558
+    }
+  },
+  "missing": []
+}

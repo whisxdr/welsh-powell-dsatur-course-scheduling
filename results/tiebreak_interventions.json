@@ -1,0 +1,220 @@
+{
+  "by_scenario": [
+    {
+      "scenario": "large_program",
+      "graphs": 30,
+      "ascending": {
+        "certified_rate": 0.8,
+        "certified_ci": [
+          0.6333333333333333,
+          0.9333333333333333
+        ],
+        "ds_win_rate": 0.1,
+        "mean_wp_colors": 24.033333333333335
+      },
+      "descending": {
+        "certified_rate": 0.8,
+        "certified_ci": [
+          0.6333333333333333,
+          0.9333333333333333
+        ],
+        "ds_win_rate": 0.06666666666666667,
+        "mean_wp_colors": 24.033333333333335
+      },
+      "shuffle_within_semester": {
+        "certified_rate": 0.8166666666666667,
+        "certified_ci": [
+          0.6733333333333333,
+          0.9366666666666668
+        ],
+        "ds_win_rate": 0.13333333333333333,
+        "mean_wp_colors": 24.029999999999998
+      },
+      "shuffle_blocks": {
+        "certified_rate": 0.7816666666666666,
+        "certified_ci": [
+          0.63,
+          0.9149999999999999
+        ],
+        "ds_win_rate": 0.1,
+        "mean_wp_colors": 24.051666666666666
+      },
+      "shuffle_all": {
+        "certified_rate": 0.7916666666666666,
+        "certified_ci": [
+          0.6466666666666666,
+          0.9183333333333333
+        ],
+        "ds_win_rate": 0.13333333333333333,
+        "mean_wp_colors": 24.05
+      }
+    },
+    {
+      "scenario": "medium_program",
+      "graphs": 30,
+      "ascending": {
+        "certified_rate": 0.8,
+        "certified_ci": [
+          0.6333333333333333,
+          0.9333333333333333
+        ],
+        "ds_win_rate": 0.06666666666666667,
+        "mean_wp_colors": 13.4
+      },
+      "descending": {
+        "certified_rate": 0.8333333333333334,
+        "certified_ci": [
+          0.7,
+          0.9666666666666667
+        ],
+        "ds_win_rate": 0.06666666666666667,
+        "mean_wp_colors": 13.366666666666667
+      },
+      "shuffle_within_semester": {
+        "certified_rate": 0.7983333333333333,
+        "certified_ci": [
+          0.65,
+          0.9233333333333333
+        ],
+        "ds_win_rate": 0.1,
+        "mean_wp_colors": 13.401666666666667
+      },
+      "shuffle_blocks": {
+        "certified_rate": 0.8133333333333332,
+        "certified_ci": [
+          0.6666666666666666,
+          0.9333333333333333
+        ],
+        "ds_win_rate": 0.1,
+        "mean_wp_colors": 13.386666666666667
+      },
+      "shuffle_all": {
+        "certified_rate": 0.8333333333333334,
+        "certified_ci": [
+          0.6983333333333334,
+          0.9450000000000001
+        ],
+        "ds_win_rate": 0.13333333333333333,
+        "mean_wp_colors": 13.366666666666667
+      }
+    },
+    {
+      "scenario": "small_program",
+      "graphs": 30,
+      "ascending": {
+        "certified_rate": 1.0,
+        "certified_ci": [
+          1.0,
+          1.0
+        ],
+        "ds_win_rate": 0.0,
+        "mean_wp_colors": 6.0
+      },
+      "descending": {
+        "certified_rate": 0.9666666666666667,
+        "certified_ci": [
+          0.9,
+          1.0
+        ],
+        "ds_win_rate": 0.03333333333333333,
+        "mean_wp_colors": 6.066666666666666
+      },
+      "shuffle_within_semester": {
+        "certified_rate": 1.0,
+        "certified_ci": [
+          1.0,
+          1.0
+        ],
+        "ds_win_rate": 0.0,
+        "mean_wp_colors": 6.0
+      },
+      "shuffle_blocks": {
+        "certified_rate": 0.5233333333333333,
+        "certified_ci": [
+          0.48666666666666664,
+          0.5583333333333333
+        ],
+        "ds_win_rate": 1.0,
+        "mean_wp_colors": 7.411666666666666
+      },
+      "shuffle_all": {
+        "certified_rate": 0.08833333333333333,
+        "certified_ci": [
+          0.06333333333333334,
+          0.11833333333333333
+        ],
+        "ds_win_rate": 1.0,
+        "mean_wp_colors": 7.175
+      }
+    }
+  ],
+  "overall": {
+    "scenario": "(all)",
+    "graphs": 90,
+    "ascending": {
+      "certified_rate": 0.8666666666666667,
+      "certified_ci": [
+        0.7888888888888889,
+        0.9333333333333333
+      ],
+      "ds_win_rate": 0.05555555555555555,
+      "mean_wp_colors": 14.477777777777778
+    },
+    "descending": {
+      "certified_rate": 0.8666666666666667,
+      "certified_ci": [
+        0.7888888888888889,
+        0.9333333333333333
+      ],
+      "ds_win_rate": 0.05555555555555555,
+      "mean_wp_colors": 14.488888888888889
+    },
+    "shuffle_within_semester": {
+      "certified_rate": 0.8716666666666667,
+      "certified_ci": [
+        0.8027777777777778,
+        0.9333333333333333
+      ],
+      "ds_win_rate": 0.07777777777777778,
+      "mean_wp_colors": 14.477222222222222
+    },
+    "shuffle_blocks": {
+      "certified_rate": 0.7061111111111111,
+      "certified_ci": [
+        0.6338888888888888,
+        0.7755555555555556
+      ],
+      "ds_win_rate": 0.4,
+      "mean_wp_colors": 14.95
+    },
+    "shuffle_all": {
+      "certified_rate": 0.5711111111111111,
+      "certified_ci": [
+        0.47611111111111115,
+        0.665
+      ],
+      "ds_win_rate": 0.4222222222222222,
+      "mean_wp_colors": 14.863888888888889
+    }
+  },
+  "configuration": {
+    "draws_per_randomised_protocol": 20,
+    "draw_seed": 20240517,
+    "bootstrap_resamples": 10000,
+    "protocols": [
+      "ascending",
+      "descending",
+      "shuffle_within_semester",
+      "shuffle_blocks",
+      "shuffle_all"
+    ],
+    "unit_of_analysis": "graph"
+  },
+  "notes": [
+    "Topology and degree sequence are never altered; only the course-to-id map changes.",
+    "descending preserves every adjacency relation and reverses only its direction.",
+    "shuffle_within_semester preserves block order and block sizes.",
+    "shuffle_blocks preserves within-block order and permutes blocks as units.",
+    "Randomised protocols are averaged per graph before aggregation; the graph remains the unit of analysis and CIs resample graphs."
+  ]
+}

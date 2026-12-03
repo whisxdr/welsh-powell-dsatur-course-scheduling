@@ -1,0 +1,285 @@
+{
+  "purpose": "Runtime, dependency, configuration and frozen-data identity for the corrected manuscript.",
+  "environment_frozen": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "ARM64",
+    "processor_identifier": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc",
+    "cpu_count_logical": 8,
+    "python_version": "3.13.15",
+    "python_implementation": "CPython",
+    "numpy_version": "2.5.3",
+    "pandas_version": "3.1.0",
+    "networkx_version": "3.6.1",
+    "scipy_version": "1.18.1",
+    "matplotlib_version": "3.11.2",
+    "timer": "time.perf_counter (monotonic, nanosecond resolution)"
+  },
+  "run_configuration_frozen": {
+    "experiment_a_configs": [
+      {
+        "n": 20,
+        "p": 0.1,
+        "repetitions": 30
+      },
+      {
+        "n": 20,
+        "p": 0.3,
+        "repetitions": 30
+      },
+      {
+        "n": 20,
+        "p": 0.5,
+        "repetitions": 30
+      },
+      {
+        "n": 20,
+        "p": 0.7,
+        "repetitions": 30
+      },
+      {
+        "n": 40,
+        "p": 0.1,
+        "repetitions": 30
+      },
+      {
+        "n": 40,
+        "p": 0.3,
+        "repetitions": 30
+      },
+      {
+        "n": 40,
+        "p": 0.5,
+        "repetitions": 30
+      },
+      {
+        "n": 40,
+        "p": 0.7,
+        "repetitions": 30
+      },
+      {
+        "n": 60,
+        "p": 0.1,
+        "repetitions": 30
+      },
+      {
+        "n": 60,
+        "p": 0.3,
+        "repetitions": 30
+      },
+      {
+        "n": 60,
+        "p": 0.5,
+        "repetitions": 30
+      },
+      {
+        "n": 60,
+        "p": 0.7,
+        "repetitions": 30
+      },
+      {
+        "n": 80,
+        "p": 0.1,
+        "repetitions": 30
+      },
+      {
+        "n": 80,
+        "p": 0.3,
+        "repetitions": 30
+      },
+      {
+        "n": 80,
+        "p": 0.5,
+        "repetitions": 30
+      },
+      {
+        "n": 80,
+        "p": 0.7,
+        "repetitions": 30
+      },
+      {
+        "n": 100,
+        "p": 0.1,
+        "repetitions": 30
+      },
+      {
+        "n": 100,
+        "p": 0.3,
+        "repetitions": 30
+      },
+      {
+        "n": 100,
+        "p": 0.5,
+        "repetitions": 30
+      },
+      {
+        "n": 100,
+        "p": 0.7,
+        "repetitions": 30
+      }
+    ],
+    "experiment_b_scenarios": [
+      {
+        "name": "small_program",
+        "n_courses": 24,
+        "n_students": 90,
+        "n_semesters": 8,
+        "min_courses": 4,
+        "max_courses": 6,
+        "window": 2,
+        "concentration": 0.8
+      },
+      {
+        "name": "medium_program",
+        "n_courses": 40,
+        "n_students": 300,
+        "n_semesters": 8,
+        "min_courses": 5,
+        "max_courses": 7,
+        "window": 3,
+        "concentration": 0.8
+      },
+      {
+        "name": "large_program",
+        "n_courses": 60,
+        "n_students": 900,
+        "n_semesters": 8,
+        "min_courses": 5,
+        "max_courses": 8,
+        "window": 4,
+        "concentration": 0.8
+      }
+    ],
+    "experiment_b_repetitions": 30,
+    "timing_repeats": 7,
+    "instances_total": 690,
+    "algorithm_instance_comparisons": 1380,
+    "wall_clock_seconds": 22.616,
+    "quick_mode": false
+  },
+  "python_declared": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "frozen_snapshot": {
+    "version": "v7",
+    "frozen_at": "2026-11-29T10:09:00",
+    "directory_digest_sha256": "260cff9d659e17986e67e9f5a92ecae6efb5b6552c763da0f9e0b3b4c49bb392"
+  },
+  "frozen_data_files": [
+    {
+      "name": "bound_certification.csv",
+      "sha256": "89f590fcbebff1f591c9ef57364bd917478553f97f102017d31e6cc140c98603",
+      "bytes": 53071
+    },
+    {
+      "name": "bound_certification.json",
+      "sha256": "e2902274b44d9448fdc07a2ca0dfef1ded132b16f9f6a237d198c935bcd45dc1",
+      "bytes": 18376
+    },
+    {
+      "name": "environment.json",
+      "sha256": "ff3e5e926617a78d0a778522254aa42793ead6bcaf9548e7017338fc47ed1bd7",
+      "bytes": 538
+    },
+    {
+      "name": "graph_audit.csv",
+      "sha256": "e5976e5260e815d332a4fc95bd9ee6b76cbada12df9a0fc9beb8ca0598164c5d",
+      "bytes": 67430
+    },
+    {
+      "name": "graph_audit_summary.csv",
+      "sha256": "249ae23890669677f2414e7304f8eecaa92d92e04b3e1b53885852c362faafc8",
+      "bytes": 2099
+    },
+    {
+      "name": "headroom_decomposition.csv",
+      "sha256": "326fe3859e3d2363f3fa51a7a24b06c9fc63fd85a3661777dcfdd6254a6c9024",
+      "bytes": 58370
+    },
+    {
+      "name": "headroom_decomposition.json",
+      "sha256": "cde4d269d8a156d4d7fdddc5b5404a2dbfb19320cfd5e06c3c38b1bf8b1b7fcc",
+      "bytes": 2415
+    },
+    {
+      "name": "key_numbers.json",
+      "sha256": "09b491df2155bca4b00aa3e7f15fbe8335ccd692d281a12bb497c95247633c4a",
+      "bytes": 2707
+    },
+    {
+      "name": "optimality.csv",
+      "sha256": "f1c328e3b9694cf9a679f59ff13441a44eb9f3369cc5696120cf7c1a9c455ea3",
+      "bytes": 45638
+    },
+    {
+      "name": "optimality.json",
+      "sha256": "eb0bf14894c3712f074ceed5e9b5b04a379e9aeb9ce659ca9a2ce25ae19e2f02",
+      "bytes": 5799
+    },
+    {
+      "name": "optimality_summary.csv",
+      "sha256": "8c4933efac1392ee07c786698b8e7d15ca0b36b2033cace838df5eee124a2821",
+      "bytes": 1228
+    },
+    {
+      "name": "raw_results.csv",
+      "sha256": "67e559a6a37e282a6e38e829ed5d1db8e44411122f4f0f059e0974105a7c8e3c",
+      "bytes": 176587
+    },
+    {
+      "name": "real_case_study.json",
+      "sha256": "aec17074c16660ebef6420305e119abeace6aaf5432373753ae5bb4d7de74457",
+      "bytes": 1131
+    },
+    {
+      "name": "real_dataset.json",
+      "sha256": "ee01c0318bd1ad66a3ed841f554a136f99e0994268d26632a0909e7b2bce5f74",
+      "bytes": 346
+    },
+    {
+      "name": "relabel_certification.csv",
+      "sha256": "303257bf811fcfc927606cd1804c7eec19ecd0bee7cf0973bba4cadf2eb39f7c",
+      "bytes": 76251
+    },
+    {
+      "name": "relabel_certification.json",
+      "sha256": "3d4489b71d7aabf31dee07a960e56377ce6bea9116b6171264d55c7acbeff482",
+      "bytes": 30309
+    },
+    {
+      "name": "relabel_robustness.csv",
+      "sha256": "b9dd69436006d21ca319c5fc721119d80c3cd5d81d957c10f271d57892fb6995",
+      "bytes": 11203
+    },
+    {
+      "name": "relabel_robustness.json",
+      "sha256": "5c2d6ac298a3f8c50ab8e5232e15bd834348ad9591112be8a1ad4a6771b7c908",
+      "bytes": 4389
+    },
+    {
+      "name": "run_manifest.json",
+      "sha256": "046cdeb52e4aac2e617ca726abb349206ee0708b6431c3737de379c2d687d25b",
+      "bytes": 2482
+    },
+    {
+      "name": "stat_supplement.json",
+      "sha256": "40b29034c6dd787de9e5e35b8b93d9276fe1e2fc17732a3426173fd83cd57c3d",
+      "bytes": 5898
+    },
+    {
+      "name": "statistics.json",
+      "sha256": "b0e3e6b4807a5b674b7b4ace0be27e5f0dec6bebc4c0f3848f836674ed1f92a9",
+      "bytes": 14596
+    },
+    {
+      "name": "tiebreak_interventions.csv",
+      "sha256": "8aa0e1cf8915b75e0a6321eb98cbb9a079d8168d23e2adac728b95295b9d4ef4",
+      "bytes": 8459
+    },
+    {
+      "name": "tiebreak_interventions.json",
+      "sha256": "94a85b28e85b57f62e5945572c01e655b15211d1a10646237a8ff8f6ad7bda5d",
+      "bytes": 6005
+    }
+  ],
+  "verification": "python src/verify_claims.py --version v7 -> 23 artefacts, 117 claims, all match"
+}

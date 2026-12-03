@@ -1,0 +1,7 @@
+scenario         graphs   ascending  descending shuffle_wit shuffle_blo shuffle_all   (certified %)
+large_program        30       80.0%       80.0%       81.7%       78.2%       79.2%
+medium_program       30       80.0%       83.3%       79.8%       81.3%       83.3%
+small_program        30      100.0%       96.7%      100.0%       52.3%        8.8%
+(all)                90       86.7%       86.7%       87.2%       70.6%       57.1%
+
+wrote round3\scratch\tiebreak_interventions.json

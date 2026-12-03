@@ -1,0 +1,11 @@
+metric,count,denominator,share_pct,note
+P_exact (exact-study proven),448,450,99.5556,448 proven in the 450 attempted exact study (kept as exact-study metric)
+"P_clique (clique L=min(kWP,kDS))",184,690,26.6667,"verified clique lower bound equals best valid colouring, all synthetic graphs"
+P_all = union,448,690,64.9275,"global certificate coverage, separate metric"
+P_exact_only,264,NA,NA,proven by exhaustive search without clique equality
+P_clique_only,0,NA,NA,clique-certified outside the exact-study proven set
+reason_CLIQUE_MATCH_PRE_SEARCH,184,NA,NA,clique matched before search
+reason_CLIQUE_MATCH_POST_SEARCH,32,NA,NA,clique matched after search
+reason_EXHAUSTIVE_INFEASIBILITY,232,NA,NA,complete exhaustive infeasibility
+reason_UNRESOLVED_NODE_LIMIT,2,NA,NA,"interval [23,24], nodes=2000001, not claimed chromatic"
+not_attempted,240,NA,NA,450+240=690

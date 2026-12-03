@@ -41,10 +41,25 @@
     "medium_program": 0.15729920705028502,
     "small_program": 1.0
   },
-  "holm_p_by_scenario": {
+  "sign_p_by_scenario": {
     "large_program": 1.0,
-    "medium_program": 0.4718976211508551,
-    "small_program": 1.0
+    "medium_program": 0.5,
+    "small_program": null
+  },
+  "holm_p_by_scenario_sign": {
+    "large_program": 1.0,
+    "medium_program": 1.0,
+    "small_program": null
+  },
+  "sign_pairs_by_scenario": {
+    "large_program": 5,
+    "medium_program": 2,
+    "small_program": 0
+  },
+  "holm_p_by_scenario": {
+    "large_program": null,
+    "medium_program": null,
+    "small_program": null
   },
   "holm_p_by_probability": {
     "0.1": 8.822295130784828e-18,
@@ -65,17 +80,17 @@
   "experiment_b_instances": 90,
   "optimality": {
     "instances_attempted": 450,
-    "instances_proven": 447,
-    "instances_unproven": 3,
-    "instances_without_proof": 243,
-    "share_proven": 0.9933,
-    "share_of_benchmark": 0.6478,
-    "mean_gap_wp_pct": 15.7491,
-    "mean_gap_ds_pct": 7.0633,
+    "instances_proven": 448,
+    "instances_unproven": 2,
+    "instances_without_proof": 242,
+    "share_proven": 0.9956,
+    "share_of_benchmark": 0.6493,
+    "mean_gap_wp_pct": 15.7311,
+    "mean_gap_ds_pct": 7.0647,
     "max_gap_wp_pct": 66.6667,
     "max_gap_ds_pct": 50.0,
-    "wp_optimal_share": 0.387,
-    "ds_optimal_share": 0.613
+    "wp_optimal_share": 0.3862,
+    "ds_optimal_share": 0.6116
   },
   "real_case": {
     "n_courses": 156,

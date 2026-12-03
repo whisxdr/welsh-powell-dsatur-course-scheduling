@@ -1,0 +1,117 @@
+claim_id,label,manuscript_value,recomputed_value,match,in_prose
+C001,instances total,690,690,yes,yes
+C002,instances experiment A,600,600,yes,yes
+C003,instances experiment B,90,90,yes,yes
+C004,paired comparisons,690,690,yes,yes
+C005,primary executions,1.380,1.380,yes,yes
+C006,mean colors WP,11.89,11.89,yes,yes
+C007,mean colors DSATUR,11.10,11.10,yes,yes
+C008,mean reduction,7.17,7.17,yes,yes
+C009,DSATUR wins,390,390,yes,yes
+C010,ties,285,285,yes,yes
+C011,WP wins,15,15,yes,yes
+C012,runtime ratio,3.09,3.09,yes,yes
+C013,colors p-value,4.2\times10^{-66},4.2\times10^{-66},yes,yes
+C014,effect size,-0.95,-0.95,yes,yes
+C015,ci low,-0.86,-0.86,yes,yes
+C016,ci high,-0.73,-0.73,yes,yes
+C017,runtime p-value,1.2\times10^{-114},1.2\times10^{-114},yes,yes
+C018,runtime effect,r=1.00,r=1.00,yes,yes
+C019,experiment B ties,83,83,yes,yes
+C020,reduction n=20,5.23,5.23,yes,yes
+C021,reduction n=60,10.34,10.34,yes,yes
+C022,reduction n=100,8.61,8.61,yes,yes
+C023,reduction p=0.1,11.14,11.14,yes,yes
+C024,reduction p=0.3,8.19,8.19,yes,yes
+C025,reduction p=0.5,8.04,8.04,yes,yes
+C026,reduction p=0.7,5.49,5.49,yes,yes
+C027,reduction small program,0.00,0.00,yes,yes
+C028,reduction medium program,0.48,0.48,yes,yes
+C029,reduction large program,0.11,0.11,yes,yes
+C030,corner runtime DSATUR,5.59,5.59,yes,yes
+C031,corner runtime WP,1.83,1.83,yes,yes
+C032,min runtime ratio,2.92,2.92,yes,yes
+C033,max runtime ratio,3.13,3.13,yes,yes
+C034,max colors WP,30,30,yes,yes
+C035,max colors DSATUR,29,29,yes,yes
+C036,total conflicts,nol konflik,nol konflik,yes,yes
+C037,example courses,tujuh mata kuliah,tujuh mata kuliah,yes,yes
+C038,example students,lima mahasiswa,lima mahasiswa,yes,yes
+C039,example edges,sembilan sisi,sembilan sisi,yes,yes
+C040,example WP colors,empat slot,empat slot,yes,yes
+C041,example DSATUR colors,DSATUR tiga,DSATUR tiga,yes,yes
+C042,example triangle,segitiga,segitiga,yes,yes
+C043,optimality attempted,450,450,yes,yes
+C044,optimality proven,448,448,yes,yes
+C045,optimality share,99.6,99.6,yes,yes
+C046,optimality benchmark share,64.9,64.9,yes,yes
+C047,optimality unproven,242,242,yes,yes
+C048,gap WP,15.73,15.73,yes,yes
+C049,gap DSATUR,7.06,7.06,yes,yes
+C050,DS optimal share,61.2,61.2,yes,yes
+C051,WP optimal share,38.6,38.6,yes,yes
+C052,gap n20 DS low,1.11,1.11,yes,yes
+C053,gap n20 DS high,4.17,4.17,yes,yes
+C054,gap n40 DS low,7.50,7.50,yes,yes
+C055,gap n40 DS high,14.58,14.58,yes,yes
+C056,gap n40 WP low,17.75,17.75,yes,yes
+C057,gap n40 WP high,25.19,25.19,yes,yes
+C058,gap n60 DS low,15.91,15.91,yes,yes
+C059,gap n60 DS high,17.14,17.14,yes,yes
+C060,gap B low,0.00,0.00,yes,yes
+C061,gap B high,1.01,1.01,yes,yes
+C062,real courses,156,156,yes,yes
+C063,real students,975,975,yes,yes
+C064,real edges,1.029,1.029,yes,yes
+C065,real density,0.085,0.085,yes,yes
+C066,real clustering,0.649,0.649,yes,yes
+C067,real WP colors,13,13,yes,yes
+C068,real DSATUR colors,13,13,yes,yes
+C069,real clique,13,13,yes,yes
+C070,real runtime ratio,3.75,3.75,yes,yes
+C071,clustering experiment A,0.397,0.397,yes,yes
+C072,clustering experiment B,0.776,0.776,yes,yes
+C073,certified A count,47,47,yes,artefact-only
+C074,certified A rate,7.8,7.8,yes,yes
+C075,headroom A,33.95,33.95,yes,yes
+C076,gain A,8.215,8.215,yes,yes
+C077,certified B count,78,78,yes,yes
+C078,certified B rate,86.7,86.7,yes,yes
+C079,headroom B,0.80,0.80,yes,yes
+C080,gain B,0.195,0.195,yes,yes
+C081,WP varied share,42.2,42.2,yes,yes
+C082,DS varied share,1.1,1.1,yes,yes
+C083,winner flip share,43.3,43.3,yes,yes
+C084,WP varied graphs,38,38,yes,yes
+C085,flip graphs,39,39,yes,yes
+C086,small cert base,100,100,yes,yes
+C087,small cert relabelled,9.0,9.0,yes,yes
+C088,small headroom relabelled,15.82,15.82,yes,yes
+C089,small DS win share,91.0,91.0,yes,yes
+C090,tiebreak small ascending,100.0,100.0,yes,yes
+C091,tiebreak small descending,96.7,96.7,yes,yes
+C092,tiebreak small within,100.0,100.0,yes,yes
+C093,tiebreak small blocks,52.3,52.3,yes,yes
+C094,tiebreak small all,8.8,8.8,yes,yes
+C095,decomp A true,15.0652,15.0652,yes,yes
+C096,decomp A slack,10.9054,10.9054,yes,yes
+C097,decomp A total,25.9707,25.9707,yes,yes
+C098,decomp A share,58,58,yes,yes
+C099,decomp B true,0.4575,0.4575,yes,yes
+C100,small tie share,9.0,9.0,yes,yes
+C101,medium tie share,92.7,92.7,yes,yes
+C102,large tie share,87.7,87.7,yes,yes
+C103,large WP win share,4.5,4.5,yes,yes
+C104,small DS win CI low,88.5,88.5,yes,yes
+C105,small DS win CI high,93.3,93.3,yes,yes
+C106,medium cert CI low,68.7,68.7,yes,yes
+C107,large cert CI high,92.8,92.8,yes,yes
+C108,medium cert relabelled,82.5,82.5,yes,yes
+C109,large cert relabelled,80.0,80.0,yes,yes
+C110,B cert relabelled,57.2,57.2,yes,yes
+C111,abs saved p=0.5,1.153,1.153,yes,yes
+C112,abs saved p=0.1,0.573,0.573,yes,yes
+C113,abs saved p=0.7,1.087,1.087,yes,yes
+C114,sign test B,0.453,0.453,yes,yes
+C115,A DS win share base,64.2,64.2,yes,yes
+C116,A DS win share relabelled,64.3,64.3,yes,yes

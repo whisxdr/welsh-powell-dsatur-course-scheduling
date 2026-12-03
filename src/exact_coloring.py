@@ -161,6 +161,16 @@ def exact_chromatic(
     search(0)
     elapsed = time.perf_counter() - start
 
+    # A timeout does not necessarily leave the instance unresolved.  If the
+    # incumbent found during the search equals the clique lower bound, the
+    # bounds meet and chi(G) is certified even though the search was cut short.
+    # The check must happen here, after the search, because `best` can improve
+    # while the search runs: the pre-search test at the top of this function
+    # only sees the heuristic upper bound.
+    if lower >= best:
+        graph.check_coloring(best_colors)
+        return ExactResult(best, True, lower, best, nodes, elapsed, timed_out)
+
     if timed_out:
         return ExactResult(None, False, lower, best, nodes, elapsed, True)
 

@@ -1,0 +1,644 @@
+Analisis Perbandingan Algoritma Welsh–Powell dan
+DSATUR untuk Penjadwalan Mata Kuliah Berbasis
+                  Pewarnaan Graf
+                                              Muhammad Akbar Yurizal Saputra
+                                                       Teknik Informatika
+                                                  Fakultas Matematika dan IPA
+                                                  Universitas Negeri Semarang
+                                                      Semarang, Indonesia
+                                                akbaryurizal@students.unnes.ac.id
+
+
+
+   Abstract—Penjadwalan mata kuliah dapat dipandang sebagai         menjadi sisi, persoalan ini tepat menjadi masalah pewarnaan
+pewarnaan graf: jika konflik adalah sisi, slot berbobot sama,       simpul pada graf konflik: warna menyatakan slot waktu, dan
+dan kapasitas tak dibatasi, jumlah slot minimum adalah bilan-       jumlah warna menyatakan jumlah slot yang dibutuhkan.
+gan kromatik χ(G). Kami membandingkan Welsh–Powell dan
+DSATUR greedy secara berpasangan pada 690 instans sintetis             Pendekatan ini bukan hal baru. Hubungan antara penjad-
+(600 graf Erdős–Rényi, 90 graf turunan simulasi pendaftaran)       walan dan pewarnaan graf telah dirumuskan sejak karya Welsh
+dan satu graf nyata. Pada penomoran asli, DSATUR memakai            dan Powell [1], yang sekaligus memberikan batas atas bilan-
+rata-rata 11.10 warna berbanding 11.89 (reduksi relatif 7.17%;      gan kromatik dan menerapkannya pada penjadwalan. Namun,
+p = 4.2×10−66 , r = −0.95) tetapi 3.09 kali lebih lambat. Reduksi   meminimumkan jumlah warna berarti menentukan bilangan
+relatif menyusut dari 11.14% pada p = 0.1 menjadi 5.49% pada
+p = 0.7; reduksi absolut memuncak pada p = 0.5. Keduanya            kromatik χ(G); keterjangkauan dengan k warna NP-complete
+dilaporkan terpisah.                                                untuk k ≥ 3 dan polinomial untuk k ≤ 2, sedangkan versi
+   Dua sumbangan metodologis diajukan. Pertama, ruang per-          optimisasinya NP-hard [2], [3]. Untuk graf berukuran realistis,
+baikan tersertifikasi hf = (kWP −L)/kWP , dengan L batas bawah      jalan yang tersedia adalah heuristik: cepat, deterministik, dan
+klik dan h = 100hf dalam persen, terdefinisi pada seluruh 690       selalu menghasilkan pewarnaan sah, tetapi tanpa jaminan
+instans dan satu instans nyata. Welsh–Powell mencapai L pada
+7.8% instans acak (h = 33.95%) tetapi 86.7% instans pendaf-
+                                                                    optimalitas.
+taran (h = 0.80%): keunggulan DSATUR menyusut karena ham-              Dua heuristik yang paling sering dirujuk adalah Welsh–
+pir tak ada warna yang dapat dihemat. Kedua, hasil bergantung       Powell [1] dan DSATUR [4]. Welsh–Powell mengurutkan
+pada penomoran simpul: dengan 20 penomoran acak per graf,           simpul menurut derajat menurun lalu mewarnai secara greedy;
+jumlah warna Welsh–Powell berubah pada 42.2% dari 90 graf           DSATUR memilih simpul berikutnya berdasarkan derajat sat-
+pendaftaran dan tingkat pensertifikatannya turun dari 86.7%
+menjadi 57.2%. Kedua temuan satu gejala—ruang yang tampak
+                                                                    urasi, yaitu banyaknya warna berbeda yang sudah dipakai
+nol pada penomoran pembangkit muncul kembali saat nomor             tetangganya. Literatur sering menyatakan DSATUR lebih baik
+diacak. Pada program kecil, seluruh 30 graf yang tersertifikasi     [5], [6], tetapi pernyataan itu umumnya berasal dari penga-
+pada penomoran asli kehilangan sertifikatnya pada penomoran         matan pada kelas graf tertentu atau dari eksperimen yang tidak
+acak: pensertifikatan turun dari 100% menjadi 9.0% dan              dirancang berpasangan. Klaim semacam itu perlu diuji ulang
+DSATUR memenangi rata-rata 91.0% dari 20 penomoran per
+graf. Bukti terbatas mendukung penjelasan bahwa pembangkit
+                                                                    secara terkendali; di sini kami membandingkan keduanya pada
+menomori menurut urutan semester; ini bukan uji mekanisme           instans yang sama, dengan waktu diukur pada urutan ulangan
+eksklusif. Klaim kesetaraan dicabut; program menengah dan           yang dilaporkan terbuka (Bagian V-E), dan kami tidak mengk-
+besar hanya deskriptif (82.5% dan 80.0%, tanpa uji ekuivalensi).    laim bahwa seluruh penelitian sebelumnya mengabaikan hal
+Kesimpulannya bersifat bersyarat.                                   itu.
+   Index Terms—pewarnaan graf, Welsh–Powell, DSATUR, pen-
+                                                                       Penelitian ini menjawab lima pertanyaan penelitian. RQ1:
+jadwalan mata kuliah, algoritma heuristik, analisis komparatif
+                                                                    algoritma mana yang menghasilkan warna lebih sedikit? RQ2:
+                                                                    bagaimana kepadatan graf memengaruhi jumlah warna kedua
+                                                                    algoritma, dan apakah jawabannya bergantung pada ukuran
+                      I. P ENDAHULUAN
+                                                                    reduksi yang dipakai (relatif atau absolut)? RQ3: bagaimana
+  Penjadwalan mata kuliah adalah persoalan operasional yang         ukuran dan kepadatan graf memengaruhi waktu eksekusi
+muncul setiap semester. Inti persoalannya adalah menem-             terukur? RQ4: pada kondisi graf mana masing-masing al-
+patkan sejumlah mata kuliah ke dalam slot waktu sedemikian          goritma unggul atau seri? RQ5: seberapa besar hasil itu
+rupa sehingga mata kuliah yang diambil oleh mahasiswa yang          bergantung pada penomoran simpul, dan apakah kesimpulan
+sama tidak bertabrakan. Jika setiap mata kuliah menjadi simpul      mana pun berubah karenanya?
+dan setiap pasangan mata kuliah yang berbagi mahasiswa                 Kontribusi yang dilaporkan bersifat empiris dan dapat dire-
+produksi: (i) implementasi kedua heuristik yang saling inde-        eksak berbasis branch-and-bound. Survei Malaguti dan Toth
+penden dan divalidasi silang; (ii) rancangan berpasangan pada       [7] serta buku Lewis [8] menempatkan keduanya sebagai
+690 instans sintetis dengan benih tetap; (iii) analisis statistik   heuristik konstruktif dasar, sedangkan de Werra [9] dan Jensen
+yang membedakan uji primer dari subkelompok yang dikoreksi          dan Toft [10] membahas keluarga heuristik dan persoalan
+Holm, dilengkapi uji tanda eksak untuk subkelompok dengan           terbukanya. Keduanya juga dipakai di luar penjadwalan,
+sedikit pasangan tak-nol; (iv) verifikasi bilangan kromatik         misalnya pada alokasi register [11] dan penjadwalan berskala
+eksak pada 448 instans; (v) ruang perbaikan yang tersertifikasi     besar [12].
+h = (kWP − L)/kWP , batas atas perbaikan yang masih
+mungkin dilakukan algoritma mana pun, yang terdefinisi pada         B. Penjadwalan Mata Kuliah dan Studi Pembanding
+seluruh 690 instans sintetis dan 1 instans nyata; (vi) studi           de Werra [13] memberikan pengantar formal penjadwalan
+kepekaan penomoran simpul dengan 20 penomoran acak per              sebagai masalah pewarnaan dan pemartisian; Carter dkk.
+graf, yang mengungkap bahwa sebagian hasil protokol asli            [14] merangkum strategi algoritmik untuk penjadwalan ujian;
+tidak invarian dan mengubah satu kesimpulan subkelompok             Burke dan Petrovic [15] serta Burke dkk. [16] menunjukkan
+secara material; serta (vii) satu studi kasus pada graf pendaf-     bahwa heuristik berbasis graf tetap menjadi komponen penting
+taran nyata.                                                        di dalam kerangka metaheuristik; survei Babaei dkk. [17]
+   Kontribusi (v) dan (vi) bersifat metodologis: (v) menje-         menegaskan model graf konflik masih menjadi formulasi
+laskan mengapa keunggulan satu algoritma menyusut men-              dasar. Healy dan Ju [6] membandingkan heuristik pada graf
+jadi 0.20% reduksi rata-rata pada keluarga graf pendaftaran         acak renggang, dan Smith-Miles dan Baatar [18] menunjukkan
+tanpa memerlukan bilangan kromatik eksak, dan (vi) me-              bahwa sifat spektral graf menentukan kinerja pewarnaan, se-
+nunjukkan bahwa determinisme tidak menjamin invarian ter-           hingga pemilihan algoritma bergantung pada struktur instans.
+hadap isomorfisme. Sisa makalah disusun sebagai berikut.            Studi-studi yang ditinjau di sini tidak menyajikan perbandin-
+Bagian II membahas penelitian terkait dan landasan teori,           gan berpasangan yang mengendalikan ukuran, kepadatan, dan
+Bagian III merumuskan model, Bagian IV menjelaskan kedua            struktur sekaligus sambil memverifikasi optimum; pernyataan
+algoritma, Bagian V memaparkan metodologi, Bagian VI                ini dibatasi pada rujukan yang diperiksa, bukan klaim ke-
+menyajikan hasil dan pembahasan, Bagian VII keterbatasan,           lengkapan literatur.
+dan Bagian VIII kesimpulan.                                            Yang paling dekat dengan makalah ini adalah Kraleva,
+                                                                    Kralev, dan Katsarski [5], yang membandingkan kedua algo-
+     II. P ENELITIAN T ERKAIT DAN L ANDASAN T EORI
+                                                                    ritma yang sama pada 46 graf renggang dan melaporkan arah
+A. Pewarnaan Graf                                                   yang berlawanan: Welsh–Powell lebih baik pada 50.0% kasus
+  Pewarnaan simpul yang sah memberikan warna berbeda                (23 graf), DSATUR pada 19.6% (9 graf), dan seri pada 30.4%
+kepada setiap pasangan simpul bertetangga. Bilangan kromatik        (14 graf), dengan DSATUR jauh lebih lambat. Perbedaan
+χ(G) adalah jumlah warna minimum yang memungkinkan.                 ini tidak dapat diselesaikan dengan menganggap salah satu
+Untuk setiap graf berlaku                                           studi keliru: kedua himpunan data berbeda dalam kepadatan,
+                                                                    ukuran, cara pembangkitan, dan aturan pemecah seri, sedan-
+                ω(G) ≤ χ(G) ≤ ∆(G) + 1,                      (1)    gkan persentase agregat dua populasi berbeda bukan estimasi
+dengan ω(G) ukuran klik terbesar dan ∆(G) derajat mak-              yang dapat dibandingkan langsung. Yang sah disimpulkan
+simum. Batas atas pada (1) dijamin oleh pewarnaan greedy            adalah bahwa peringkat relatif bergantung pada keluarga graf,
+dalam urutan apa pun, sehingga kedua heuristik yang diteliti        sehingga makalah ini menambahkan dua besaran yang dapat
+selalu menghasilkan pewarnaan sah dengan paling banyak              menjelaskan mengapa dua studi dengan algoritma yang sama
+∆(G) + 1 warna. Batas bawah ω(G) berguna untuk memver-              dapat berbeda kesimpulan: ruang perbaikan tersertifikasi dan
+ifikasi bahwa suatu hasil tidak dapat diperbaiki lagi pada          kepekaan penomoran.
+contoh-contoh kecil.
+                                                                           III. M ODEL P ENJADWALAN B ERBASIS G RAF
+   Welsh dan Powell [1] memperkuat batas atas tersebut. Jika
+d1 ≥ d2 ≥ · · · ≥ dn adalah barisan derajat G, maka                 A. Definisi
+                                                                      Misalkan V adalah himpunan mata kuliah dan E him-
+             χ(G) ≤ 1 + max min (di , i − 1) .               (2)
+                            1≤i≤n                                   punan pasangan mata kuliah yang tidak boleh dijadwalkan
+Pertidaksamaan (2) menjelaskan mengapa pengurutan menu-             bersamaan, sehingga G = (V, E) dengan |V | = n dan
+run berdasarkan derajat masuk akal: simpul berderajat tinggi        |E| = m. Untuk setiap mata kuliah u, misalkan Su himpunan
+diberi warna lebih awal, ketika masih banyak warna tersedia.        mahasiswa yang mengambilnya. Sisi muncul tepat ketika dua
+   Brélaz [4] mengusulkan DSATUR dengan gagasan                     mata kuliah berbagi mahasiswa:
+berbeda: alih-alih urutan statis, simpul dipilih secara adaptif             E = {{u, v} ⊆ V : u ̸= v, Su ∩ Sv ̸= ∅} .          (3)
+berdasarkan derajat saturasi, yaitu banyaknya warna berbeda
+pada tetangga yang sudah diwarnai, sehingga simpul yang             Persamaan (3) adalah definisi operasional Eksperimen B, yang
+paling “terjepit” diproses lebih dahulu. Varian yang diuji di       tidak memberikan graf secara langsung melainkan menurunk-
+sini adalah konstruksi greedy DSATUR, bukan DSATUR                  annya dari tabel pendaftaran.
+   Pewarnaan c : V → N0 sah jika c(u) ̸= c(v) untuk                   Jumlah warna heuristik H adalah batas atas yang layak
+setiap {u, v} ∈ E, dan jumlah warnanya adalah banyaknya            bagi bilangan kromatik, χ(G) ≤ kH (G), sehingga optimal-
+warna berbeda yang benar-benar dipakai, k(c) = | image(c) |.       itas hanya dinyatakan apabila kH (G) = χ(G) dan χ(G)
+Penulisan 1 + maxv c(v) hanya sah bila label warna kontigu         dibuktikan secara eksak dan independen. Keluaran penelitian
+0, . . . , k − 1. Tujuan optimisasi adalah meminimumkan k(c)       ini adalah jumlah slot yang dicapai heuristik menurut model
+dengan kendala tersebut, dan nilai optimumnya adalah bilan-        tersebut, bukan jadwal universitas yang siap pakai.
+gan kromatik χ(G).
+                                                                        IV. A LGORITMA W ELSH –P OWELL DAN DSATUR
+B. Kepadatan dan Derajat Saturasi
+                                                                      Kedua heuristik menghasilkan pewarnaan sah dengan pal-
+  Kepadatan graf didefinisikan untuk |V | ≥ 2 sebagai              ing banyak ∆(G) + 1 warna, sehingga keduanya merupakan
+                              2 |E|                                batas atas yang layak bagi χ(G), tetapi tidak menjamin
+                d(G) =                   ∈ [0, 1].           (4)   optimalitas. Pseudokode lengkap dan analisis kompleksitas
+                         |V | (|V | − 1)
+                                                                   keduanya dimuat pada Bagian I–II berkas materi pendukung
+Pada Eksperimen A, d(G) berbeda dari probabilitas pem-             (supplementary.pdf).
+bangkitan p karena jumlah sisi yang terealisasi bersifat acak.        Welsh–Powell mengurutkan simpul menurut derajat menu-
+Kedua besaran dilaporkan secara terpisah dan tidak diper-          run dan memecah seri berdasarkan pengenal simpul menaik,
+lakukan sebagai kuantitas yang identik.                            lalu memberi setiap simpul warna terkecil yang belum di-
+   Derajat saturasi yang menjadi dasar DSATUR didefinisikan        pakai tetangganya. Versi asli tahun 1967 yang membangun
+sebagai                                                            kelas warna satu per satu ekuivalen dengan formulasi greedy
+ sat(v) = |{ c(u) : u ∈ N (v), c(u) sudah terdefinisi }| , (5)     ini, dan kesetaraannya diverifikasi secara eksekusi, sehingga
+                                                                   versi berbiaya lebih rendah dapat dipakai pada seluruh in-
+dengan N (v) himpunan tetangga v. Besaran (5) hanya menghi-        stans uji; ini verifikasi empiris, bukan bukti umum. Waktu
+tung warna berbeda, bukan banyaknya tetangga yang sudah            O(n log n+m) dengan ruang O(n+m), dengan asumsi topeng
+berwarna.                                                          bit ∆(G) + 1 bit tersedia dalam satu operasi.
+                                                                      DSATUR memilih simpul berikutnya secara adaptif menurut
+C. Validasi dan Ukuran Kinerja                                     derajat saturasi (5) terbesar; seri dipecah oleh derajat terbesar,
+  Untuk memverifikasi bahwa suatu keluaran benar-benar sah,        lalu oleh pengenal simpul terkecil. Implementasi yang diuji
+dihitung jumlah sisi monokromatik                                  memakai heap biner dengan pembatalan malas, berjalan dalam
+                       X                                           O((n + m) log n) dengan ruang O(n + m). Implementasi
+              C(c) =        1 [ c(u) = c(v) ] ,         (6)        acuan O(n2 + m) diuji dan diwajibkan menghasilkan urutan
+                       {u,v}∈E                                     pemilihan serta pewarnaan yang identik.
+dan sebuah pewarnaan diterima hanya jika                              Pemecah seri adalah sumber ketergantungan pada
+                                                                   penomoran. Kedua algoritma memakai pengenal simpul
+                          C(c) = 0.                          (7)   v sebagai kunci terakhir. Karena itu dua graf isomorfik
+                                                                   yang hanya berbeda penomoran dapat menghasilkan jumlah
+Pemeriksaan (7) dijalankan pada setiap keluaran kedua algo-
+                                                                   warna berbeda, walaupun χ(G) dan ω(G) identik. Aturan
+ritma untuk seluruh 690 instans.
+                                                                   ini dinyatakan eksplisit karena menjadi dasar protokol kedua
+   Reduksi jumlah warna DSATUR relatif terhadap Welsh–
+                                                                   pada Bagian V-D.
+Powell didefinisikan sebagai
+                     kWP − kDSATUR                                 A. Verifikasi Eksak dan Celah Optimalitas
+              Rk =                 × 100%,                   (8)
+                          kWP                                         Perbandingan jumlah warna tidak dengan sendirinya me-
+dengan kWP dan kDSATUR berturut-turut jumlah warna kedua           nunjukkan jarak ke optimum. Untuk mengukurnya, bilangan
+algoritma pada graf yang sama. Nilai Rk > 0 berarti DSATUR         kromatik dihitung eksak dengan pencarian branch-and-bound
+memakai warna lebih sedikit, Rk = 0 berarti seri, dan Rk < 0       berurut DSATUR pada instans yang cukup kecil, memakai
+berarti Welsh–Powell lebih baik. Karena penyebutnya kWP ,          batas atas minimum kedua solusi greedy dan batas bawah
+nilai (8) tidak terdefinisi untuk graf kosong; graf kosong diuji   klik greedy. Pencarian dihentikan oleh batas waktu 60 detik
+terpisah dan tidak diikutkan dalam rata-rata.                      atau batas 2.000.000 simpul, dan penghentian itu tidak dengan
+                                                                   sendirinya berarti instans tidak terbukti.
+D. Asumsi dan Cakupan Model                                           Status terbukti ditetapkan bila dan hanya bila pencarian
+   Meminimumkan jumlah warna setara dengan memini-                 meninggalkan bukti yang sah, dan ada dua jenis bukti. Per-
+mumkan jumlah slot waktu hanya jika setiap mata kuliah             tama, sertifikat klika: bila batas bawah klik sama dengan batas
+berdurasi sama dan setiap slot berkapasitas tak terbatas. Model    atas, yaitu sebuah klika berukuran k sekaligus pewarnaan
+(3) karena itu hanya menangkap konflik yang terwakili sebagai      sah dengan k warna, maka L = χ = k. Pemeriksaan itu
+sisi; kendala dosen, ruang, dan waktu tidak dimodelkan, dan        dilakukan dua kali, sebelum pencarian dimulai dan sekali lagi
+pembahasannya dimuat pada Bagian VII.                              sesudah pencarian berhenti, karena batas atas dapat membaik
+selama pencarian. Kedua, bukti ketidakmungkinan: bila pen-        nisbah, dan dekomposisi (17) memakai hf , sehingga faktor
+carian menjelajahi seluruh ruang tanpa dipotong, maka tidak       100 tidak pernah masuk ke dalam aljabar.
+ada pewarnaan dengan kurang dari k warna, sehingga χ = k             Domain kedua besaran itu ditentukan oleh penyebutnya. hf
+walaupun L < k. Pencarian yang dipotong tanpa salah satu          terdefinisi bila kWP (G) > 0, dan syarat itu hanya gagal pada
+bukti itu dilaporkan sebagai belum terbukti, dengan selang        graf nol, yaitu graf dengan himpunan simpul kosong (n = 0,
+[L, U ] yang tetap sah. Dari 450 instans yang dicoba, 448         m = 0), yang mempunyai kWP = 0 dan tidak termasuk
+terbukti: 216 melalui sertifikat klika (184 sebelum dan 32        benchmark ini. Graf tanpa sisi dengan n ≥ 1 adalah kasus
+sesudah pencarian) dan 232 melalui bukti ketidakmungkinan;        berbeda dan bukan kasus yang dikecualikan: graf semacam
+dua sisanya, keduanya sel B besar, berhenti pada batas simpul     itu mempunyai χ = kWP = L = 1, karena pencari klika
+dengan L = 23 dan U = 24. Rincian per instans dimuat pada         greedy selalu dapat mengembalikan satu simpul sebagai klika
+round3/PROOF_STATUS.csv.                                          sepele, sehingga H = 0, hf = 0, dan h tetap terdefinisi.
+   Untuk instans yang χ(G)-nya terbukti, celah optimalitas        Nisbah persamaan (6) pada materi pendukung memerlukan
+heuristik H didefinisikan sebagai                                 syarat lebih kuat, yaitu kWP (G) > L(G); bila H = 0 nisbah
+                        kH − χ(G)                                 itu dinyatakan NA karena penyebutnya nol, bukan karena
+                GH =              × 100%,                   (9)   kWP = 0. Berbeda dengan celah (9), yang hanya dapat
+                          χ(G)
+                                                                  dihitung bila χ(G) terbukti, hf terdefinisi pada setiap instans
+dengan kH jumlah warna yang dipakai H. Nilai GH =                 sintetis dan pada instans nyata, dan hanya bergantung pada
+0 berarti heuristik mencapai bilangan kromatik, sedangkan         batas bawah yang sah.
+GH > 0 mengukur pemborosan relatif terhadap optimum.                 Dua peringatan menyertainya. Pertama, h adalah batas atas,
+  Untuk instans yang pencarian eksaknya tidak selesai, tidak      bukan perkiraan: nilai h yang besar tidak berarti ada algoritma
+ada celah yang dapat dihitung. Yang dilaporkan adalah batas       yang benar-benar mencapai batas itu. Kedua, karena L(G)
+yang sah,                                                         berasal dari pencarian greedy yang bergantung pada urutan
+             L(G) ≤ ω(G) ≤ χ(G) ≤ k ∗ (G),                (10)    simpul, h bergantung pada penomoran simpul; ketergantungan
+         ∗
+                                                                  itu diukur pada Bagian VI-F.
+dengan k (G) = min{kWP , kDSATUR } dan L(G) adalah                   Kebenaran pencarian eksak diverifikasi terhadap 120 graf
+ukuran klik yang ditemukan secara greedy. Penting dibedakan:      acak kecil (|V | ≤ 8) yang bilangan kromatiknya dihitung
+L(G) adalah klika yang berhasil ditemukan, bukan ω(G);            dengan pencarian menyeluruh, serta terhadap keluarga graf
+karena itu L(G) ≤ ω(G) dan L(G) tetap merupakan batas             yang bilangan kromatiknya diketahui: Kn , siklus ganjil dan
+bawah yang sah, sedangkan ω(G) sendiri tidak diketahui pada       genap, graf Petersen, graf Grötzsch, graf bipartit lengkap,
+instans besar. Dengan demikian celah H terkurung dalam            hiperkubus, dan graf kisi. Seluruh 120 kasus acak dan seluruh
+     kH − k ∗ (G)                                                 keluarga uji cocok.
+                  × 100% ≤ GH
+       k ∗ (G)                                                                  V. M ETODOLOGI E KSPERIMEN
+                                                          (11)
+                           kH − L(G)
+                         ≤           × 100%.                      A. Himpunan Data
+                             L(G)
+                                                                     Eksperimen A memakai model Erdős–Rényi G(n, p) [19]:
+Pertidaksamaan (11) adalah pernyataan tentang batas, bukan
+                                                                  setiap pasangan simpul diundi dari generator NumPy PCG64
+hasil eksak, dan tidak pernah dilaporkan sebagai celah terukur.
+                                                                  dan sisi ditambahkan bila nilainya kurang dari p. Kisi memuat
+B. Ruang Perbaikan yang Tersertifikasi                            |V | ∈ {20, 40, 60, 80, 100}, p ∈ {0.1, 0.3, 0.5, 0.7}, dan
+   Batas (10) memberikan cara mengukur, tanpa pencarian ek-       30 ulangan per sel, seluruhnya 600 instans, dengan benih
+sak, seberapa besar perbaikan yang masih mungkin dilakukan        diturunkan dari (|V |, p, ulangan) melalui SeedSequence
+oleh algoritma mana pun pada suatu instans. Karena setiap         sehingga dapat dibangkitkan ulang persis.
+algoritma menghasilkan k ≥ χ(G) ≥ L(G), selisih                      Eksperimen B tidak memberikan graf secara langsung:
+                                                                  tabel pendaftaran disimulasikan lebih dahulu, lalu graf ditu-
+                  H(G) = kWP (G) − L(G)                   (12)    runkan melalui (3). Setiap skenario menetapkan jumlah mata
+adalah batas atas jumlah warna (satuan: warna) yang dapat         kuliah, jumlah mahasiswa, jumlah semester, rentang beban
+dihemat oleh algoritma apa pun dibandingkan Welsh–Powell          studi, dan lebar jendela semester; bobot popularitas mata
+pada instans itu; h(G) di bawah adalah besaran persen tanpa       kuliah diambil dari distribusi Dirichlet agar sebagian menjadi
+satuan. Jika H(G) = 0, yaitu kWP (G) = L(G), maka                 mata kuliah layanan berderajat tinggi. Tiga skenario × 30
+χ(G) = kWP (G) dan Welsh–Powell terbukti optimal; tidak           benih = 90 instans, seluruhnya sintetis. Parameter lengkap
+ada algoritma yang dapat memperbaikinya. Besaran relatifnya       ketiga skenario dimuat pada Bagian V materi pendukung.
+didefinisikan lebih dahulu sebagai pecahan tanpa satuan,             Eksperimen C memakai satu graf dari arsip Dataset for
+                                                                  ETP [20] (CC BY 4.0): matriks kehadiran teranonimisasi berisi
+             kWP (G) − L(G)                                       975 mahasiswa, 156 mata kuliah, dan 3.129 pendaftaran unik,
+  hf (G) =                  ,       h(G) = 100 hf (G), (13)
+                kWP (G)                                           menghasilkan 1.029 sisi. Berkas diverifikasi dengan SHA-256
+dan disebut ruang tersertifikasi; h adalah bentuk persen dari     sebelum dipakai dan hanya matriks kehadiran yang dibaca.
+hf dan hanya dipakai pada tampilan. Seluruh penurunan,            Data ini adalah potret pendaftaran ujian satu institusi, bukan
+jadwal kuliah, sehingga hanya dipakai untuk menguji pola          sebagai keterangan dan kesimpulan subkelompok bertumpu
+bertahan pada graf nyata; hasilnya tidak digeneralisasi ke        pada uji tanda eksak dua sisi
+institusi atau jenis pendaftaran lain.                                               
+                                                                                           min(n+ ,n− )  
+                                                                                                                
+   Beban kerja sintetis karena itu 690 instans yang dievaluasi
+                                                                                               X        n 1 n 
+                                                                             p = min 1, 2                   2     ,  (14)
+berpasangan, menghasilkan 690 perbandingan langsung dan                              
+                                                                                                 i=0
+                                                                                                         i      
+1.380 eksekusi algoritma utama; tujuh pengukuran waktu
+berulang per instans bukan eksekusi primer. Struktur setiap in-   dengan n+ dan n− banyaknya pasangan yang masing-masing
+stans diukur (kepadatan, derajat, komponen, koefisien klaster,    menguntungkan salah satu algoritma dan n = n+ + n−
+batas bawah klik); koefisien klaster memisahkan dua rezim,        (pasangan seri dibuang). Bila n = 0, uji tidak terdefinisi dan
+mendekati p pada graf Erdős–Rényi dan jauh lebih tinggi pada     dilaporkan sebagai “tidak terdefinisi”, bukan sebagai p = 1;
+graf pendaftaran.                                                 melaporkan p = 1 pada kasus tanpa informasi akan terbaca
+                                                                  sebagai bukti kesetaraan, padahal bukan.
+B. Metrik dan Protokol Pengukuran                                    Kesetaraan bukan ketidaksignifikanan. Gagal menolak
+  Untuk setiap instans dan algoritma dicatat jumlah warna,        hipotesis nol bukan bukti bahwa kedua algoritma se-
+waktu eksekusi, kepadatan, jumlah sisi, derajat maksimum,         tara. Untuk Eksperimen B, yang dilaporkan adalah sebaran
+jumlah konflik (6), dan reduksi (8). Waktu diukur dengan          menang/seri/kalah beserta uji tanda eksak, dan setiap perny-
+time.perf_counter; setiap instans dijalankan tujuh kali           ataan kesetaraan bersifat deskriptif pada instans yang diamati.
+dan median dipakai sebagai ringkasan. Urutan di dalam satu        Tidak ada margin ekuivalensi yang ditetapkan sebelumnya,
+ulangan tetap: Welsh–Powell selalu diukur lebih dahulu, lalu      sehingga tidak ada uji ekuivalensi formal yang diklaim.
+DSATUR, tanpa pengacakan dan tanpa pemanasan eksplisit;
+                                                                  D. Dua Protokol Penomoran Simpul
+konsekuensi bias urutan dibahas pada Bagian V-E.
+                                                                     Kedua heuristik bersifat deterministik, tetapi determin-
+C. Analisis Statistik                                             isme tidak sama dengan invarian terhadap isomorfisme.
+   Rancangan bersifat berpasangan: kedua algoritma                Welsh–Powell mengurutkan simpul menurut (− deg(v), v) dan
+memproses graf yang identik, sehingga setiap perbandingan         DSATUR memecah seri dengan (−saturasi, − deg(v), v); ked-
+adalah pasangan dalam instans. Dua luaran ditetapkan lebih        uanya memakai indeks simpul v sebagai pemecah seri terakhir.
+dahulu sebagai uji primer: jumlah warna dan waktu eksekusi        Karena itu dua graf isomorfik yang hanya berbeda penomoran
+pada seluruh 690 instans. Uji yang dipakai adalah uji             dapat menghasilkan jumlah warna berbeda, walaupun χ(G)
+peringkat bertanda Wilcoxon dua sisi pada taraf α = 0.05,         dan ω(G) keduanya identik.
+dengan korelasi peringkat-biserial sebagai ukuran efek dan           Oleh sebab itu dilaporkan dua protokol yang berbeda dan
+selang kepercayaan bootstrap persentil 95% atas 10.000            tidak dicampur:
+resampel berpasangan dengan benih tetap. Pemanggilan                 1) Protokol asli. Graf dievaluasi dengan penomoran yang
+yang dipakai adalah scipy.stats.wilcoxon(x,                             dihasilkan pembangkit. Ini protokol yang dipakai selu-
+y, zero_method="wilcox",                                                ruh hasil utama.
+alternative="two-sided") dengan method pada                          2) Protokol penomoran acak. Untuk setiap graf dibangk-
+nilai bawaan "auto". Pada SciPy 1.18.1 aturan itu berbunyi:             itkan R = 20 permutasi acak π dari {0, . . . , n − 1},
+panjang vektor selisih di atas 50 selalu memakai aproksimasi            graf dibangun ulang dengan (π(u), π(v)) untuk setiap
+normal; di bawahnya dipakai uji eksak bila tidak ada pasangan           sisi (u, v), lalu kedua heuristik dijalankan. Untuk setiap
+seri maupun nilai nol, uji permutasi bila panjangnya paling             graf dilaporkan min k, max k, rata-rata, dan simpangan
+banyak 13, dan aproksimasi normal bila tidak. Pasangan                  baku lintas penomoran.
+seri dibuang menurut zero_method="wilcox", bukan                  Protokol kedua mengukur seberapa besar hasil bergantung
+diperlakukan sebagai selisih nol, sehingga n pada tabel adalah    pada penomoran, bukan pada struktur graf. Permutasi dibangk-
+banyak pasangan tak-nol, bukan banyak instans.                    itkan dari aliran acak yang dibenihkan oleh benih pembangkit
+   Seluruh analisis subkelompok (menurut p, |V |, dan ske-        instans itu sendiri, sehingga himpunan penomoran untuk satu
+nario) bersifat sekunder dan eksploratif. Untuk mengendalikan     graf tidak bergantung pada graf lain dalam satu jalankan;
+perbandingan berganda, nilai-p dalam setiap keluarga sub-         hasilnya deterministik dan dapat direproduksi.
+kelompok disesuaikan dengan prosedur step-down Holm, dan             Satuan analisis tetap graf. Dua puluh penomoran dari
+nilai mentah maupun tersesuaikan dilaporkan. Satuan analisis      satu graf bukan dua puluh pengamatan bebas karena berbagi
+adalah instans graf, bukan pengulangan pengukuran waktu: tu-      himpunan sisi, χ(G), dan ω(G). Agregat dihitung per graf
+juh pengukuran per instans diringkas menjadi median sebelum       lalu dirata-ratakan lintas graf, dan selang kepercayaan berasal
+pengujian, sehingga pengulangan tidak menggelembungkan            dari bootstrap yang meresampel graf. Memperlakukan 90×20
+ukuran sampel. Asumsi yang diperlukan: instans saling bebas       jalankan sebagai pengamatan bebas akan meremehkan galat
+dan selisih berpasangan tersebar simetris terhadap mediannya.     baku bila hasil lintas penomoran berkorelasi. Pada model efek
+   Aproksimasi normal uji Wilcoxon hanya layak bila banyak        acak sederhana dengan korelasi intra-graf ρ, varians rata-rata
+pasangan tak-nol cukup besar; pada Eksperimen B hanya ter-        per graf mengandung faktor 1 + (R − 1)ρ; analisis di bawah
+dapat tujuh pasangan tak-nol, sehingga uji itu dilaporkan hanya   menghindari asumsi ini dengan meresampel graf.
+                                                                           P            P               P
+E. Lingkungan, Reproduksibilitas, dan Pengujian                      100 ( i kWP,i − i kDSATUR,i )/ i kWP,i , bernilai 6.68%;
+   Seluruh eksperimen dijalankan pada Windows 11 (ARM64,             kedua angka dihitung dari baris per graf yang sama, bukan
+8 inti logis) dengan Python 3.13.15; versi pustaka dan identitas     dari P          P dibulatkan pada kalimat sebelumnya. Nis-
+                                                                           rata-rata yang
+prosesor direkam otomatis, dan setiap instans memiliki sidik         bah      kWP / kDSATUR adalah 1.0716, jadi angka 6.68%
+jari SHA-256 atas daftar sisinya. Untuk waktu, setiap instans        bukan nisbah itu dan tidak boleh disebut sebagai nisbah.
+dijalankan tujuh kali, dan di dalam setiap ulangan Welsh–            Selang kepercayaan bootstrap 95% untuk selisih rata-rata
+Powell selalu diukur lebih dahulu, baru DSATUR, dengan               adalah [−0.86, −0.73] warna. Uji Wilcoxon memberikan p =
+urutan yang tetap dan tidak diacak: urutannya tidak bergantian       4.2 × 10−66 dan r = −0.95, yaitu efek besar yang konsisten
+dan tidak dikontrabalans. Akibatnya DSATUR selalu berada             arahnya.
+pada posisi kedua, sehingga bias urutan sistematis tidak dapat          Namun keunggulan itu tidak universal. Dari 690 instans,
+disingkirkan dari data ini; itu sebabnya nisbah waktu dibaca         DSATUR menang pada 390 instans, seri pada 285 instans, dan
+sebagai perbandingan dua implementasi pada satu mesin,               kalah pada 15 instans. Kemenangan Welsh–Powell terkonsen-
+bukan sebagai pengukuran kecepatan bebas bias. Yang dicatat          trasi pada graf kecil hingga sedang dengan kepadatan menen-
+adalah median per instans, selisih berpasangan, dan median           gah hingga tinggi. Nilai maksimum yang teramati adalah 30
+tujuh pengukuran; tidak ada peregangan garbage collector             warna untuk Welsh–Powell dan 29 warna untuk DSATUR,
+dan tidak ada pemanasan eksplisit. Batas proses sebelum dan          keduanya pada |V | = 100 dan p = 0.7.
+sesudah pengukuran tidak direkam, sehingga angka waktu               B. RQ2: Pengaruh Kepadatan
+adalah komponen algoritma, bukan latensi end-to-end. Net-
+                                                                        Pada rentang kepadatan yang diuji, jumlah warna kedua
+workX hanya dipakai untuk audit struktur dan validasi silang;
+                                                                     algoritma cenderung naik seiring d(G) dan derajat maksimum;
+kedua algoritma yang dievaluasi diimplementasikan secara
+                                                                     ini pola deskriptif antarlevel p, bukan hasil regresi bentuk
+independen.
+                                                                     linear.
+   Karena waktu eksekusi tidak dapat direproduksi persis,
+                                                                        Dua ukuran yang berbeda arah. Perlu dibedakan dua be-
+seluruh keluaran yang dikutip naskah dibekukan pada snapshot
+                                                                     saran yang sering tertukar. Reduksi relatif
+results/frozen/v7 dengan digest SHA-256 per berkas.
+Pemeriksa klaim membaca snapshot itu, bukan pengukuran                                   kWP,i − kDSATUR,i
+                                                                                  Ri =                     × 100%               (15)
+baru, sehingga menjalankan ulang benchmark tidak dapat                                         kWP,i
+mengubah angka yang diperiksa tanpa terdeteksi. Rincian              menyatakan proporsi warna yang dihemat, sedangkan reduksi
+perangkat keras, daftar keluarga graf uji, dan perintah repro-       absolut
+duksi dimuat pada Bagian XII materi pendukung.                                       Di = kWP,i − kDSATUR,i               (16)
+   Seluruh 690 graf bersifat sintetis; satu graf ujian nyata tidak
+termasuk kumpulan inferensi dan tidak memuat penghitung,             menyatakan banyaknya slot yang dihemat. Pada Eksperi-
+dosen, atau batas kapasitas lain. Protokol penomoran yang            men A, R menurun monoton terhadap kepadatan (11.14%,
+dipakai adalah prosedur eksploratoris: benih yang tercatat           8.19%, 8.04%, 5.49% untuk p = 0.1 sampai 0.7), tetapi
+menjamin reproduksibilitas, bukan stabilitas lintas benih.           D tidak: nilainya 0.573, 0.820, 1.153, dan 1.087 warna,
+   Sebelum eksperimen dijalankan, 332 uji otomatis dieksekusi        memuncak pada p = 0.5 lalu sedikit menurun. Kedua pola itu
+dan seluruhnya lulus. Untuk setiap keluaran diperiksa bahwa          benar sekaligus dan tidak saling menyanggah, karena penyebut
+pewarnaan sah, jumlah warna konsisten dengan warna yang              R ikut membesar seiring kepadatan.
+dipakai, dan bahwa k ≤ ∆(G)+1. Uji kesetaraan memastikan                Konsekuensinya, “keunggulan DSATUR menyusut seiring
+versi greedy Welsh–Powell sama dengan versi pemindaian               kepadatan” hanya sah untuk ukuran relatif; dalam satuan slot,
+kelas warna, dan versi heap DSATUR sama dengan versi                 puncaknya terjadi pada kepadatan menengah. Bagi penyusun
+acuan O(n2 + m); pencari eksak diuji terhadap keluarga graf          jadwal, D lebih dekat ke kepentingan praktis dan R ke
+yang diketahui dan terhadap pencarian menyeluruh pada 120            penghematan relatif terhadap Welsh–Powell, bukan ke jarak
+graf acak kecil.                                                     ke optimum.
+                                                                        Penjelasan konsisten data: graf renggang masih longgar
+               VI. H ASIL DAN P EMBAHASAN                            sehingga saturasi menghindari pemborosan, sedangkan graf
+   Pemeriksaan (7) pada seluruh 690 instans sintetis dan satu        padat membuat derajat saturasi cepat seragam dan keuntungan
+instans nyata menghasilkan nol konflik pada setiap keluaran.         DSATUR menyusut. Ini interpretasi, bukan teorema.
+A. RQ1: Jumlah Warna                                                 C. RQ3: Waktu Eksekusi
+   Rata-rata jumlah warna setiap sel dimuat pada materi                 Rincian per sel dimuat pada materi pendukung. Welsh–
+pendukung. Pada seluruh 690 instans, Welsh–Powell memer-             Powell lebih cepat pada setiap sel: nisbah rata-rata median
+lukan rata-rata 11.89 warna dan DSATUR 11.10 warna. Dua              waktu DSATUR terhadap Welsh–Powell adalah 3.09 secara
+besaran yang mirip itu dibedakan denganPtegas. Rata-rata             keseluruhan, dengan nilai antara 2.92 dan 3.13 menurut kepa-
+reduksi relatif per graf adalah R̄ = n1 i Ri dengan Ri               datan p; ini adalah nisbah dua rata-rata median, bukan rata-rata
+menurut (8), dan nilainya 7.17%. Reduksi rata-rata, yaitu            nisbah per graf dan bukan percepatan terukur. Karena urutan
+selisih kedua rata-rata di atas dibagi rata-rata Welsh–Powell,       pengukuran tidak dikontrabalans (Welsh–Powell selalu diukur
+lebih dahulu), selisih itu memuat kemungkinan bias urutan         nisbah agregat. Nisbah masing-masing terhadap rata-rata ru-
+yang tidak dapat dipisahkan dari data ini. Uji Wilcoxon pada      ang tersertifikasi, dihitung dari nilai penuh, adalah 0.2420
+waktu memberikan p = 1.2 × 10−114 dan r = 1.00, yaitu efek        pada A dan 0.2439 pada B. Kedekatan itu kebetulan: keduanya
+besar; r itu merangkum peringkat selisih, bukan bukti bahwa       nisbah dua rata-rata persentase, bukan proporsi instans dan
+setiap pasangan bertanda sama.                                    bukan laju penyerapan, sehingga tidak dijadikan klaim. Pada
+   Pola pertumbuhannya sesuai analisis kompleksitas di            22
+                                                                  P blok A dan B dengan     P penyebut tak-nol, nisbah agregat
+Bagian IV: Welsh–Powell mendekati linear terhadap n +                (kWP − kDSATUR )/ (kWP − L) berkisar 0.115–0.605
+m, sedangkan DSATUR lebih curam karena biaya O((n +               dengan median 0.248 dan tidak konstan antarsel.
+m) log n) dan pengelolaan heap. Pada |V | = 100 dan p = 0.7
+waktu mediannya 5.59 ms berbanding 1.83 ms. Angka absolut
+dan rasionya bergantung pada mesin dan implementasi; kurva
+hingga |V | = 100 ini konsisten dengan kompleksitas yang
+diturunkan, tetapi tidak membuktikannya.
+
+D. RQ4: Kondisi Keunggulan Masing-Masing                          F. Pensertifikatan dan Kepekaan Penomoran
+
+   Reduksi rata-rata naik dari 5.23% pada |V | = 20 menjadi
+10.34% pada |V | = 60, lalu menurun menjadi 8.61% pada
+|V | = 100. Pola ini diamati untuk kombinasi |V | dan p              Ruang tersertifikasi (13) terdefinisi pada seluruh 690 instans
+yang diuji; ia tidak menyatakan bahwa kepadatan terukur d(G)      sintetis dan satu instans nyata, termasuk 242 instans yang
+adalah penyebabnya, dan tidak ada bukti bahwa suatu ukuran        χ(G)-nya tidak terbukti, sehingga mengisi celah yang tidak
+graf “paling menyerupai” pendaftaran nyata.                       dapat diisi celah optimalitas (9).
+   Sebaliknya, Welsh–Powell tetap kompetitif ketika graf kecil       Secara agregat tingkat pensertifikatan turun dari 86.7%
+atau sangat padat. Pada |V | = 20 dan p = 0.1, 24 dari 30         pada penomoran asli menjadi 57.2% pada penomoran acak.
+instans berakhir seri; pada p = 0.5 dan p = 0.7 dengan ukuran     Kedua angka tidak sejenis: 86.7% adalah proporsi graf yang
+yang sama, Welsh–Powell menang pada tiga dan satu instans.        tersertifikasi pada satu penomoran, sedangkan 57.2% adalah
+Karena Welsh–Powell juga sekitar tiga kali lebih cepat, pada      rata-rata proporsi penomoran tersertifikasi per graf; keduanya
+sel |V | = 20 keputusan antara satu warna tambahan dan waktu      dilaporkan sebagai ringkasan deskriptif dan tidak boleh dibaca
+komputasi bergantung pada prioritas penyusun jadwal; data ini     sebagai selisih poin persentase yang terbanding langsung.
+tidak menetapkan mana yang lebih bernilai.
+                                                                    Memisahkan dua sumber ruang. Ruang h dapat muncul
+E. Eksperimen B: Graf Pendaftaran Terstruktur                     karena Welsh–Powell benar-benar jauh dari optimum, atau
+                                                                  karena batas bawah kliknya lemah. Keduanya dapat dipisahkan
+   Pada protokol asli, hasil graf turunan simulasi pendaftaran
+                                                                  pada 448 instans yang χ(G)-nya terbukti, dengan menyisipkan
+berbeda secara kualitatif dari Eksperimen A. Dari 90 instans,
+                                                                  χ(G) ke dalam pembilang. Dekomposisi ditulis untuk pecahan
+83 berakhir seri, DSATUR menang pada 5 instans, dan Welsh–
+                                                                  hf , dan bentuk persennya diperoleh dengan mengalikan kedua
+Powell menang pada 2 instans. Reduksi rata-rata 0.00% untuk
+                                                                  ruas dengan 100:
+program kecil, 0.48% untuk program menengah, dan 0.11%
+untuk program besar. Uji tanda eksak (14) atas tujuh pasangan
+tak-nol memberi p = 0.453; untuk program kecil tidak
+ada pasangan tak-nol sehingga uji tidak terdefinisi; program
+menengah p = 0.500 (n = 2) dan program besar p = 1.000                     kWP − χ(G)   χ(G) − L
+                                                                    hf =              +           ,               h = 100 hf . (17)
+(n = 5). Tidak satu pun dari nilai itu menolak hipotesis                      kWP         kWP
+                                                                           |   {z   }   | {z    }
+nol, tetapi seperti ditegaskan di Bagian V-D, itu bukan bukti               perbaikan nyata   kelonggaran batas
+kesetaraan.
+   Mengapa keunggulannya menyusut: ruang yang tersisa.
+(12) memberikan penjelasan. Pada 90 graf pendaftaran,
+Welsh–Powell sudah mencapai batas klik pada 78 instans            Kedua suku berskala sama terhadap kWP , sehingga jumlah-
+(86.7%), sehingga ruang tersertifikasi rata-rata hanya h =        nya tepat hf sebelum pembulatan. Pada A perbaikan ny-
+0.80%; pada 600 graf acak angkanya 7.8% dan h = 33.95%.           ata 15.0652% dan kelonggaran batas 10.9054%, dengan to-
+Keseragaman hasil bukan karena kedua urutan mengambil             tal 25.9707%; pada B 0.4575% dan 0.2222%, dengan total
+keputusan sama, melainkan karena keduanya berada dekat            0.6797%. Tiap angka dibulatkan sendiri dari nilai penuh,
+batas yang tidak dapat dilampaui; pernyataan ini tentang batas,   sehingga jumlah dua komponen tercetak pada A (25.9706%)
+bukan mekanisme internal.                                         berbeda 0.0001 poin persentase dari totalnya; selisih itu murni
+   Rata-rata per graf yang benar-benar dihemat DSATUR             pembulatan. Nisbah rata-rata suku pertama terhadap rata-rata
+terhadap kWP adalah 8.215% pada Eksperimen A dan 0.195%           total adalah 58.0%, dan itu bukan proporsi instans yang
+pada B, keduanya rata-rata persentase per graf dan bukan          membaik.
+                                               Pensertifikatan                                            Ruang dan perbaikan
+                                                                                                                                            Artefak penomoran pada program kecil. Efeknya tidak ser-
+                                                                                                     40                                 agam (Tabel I). Pada program menengah dan besar, tingkat
+   Proporsi graf tersertifikasi (%)
+
+                                      100                                                                                 Ruang h (%)
+                                                                                                           33.95                        pensertifikatan praktis berubah di bawah penomoran acak
+
+
+
+
+                                                                         Rata-rata persen per graf
+                                                             86.7%                                   35                   Gain DS (%)
+                                      80                                                             30                                 (80.0% menjadi 82.5% dan 80.0% menjadi 80.0%, satu angka
+                                                                                                     25                                 desimal sepanjang tabel). Karena tidak ada uji ekuivalensi den-
+                                      60
+                                                                                                     20                                 gan margin yang ditetapkan, angka-angka ini bersifat deskrip-
+                                      40                                                             15                                 tif dan tidak menopang klaim kesetaraan; tingkat penserti-
+                                                                                                     10            8.22
+                                                                                                                                        fikatan pada penomoran acak 82.5% (selang kepercayaan boot-
+                                      20
+                                              7.8%                                                   5
+                                                                                                                                        strap graf 95%: 68.7–94.0%) dan 80.0% (65.7–92.8%). Pada
+                                                                                                                            0.80 0.20
+                                       0                                                             0
+                                                                                                                                        program kecil, 30 dari 30 graf tersertifikasi pada protokol asli
+                                             A: acak        B: daftar                                       A: acak         B: daftar   tetapi hanya 9.0% (6.7–11.5%) pada penomoran acak, ruang
+                                                                                                                                        tersertifikasi naik dari 0.00% menjadi 15.82%, dan DSATUR
+Fig. 1: Dua panel dengan sumbu linier terpisah. Kiri: pro-                                                                              memenangi 91.0% penomoran (88.5–93.3%). Perlu ditegaskan
+porsi graf yang tersertifikasi kWP = L pada 600 graf acak                                                                               apa yang dihitung: pada protokol asli, 100% adalah proporsi
+dan 90 graf pendaftaran (skala 0–100%). Kanan: rata-rata                                                                                graf yang tersertifikasi, sedangkan 9.0% pada protokol acak
+ruang tersertifikasi h (persen per graf) dan rata-rata perbaikan                                                                        adalah rata-rata proporsi penomoran tersertifikasi per graf,
+DSATUR relatif terhadap kWP (persen per graf), keduanya                                                                                 bukan proporsi graf yang tersertifikasi paling sedikit sekali.
+pada sumbu 0–40%. Nilai pada panel kanan adalah persentase                                                                              Di antara 30 graf program kecil, seluruhnya tersertifikasi
+per graf, bukan poin persentase dan bukan nisbah agregat.                                                                               pada penomoran asli dan tidak satu pun tersertifikasi pada
+                                                                                                                                        keseluruhan 20 penomoran acaknya; pada 5 graf bahkan tidak
+   Hasil protokol asli tidak invarian terhadap penomoran.                                                                               ada satu pun penomoran acak yang tersertifikasi.
+Pada 20 penomoran acak per graf, jumlah warna Welsh–Powell                                                                                  Perbandingan langsung di bawah penomoran acak, den-
+berubah pada 42.2% graf dan DSATUR pada 1.1%. “Berubah”                                                                                 gan kedua algoritma selalu dievaluasi pada graf berlabel
+berarti jumlah warna berbeda dari jumlah pada penomoran                                                                                 sama, adalah: pada program kecil DSATUR menang 91.0%,
+asli untuk paling sedikit satu penomoran; pembandingnya                                                                                 seri 9.0%, Welsh–Powell 0.0%; program menengah 6.7%,
+adalah penomoran asli ditambah 20 penomoran acak, jadi                                                                                  92.7%, 0.7%; program besar 7.8%, 87.7%, 4.5%. Sebaran
+cacahnya 38 dari 90 graf untuk Welsh–Powell dan 1 dari 90                                                                               menang/seri/kalah ini bersifat deskriptif pada penomoran yang
+untuk DSATUR. Arah perbandingan WP–DSATUR berubah                                                                                       diamati; tanpa uji ekuivalensi bermargin ia tidak menopang
+pada 39 graf (43.3%) bila jalankan asli ikut diperhitungkan,                                                                            klaim kesetaraan, melainkan hanya merangkum hasil protokol
+dan pada 34 graf (37.8%) bila hanya ke-20 penomoran acak                                                                                ini.
+yang dibandingkan sesamanya. Angka 39/90 berasal dari satu                                                                                  Intervensi menyingkirkan beberapa penjelasan, bukan mem-
+penjalanan pada benih tetap 20240517; stabilitas lintas benih                                                                           buktikan mekanisme unik. Lima intervensi terkendali men-
+tidak diklaim, dan sapuan tujuh benih eksploratif sebelumnya                                                                            gubah hanya pemetaan mata kuliah ke nomor, tanpa menyen-
+(33–37 graf) tidak dibekukan sehingga tidak dipakai sebagai                                                                             tuh topologi atau barisan derajat (Bagian X dan Tabel VIII
+bukti.                                                                                                                                  pada materi pendukung). Pada program kecil, pensertifikatan
+                                                                                                                                        tetap 100.0% ketika nomor diacak di dalam setiap semester
+                                                                                                                                        dan 96.7% ketika urutan dibalik, tetapi turun ke 51.2% ketika
+TABLE I: Pensertifikatan optimalitas di bawah dua protokol                                                                              blok semester diacak dan 8.2% ketika seluruh nomor dia-
+pada Eksperimen B: penomoran simpul asli versus rata-                                                                                   cak. Intervensi ini mendukung penjelasan yang lebih sempit
+rata R = 20 penomoran acak. Kedua kolom angka persen                                                                                    dan bersifat tentatif: penomoran memengaruhi hasil melalui
+memakai estimand yang berbeda dan tidak boleh dikurangkan                                                                               rentang nomor yang diterima tiap blok semester, bukan melalui
+satu sama lain: kolom “asli” adalah proporsi graf yang                                                                                  kedekatan nomor di dalam blok. Karena satu mekanisme
+tersertifikasi pada satu penomoran, sedangkan kolom “acak”                                                                              internal belum diisolasi secara definitif, 30 dari 30 seri pada
+adalah rata-rataP proporsi penomoran tersertifikasi per graf,                                                                           program kecil tidak boleh dilaporkan sebagai bukti kesetaraan.
+yaitu n1 i R1 r ⊮[kWP (i, r) = L(i, r)]. Selisih antarkolom
+          P
+                                                                                                                                            Setiap sertifikat tetap sah di bawah penomoran apa
+karena itu bukan selisih poin persentase yang terbanding                                                                                pun: klika berukuran L membuktikan χ(G) ≥ L ter-
+langsung. Angka pada tabel adalah ringkasan deskriptif; selang                                                                          lepas dari nama simpul; yang bergantung pada penomoran
+kepercayaan 95% dari “bootstrap” graf dilaporkan pada teks,                                                                             hanyalah tingkat terbuktinya kWP = L. Pada Eksper-
+bukan pada tabel ini.                                                                                                                   imen A, DSATUR memenangi 385 dari 600 graf pada
+                                                                                                                                        penomoran asal (64.2%), sedangkan pada penomoran acak
+                                                              kWP = L (%) Ruang relatif (%)
+                                                                                                                                              P600proporsi
+                                                                                                                                        rata-rata      P20 kemenangannya atas 20 penomoran        adalah
+                                            Skenario   n       Asli     Acak                                Asli → acak                   1          1
+                                                                                                                                                                                  (i, r)] =   7 719
+                                                                                                                                        600     i=1 20    r=1 ⊮[DS  menang pada               12 000 =
+                                            kecil    30 100.0            9.0                               0.00 → 15.82                 0.64325 (64.3%). Angka kedua adalah rata-rata proporsi per
+                                            menengah 30 80.0            82.5                                1.45 → 1.27
+                                            besar    30 80.0            80.0                                0.95 → 0.97
+                                                                                                                                        graf, dihitung dari 7.719 indikator kemenangan atas 12.000
+                                                                                                                                        pasangan (graf, penomoran); ia bukan cacah graf dan tidak
+                                            Total      90      86.7     57.2                                0.80 → 6.02
+                                                                                                                                        boleh dibaca sebagai cacah. Keduanya ringkasan deskriptif,
+bukan uji ekuivalensi.                                              sehingga ω(G) ≥ 13; karena pewarnaan sah dengan 13 warna
+                                                                    juga ada, χ(G) = 13 terbukti dan kedua heuristik optimal
+G. Portofolio Adaptif Tersertifikasi                                pada instans ini. DSATUR tetap 3.75 kali lebih lambat (1.58
+   Portofolio adaptif dapat mengurangi kerja DSATUR tanpa           ms berbanding 0.42 ms).
+mengorbankan kualitas: jalankan Welsh–Powell; bila kWP =              Secara struktural graf nyata berada di antara kedua kelu-
+L dengan L batas bawah klika yang tervalidasi, serti-               arga sintetis: koefisien klasternya 0.649, dibandingkan 0.397
+fikatnya membuktikan optimalitas sehingga DSATUR tidak              pada Eksperimen A dan 0.776 pada Eksperimen B. Hasilnya
+perlu dijalankan. Pada graf tidak tersertifikasi, jalankan          menyerupai Eksperimen B karena pada kedua kasus batas
+DSATUR dan ambil pewarnaan lebih sedikit. Kualitasnya               bawah klik tercapai, bukan karena kedua urutan mengambil
+min{kWP , kDSATUR } menurut konstruksi, dan itu jaminan,            keputusan yang sama: pada graf ini kWP = kDS = L = 13,
+bukan hasil pengukuran. Pada Eksperimen B, tingkat berhenti         sehingga tidak ada ruang tersisa bagi algoritma mana pun.
+86.7% (CI 95% 78.9–93.3) berarti DSATUR dapat dilewati
+pada 86.7% instans; tingkat itu berlaku untuk penomoran asli        J. Pembahasan
+yang dilaporkan, bukan untuk penomoran lain. Biaya end-to-             Jawaban RQ1 adalah DSATUR, dengan empat kualifikasi:
+end portofolio ini—pembangunan graf, inisialisasi, pencarian        bergantung pada kepadatan dan ukuran reduksi; menyusut
+klika, dan validasi sertifikat—tidak diukur dalam penelitian ini,   menjadi 0.20% reduksi rata-rata pada graf pendaftaran ter-
+sehingga penghematan waktu nyata tidak dapat dinyatakan.            struktur tanpa bukti kesetaraan; tidak seragam pada instans
+Portofolio di sini adalah usulan prosedur beserta jaminan           yang terbukti optimal; dan bergantung pada penomoran sim-
+kualitasnya, bukan hasil eksperimen yang tervalidasi.               pul.
+                                                                       Penjelasan bukan konvergensi urutan: penomoran mengubah
+H. Verifikasi Optimalitas                                           urutan, tetapi ruang yang tersedia hampir nol. Ini perny-
+   Celah optimalitas menurut (9) terukur pada 448 dari 450          ataan tentang batas, bukan mekanisme internal. Determinisme
+instans yang dicoba (99.6%), yaitu 64.9% dari seluruh bench-        tidak sama dengan invarian isomorfisme; satu angka dari satu
+mark; rincian per sel dimuat pada tabel celah optimalitas pada      penomoran berisiko melaporkan artefak. Nomor administrasi
+materi pendukung. Dari 448 instans terbukti, 216 disertifikasi      relevan, tetapi arahnya tak dapat diprediksi tanpa asal nomor
+oleh klika yang ukurannya sama dengan jumlah warna (184             itu.
+sebelum pencarian, 32 sesudahnya) dan 232 oleh pencarian
+eksak yang menjelajahi seluruh ruang, sehingga buktinya tidak                            VII. K ETERBATASAN
+memerlukan klika berukuran χ(G). Dua instans tidak terbukti,           Validitas eksternal. Satu graf nyata diuji dan pola utamanya
+keduanya program besar dengan batas bawah 23 dan batas atas         bertahan, tetapi bukti itu terbatas pada satu institusi, satu potret
+24; keduanya berhenti pada batas simpul 2.000.000, bukan            pendaftaran, dan satu graf.
+pada batas waktu. Batas simpul itu juga memotong satu                  Cakupan model dan algoritma. Model hanya memuat
+instans program menengah, tetapi di sana batas bawah sudah          kendala konflik mata kuliah; dosen, ruang, dan preferensi
+menyamai batas atas ketika pemotongan terjadi, sehingga             waktu tidak dimodelkan. Yang dievaluasi hanya dua heuristik
+instans tersebut tetap terbukti; jadi pemotongan tidak otomatis     konstruktif; metaheuristik dan pemrograman bilangan bulat
+berarti “tidak terbukti”. Yang menentukan status adalah bukti       tidak dibandingkan.
+yang tersisa pada saat pencarian berhenti, bukan jenis batas           Optimalitas. Bilangan kromatik terbukti pada 448 dari 690
+yang tercapai. Secara agregat, Welsh–Powell memakai rata-           instans (64.9%); untuk 242 sisanya, terutama |V | ≥ 80 dan sel
+rata 15.73% warna lebih banyak daripada optimum, sedan-             padat pada |V | = 60, hanya batas (10) yang berlaku. Ruang
+gkan DSATUR 7.06%. DSATUR mencapai χ(G) pada 61.2%                  tersertifikasi (13) terdefinisi pada semua instans, tetapi ia batas
+instans dan Welsh–Powell pada 38.6%. Pola celahnya memper-          atas, bukan celah terukur.
+jelas RQ1. Pada |V | = 20, DSATUR sudah dekat ke optimum               Pengukuran waktu. Waktu bergantung pada perangkat keras,
+(celah 1.11–4.17%) sedangkan Welsh–Powell belum (7.53–              sistem operasi, dan beban mesin, sehingga nilai absolut
+11.37%); pada |V | = 40 celah keduanya membesar (DSATUR             maupun rasio tidak dapat dipindahkan ke lingkungan lain.
+7.50–14.58%, Welsh–Powell 17.75–25.19%); pada |V | = 60                Inferensi statistik. Analisis subkelompok bersifat eksploratif
+dan p ≥ 0.3 celah DSATUR 15.91–17.14%. Pada |V | = 60               dan dikoreksi Holm di dalam keluarganya masing-masing,
+dan p = 0.5, DSATUR tidak sekali pun mencapai χ(G).                 bukan konfirmatori; rincian keluarga, penyebut, dan penan-
+Pada graf pendaftaran terstruktur, celah keduanya praktis nol       ganan nilai hilang ada pada Bagian VII dan Tabel III materi
+(0.00–1.01%). Keunggulan DSATUR karena itu bukan sekadar            pendukung. Uji Wilcoxon pada Eksperimen B tidak memiliki
+perbedaan relatif: pada graf acak berukuran sedang keduanya         pasangan tak-nol yang cukup (0, 2, dan 5 pada program
+jauh dari optimum, dan DSATUR hanya lebih dekat.                    kecil, menengah, besar), sehingga subkelompok disimpulkan
+                                                                    dengan uji tanda eksak dan Wilcoxon hanya dilaporkan se-
+I. Studi Kasus pada Graf Pendaftaran Nyata                          bagai keterangan. Uji tanda gabungan seluruh B (5 lawan 2,
+  Pada graf nyata (Eksperimen C) dengan 156 mata kuliah             p = 0.453) berada di luar kedua keluarga, tidak dikoreksi,
+dan 1.029 sisi (d = 0.085), Welsh–Powell dan DSATUR                 dan deskriptif. Pembacaan yang sah terbatas pada campuran
+sama-sama memakai 13 warna. Klik berukuran 13 ditemukan,            instans yang diuji, bukan pada populasi jadwal yang lebih luas.
+Kepekaan penomoran. Hasil protokol asli bergantung pada                       [6] P. Healy and A. Ju, “An experimental analysis of vertex coloring
+penomoran simpul yang dihasilkan pembangkit; pada program                         algorithms on sparse random graphs,” in Applied Algorithms, ser. Lecture
+                                                                                  Notes in Computer Science. Cham, Switzerland: Springer, 2014, pp.
+kecil ketergantungan itu membatalkan klaim kesetaraan, pada                       174–186.
+program menengah dan besar angka yang tersedia bersifat                       [7] E. Malaguti and P. Toth, “A survey on vertex coloring problems,”
+deskriptif dan tidak mendukung klaim ekuivalensi.                                 International Transactions in Operational Research, vol. 17, no. 1, pp.
+                                                                                  1–34, 2010.
+                        VIII. K ESIMPULAN                                     [8] R. M. R. Lewis, A Guide to Graph Colouring: Algorithms and Appli-
+                                                                                  cations, 2nd ed. Cham, Switzerland: Springer, 2021.
+   Penelitian ini membandingkan Welsh–Powell dan DSATUR                       [9] D. de Werra, “Heuristics for graph coloring,” in Computational Graph
+                                                                                  Theory, ser. Computing Supplementum.          Vienna, Austria: Springer,
+greedy secara berpasangan pada 690 instans sintetis dan                           1990, pp. 191–208.
+satu graf pendaftaran nyata. Pada protokol penomoran asli,                   [10] T. R. Jensen and B. Toft, Graph Coloring Problems. New York, NY,
+DSATUR memakai rata-rata 11.10 warna berbanding 11.89                             USA: Wiley, 1995.
+                                                                             [11] G. J. Chaitin, “Register allocation and spilling via graph coloring,” in
+(rata-rata reduksi relatif per graf sebesar 7.17%; reduksi rata-                  Proceedings of the SIGPLAN ’82 Symposium on Compiler Construction,
+rata, yaitu selisih kedua rata-rata itu terhadap rata-rata Welsh–                 Boston, MA, USA, 1982, pp. 98–101.
+Powell, sebesar 6.68%; p = 4.2 × 10−66 , r = −0.95) dan                      [12] F. T. Leighton, “A graph coloring algorithm for large scheduling
+                                                                                  problems,” Journal of Research of the National Bureau of Standards,
+menang pada 390 dari 690 instans, tetapi 3.09 kali lebih lambat                   vol. 84, no. 6, 1979.
+menurut nisbah dua rata-rata median. Reduksi relatif menyusut                [13] D. de Werra, “An introduction to timetabling,” European Journal of
+dari 11.14% pada p = 0.1 menjadi 5.49% pada p = 0.7,                              Operational Research, vol. 19, no. 2, pp. 151–162, 1985.
+                                                                             [14] M. W. Carter, G. Laporte, and S. Y. Lee, “Examination timetabling:
+sedangkan reduksi absolut memuncak pada p = 0.5; kedua                            Algorithmic strategies and applications,” Journal of the Operational
+besaran tidak searah dan dilaporkan terpisah.                                     Research Society, vol. 47, no. 3, pp. 373–383, 1996.
+   Dua hasil metodologis membatasi pembacaan angka itu.                      [15] E. K. Burke and S. Petrovic, “Recent research directions in automated
+                                                                                  timetabling,” European Journal of Operational Research, vol. 140, no. 2,
+Pertama, ruang perbaikan tersertifikasi menjelaskan men-                          pp. 266–280, 2002.
+gapa keunggulan DSATUR menyusut pada graf pendaftaran:                       [16] E. K. Burke, B. McCollum, A. Meisels, S. Petrovic, and R. Qu,
+Welsh–Powell sudah mencapai batas bawah klik pada 86.7%                           “A graph-based hyper-heuristic for educational timetabling problems,”
+                                                                                  European Journal of Operational Research, vol. 176, no. 1, pp. 177–192,
+instans dengan ruang tersisa 0.80%, dibandingkan 7.8% dan                         2007.
+33.95% pada graf acak. Kedua, hasil itu bergantung pada                      [17] H. Babaei, J. Karimpour, and A. Hadidi, “A survey of approaches
+penomoran simpul. Klaim kesetaraan pada skenario program                          for university course timetabling problem,” Computers & Industrial
+                                                                                  Engineering, vol. 86, pp. 43–59, 2015.
+kecil gugur: pensertifikatan turun dari 100% menjadi 9.0%                    [18] K. Smith-Miles and D. Baatar, “Exploring the role of graph spectra in
+dan DSATUR memenangi 91.0% penomoran acak, sedangkan                              graph coloring algorithm performance,” Discrete Applied Mathematics,
+klaim pada program menengah dan besar tidak didukung:                             vol. 176, pp. 107–121, 2014.
+                                                                             [19] P. Erdős and A. Rényi, “On the evolution of random graphs,” Pub-
+80.0% menjadi 82.5% dan 80.0% menjadi 80.0% adalah angka                          lications of the Mathematical Institute of the Hungarian Academy of
+deskriptif tanpa uji ekuivalensi.                                                 Sciences, vol. 5, pp. 17–61, 1960.
+   Verifikasi eksak pada 448 instans—216 melalui sertifikat                  [20] P.     C.     Le,      “Dataset    for     ETP,”      2025,      zenodo,
+                                                                                  doi:10.5281/zenodo.17129990.
+klika dan 232 melalui pencarian yang menjelajahi seluruh
+ruang—menempatkan angka di atas dalam konteks optimum
+(celah Welsh–Powell 15.73%, DSATUR 7.06%), dan pada
+graf nyata χ(G) = 13 terbukti serta dicapai keduanya. Kes-
+impulannya bersyarat: pada benchmark sintetis ini DSATUR
+menghasilkan lebih sedikit warna terutama pada graf renggang
+berukuran sedang–besar, sedangkan Welsh–Powell lebih cepat
+dan kompetitif pada graf kecil atau sangat padat. Generalisasi
+ke jadwal universitas nyata tidak dapat dibuat dari satu graf
+nyata; seluruh angka berlaku untuk protokol penomoran yang
+dilaporkan.
+                            R EFERENCES
+ [1] D. J. A. Welsh and M. B. Powell, “An upper bound for the chromatic
+     number of a graph and its application to timetabling problems,” The
+     Computer Journal, vol. 10, no. 1, pp. 85–86, 1967.
+ [2] R. M. Karp, “Reducibility among combinatorial problems,” in Complex-
+     ity of Computer Computations, R. E. Miller and J. W. Thatcher, Eds.
+     New York, NY, USA: Plenum Press, 1972, pp. 85–103.
+ [3] M. R. Garey and D. S. Johnson, Computers and Intractability: A Guide
+     to the Theory of NP-Completeness. San Francisco, CA, USA: W. H.
+     Freeman, 1979.
+ [4] D. Brélaz, “New methods to color the vertices of a graph,” Communi-
+     cations of the ACM, vol. 22, no. 4, pp. 251–256, 1979.
+ [5] R. Kraleva, V. Kralev, and T. Katsarski, “An analysis between the
+     Welsh-Powell and DSatur algorithms for coloring of sparse graphs,”
+     International Journal of Electrical and Computer Engineering (IJECE),
+     vol. 15, no. 4, pp. 3867–3875, 2025.
+

@@ -1,0 +1,517 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex.fmt)
+ restricted \write18 enabled.
+entering extended mode
+(supplementary.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/ieeetran\IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1ptm.fd)
+-- Using 210mm x 297mm (a4) paper.
+-- Using PDF output.
+-- This is a 10 point document.
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd))
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+For additional information on amsmath, use the `?' option.
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty))
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty))
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty))
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/algorithms\algorithm.sty
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty))
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/algorithmicx\algpseudoco
+de.sty
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/algorithmicx\algorithmic
+x.sty
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+)
+Document Style - pseudocode environments for use with the `algorithmicx' style
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdft
+ex.def) (supplementary.aux)
+-- Lines per column: 58 (exact).
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1pcr.fd)
+Underfull \hbox (badness 1931) in paragraph at lines 28--36
+\T1/ptm/b/n/9 dimuat pada makalah utama karena keter-batasan ru-ang.
+
+Underfull \hbox (badness 1946) in paragraph at lines 28--36
+\T1/ptm/b/n/9 Isinya: pseu-dokode ke-dua al-go-ritma, anal-i-sis kom-plek-si-ta
+s
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd)
+[1{C:/Users/ASUS/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/ASU
+S/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}]
+Underfull \hbox (badness 10000) in paragraph at lines 218--231
+[]\T1/ptm/m/n/10 Contoh ini ter-diri dari tu-juh mata ku-liah
+
+Underfull \hbox (badness 10000) in paragraph at lines 218--231
+\T1/ptm/m/n/10 dan lima ma-ha-siswa, dibangk-itkan ulang oleh
+
+Underfull \hbox (badness 10000) in paragraph at lines 218--231
+\T1/pcr/m/n/10 src/illustrative_example.py\T1/ptm/m/n/10 ; ia bukan dari
+
+Underfull \hbox (badness 4582) in paragraph at lines 218--231
+\T1/ptm/m/n/10 dataset pendaf-taran yang di-anal-i-sis. Ke-lima ma-ha-siswa
+
+Underfull \hbox (badness 10000) in paragraph at lines 218--231
+\T1/ptm/m/n/10 dan $\OML/cmm/m/it/10 S[] \OT1/cmr/m/n/10 : \OMS/cmsy/m/n/10 f\O
+ML/cmm/m/it/10 C[]; C[]\OMS/cmsy/m/n/10 g$\T1/ptm/m/n/10 . Dari pendaf-taran in
+i tim-bul
+
+Underfull \hbox (badness 10000) in paragraph at lines 218--231
+\T1/ptm/m/n/10 sem-bi-lan sisi: $\OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\OM
+S/cmsy/m/n/10 g\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\O
+MS/cmsy/m/n/10 g\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\
+OMS/cmsy/m/n/10 g\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]
+\OMS/cmsy/m/n/10 g$\T1/ptm/m/n/10 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 218--231
+\OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\OMS/cmsy/m/n/10 g\OML/cmm/m/it/10 ;
+ \OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\OMS/cmsy/m/n/10 g\OML/cmm/m/it/10 
+; \OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\OMS/cmsy/m/n/10 g\OML/cmm/m/it/10
+ ; \OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\OMS/cmsy/m/n/10 g\OML/cmm/m/it/1
+0 ; \OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\OMS/cmsy/m/n/10 g$\T1/ptm/m/n/1
+0 . Graf
+[2]
+
+LaTeX Font Warning: Font shape `T1/ptm/m/scit' undefined
+(Font)              using `T1/ptm/m/it' instead on input line 250.
+
+
+LaTeX Font Warning: Font shape `T1/ptm/m/scit' undefined
+(Font)              using `T1/ptm/m/it' instead on input line 250.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--277
+[]\T1/ptm/m/n/10 Bobot pop-u-lar-i-tas mata ku-liah di-am-bil dari
+
+Underfull \hbox (badness 1466) in paragraph at lines 273--277
+[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 ; [] ; \OT1/cmr/m/n/10 )$ \T1/ptm/m/n/10 
+den-gan $\OML/cmm/m/it/10  \OT1/cmr/m/n/10 = 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/1
+0 8$ \T1/ptm/m/n/10 dan banyak
+
+Underfull \hbox (badness 10000) in paragraph at lines 292--300
+[]\T1/ptm/m/n/10 Untuk Eksper-i-men C, berkas sum-bernya adalah
+
+Underfull \hbox (badness 2443) in paragraph at lines 292--300
+\T1/pcr/m/n/10 StudentSubjectUnique.csv \T1/ptm/m/n/10 dari repos-i-tori Zen-od
+o
+
+Underfull \hbox (badness 2556) in paragraph at lines 292--300
+\T1/ptm/m/n/10 ter-catat pada \T1/pcr/m/n/10 results/real_dataset.json\T1/ptm/m
+/n/10 . Kolom
+
+Underfull \hbox (badness 10000) in paragraph at lines 303--307
+[]\T1/ptm/m/n/10 Benih se-tiap in-stans di-tu-runkan de-ter-min-is-tik dari
+(tables/tab_dataset.tex) (tables/tab_stats.tex
+Underfull \vbox (badness 2042) has occurred while \output is active)
+(tables/tab_colors.tex) (tables/tab_runtime.tex) (tables/tab_certification.tex)
+(tables/tab_optimality.tex
+Overfull \hbox (63.14326pt too wide) in paragraph at lines 8--26
+ [][] 
+[3])
+
+LaTeX Font Warning: Font shape `T1/ptm/m/scit' undefined
+(Font)              using `T1/ptm/m/it' instead on input line 349.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 405--405
+ \T1/ptm/m/it/10 B. Men-gapa Tingkat Penser-ti-fikatan Bergan-tung pada
+[4]
+Underfull \hbox (badness 2401) in paragraph at lines 443--453
+[]\T1/ptm/m/n/10 Seluruh angka pada makalah dan berkas ini be-rasal
+
+Underfull \hbox (badness 7468) in paragraph at lines 443--453
+\T1/ptm/m/n/10 dari \T1/pcr/m/n/10 results/frozen/v7/\T1/ptm/m/n/10 , snap-shot
+ beku kanonik
+
+Underfull \hbox (badness 10000) in paragraph at lines 443--453
+\T1/ptm/m/n/10 yang dibaca oleh \T1/pcr/m/n/10 verify_claims.py\T1/ptm/m/n/10 .
+ Snap-shot
+
+Underfull \hbox (badness 3250) in paragraph at lines 443--453
+\T1/pcr/m/n/10 results/frozen/v6/ \T1/ptm/m/n/10 adalah pem-bekuan lebih awal
+
+Underfull \hbox (badness 3872) in paragraph at lines 443--453
+\T1/ptm/m/n/10 mem-baca satu snap-shot yang di-tun-juk se-cara ek-splisit
+(supplementary.bbl) [5] (supplementary.aux) )
+(see the transcript file for additional information)<C:/Users/ASUS/AppData/Loca
+l/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/ASUS/AppD
+ata/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/A
+SUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/
+Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.p
+fb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
+cmmi8.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfo
+nts/cm/cmr10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/publi
+c/amsfonts/cm/cmr6.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1
+/public/amsfonts/cm/cmr7.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts
+/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX
+/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/ASUS/AppData/Local/Program
+s/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/ASUS/AppData/Local/
+Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/ASUS/AppData
+/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><C:/Users
+/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrb8a.pfb><C:/User
+s/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Use
+rs/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/User
+s/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/User
+s/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users
+/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on supplementary.pdf (5 pages, 253119 bytes).
+Transcript written on supplementary.log.
+pdflatex: major issue: So far, you have not checked for MiKTeX updates.
+This is BibTeX, Version 0.99e (MiKTeX 25.12)
+The top-level auxiliary file: supplementary.aux
+The style file: IEEEtran.bst
+Database file #1: references.bib
+-- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
+-- http://www.michaelshell.org/tex/ieeetran/bibtex/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+
+Done.
+bibtex: major issue: So far, you have not checked for MiKTeX updates.
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex.fmt)
+ restricted \write18 enabled.
+entering extended mode
+(supplementary.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/ieeetran\IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1ptm.fd)
+-- Using 210mm x 297mm (a4) paper.
+-- Using PDF output.
+-- This is a 10 point document.
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd))
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+For additional information on amsmath, use the `?' option.
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty))
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty))
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty))
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/algorithms\algorithm.sty
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty))
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/algorithmicx\algpseudoco
+de.sty
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/algorithmicx\algorithmic
+x.sty
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+)
+Document Style - pseudocode environments for use with the `algorithmicx' style
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdft
+ex.def) (supplementary.aux)
+-- Lines per column: 58 (exact).
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1pcr.fd)
+Underfull \hbox (badness 1931) in paragraph at lines 28--36
+\T1/ptm/b/n/9 dimuat pada makalah utama karena keter-batasan ru-ang.
+
+Underfull \hbox (badness 1946) in paragraph at lines 28--36
+\T1/ptm/b/n/9 Isinya: pseu-dokode ke-dua al-go-ritma, anal-i-sis kom-plek-si-ta
+s
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd)
+[1{C:/Users/ASUS/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/ASU
+S/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}]
+Underfull \hbox (badness 10000) in paragraph at lines 218--231
+[]\T1/ptm/m/n/10 Contoh ini ter-diri dari tu-juh mata ku-liah
+
+Underfull \hbox (badness 10000) in paragraph at lines 218--231
+\T1/ptm/m/n/10 dan lima ma-ha-siswa, dibangk-itkan ulang oleh
+
+Underfull \hbox (badness 10000) in paragraph at lines 218--231
+\T1/pcr/m/n/10 src/illustrative_example.py\T1/ptm/m/n/10 ; ia bukan dari
+
+Underfull \hbox (badness 4582) in paragraph at lines 218--231
+\T1/ptm/m/n/10 dataset pendaf-taran yang di-anal-i-sis. Ke-lima ma-ha-siswa
+
+Underfull \hbox (badness 10000) in paragraph at lines 218--231
+\T1/ptm/m/n/10 dan $\OML/cmm/m/it/10 S[] \OT1/cmr/m/n/10 : \OMS/cmsy/m/n/10 f\O
+ML/cmm/m/it/10 C[]; C[]\OMS/cmsy/m/n/10 g$\T1/ptm/m/n/10 . Dari pendaf-taran in
+i tim-bul
+
+Underfull \hbox (badness 10000) in paragraph at lines 218--231
+\T1/ptm/m/n/10 sem-bi-lan sisi: $\OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\OM
+S/cmsy/m/n/10 g\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\O
+MS/cmsy/m/n/10 g\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\
+OMS/cmsy/m/n/10 g\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]
+\OMS/cmsy/m/n/10 g$\T1/ptm/m/n/10 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 218--231
+\OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\OMS/cmsy/m/n/10 g\OML/cmm/m/it/10 ;
+ \OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\OMS/cmsy/m/n/10 g\OML/cmm/m/it/10 
+; \OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\OMS/cmsy/m/n/10 g\OML/cmm/m/it/10
+ ; \OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\OMS/cmsy/m/n/10 g\OML/cmm/m/it/1
+0 ; \OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\OMS/cmsy/m/n/10 g$\T1/ptm/m/n/1
+0 . Graf
+[2]
+
+LaTeX Font Warning: Font shape `T1/ptm/m/scit' undefined
+(Font)              using `T1/ptm/m/it' instead on input line 250.
+
+
+LaTeX Font Warning: Font shape `T1/ptm/m/scit' undefined
+(Font)              using `T1/ptm/m/it' instead on input line 250.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--277
+[]\T1/ptm/m/n/10 Bobot pop-u-lar-i-tas mata ku-liah di-am-bil dari
+
+Underfull \hbox (badness 1466) in paragraph at lines 273--277
+[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 ; [] ; \OT1/cmr/m/n/10 )$ \T1/ptm/m/n/10 
+den-gan $\OML/cmm/m/it/10  \OT1/cmr/m/n/10 = 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/1
+0 8$ \T1/ptm/m/n/10 dan banyak
+
+Underfull \hbox (badness 10000) in paragraph at lines 292--300
+[]\T1/ptm/m/n/10 Untuk Eksper-i-men C, berkas sum-bernya adalah
+
+Underfull \hbox (badness 2443) in paragraph at lines 292--300
+\T1/pcr/m/n/10 StudentSubjectUnique.csv \T1/ptm/m/n/10 dari repos-i-tori Zen-od
+o
+
+Underfull \hbox (badness 2556) in paragraph at lines 292--300
+\T1/ptm/m/n/10 ter-catat pada \T1/pcr/m/n/10 results/real_dataset.json\T1/ptm/m
+/n/10 . Kolom
+
+Underfull \hbox (badness 10000) in paragraph at lines 303--307
+[]\T1/ptm/m/n/10 Benih se-tiap in-stans di-tu-runkan de-ter-min-is-tik dari
+(tables/tab_dataset.tex) (tables/tab_stats.tex
+Underfull \vbox (badness 2042) has occurred while \output is active)
+(tables/tab_colors.tex) (tables/tab_runtime.tex) (tables/tab_certification.tex)
+(tables/tab_optimality.tex
+Overfull \hbox (63.14326pt too wide) in paragraph at lines 8--26
+ [][] 
+[3])
+
+LaTeX Font Warning: Font shape `T1/ptm/m/scit' undefined
+(Font)              using `T1/ptm/m/it' instead on input line 349.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 405--405
+ \T1/ptm/m/it/10 B. Men-gapa Tingkat Penser-ti-fikatan Bergan-tung pada
+[4]
+Underfull \hbox (badness 2401) in paragraph at lines 443--453
+[]\T1/ptm/m/n/10 Seluruh angka pada makalah dan berkas ini be-rasal
+
+Underfull \hbox (badness 7468) in paragraph at lines 443--453
+\T1/ptm/m/n/10 dari \T1/pcr/m/n/10 results/frozen/v7/\T1/ptm/m/n/10 , snap-shot
+ beku kanonik
+
+Underfull \hbox (badness 10000) in paragraph at lines 443--453
+\T1/ptm/m/n/10 yang dibaca oleh \T1/pcr/m/n/10 verify_claims.py\T1/ptm/m/n/10 .
+ Snap-shot
+
+Underfull \hbox (badness 3250) in paragraph at lines 443--453
+\T1/pcr/m/n/10 results/frozen/v6/ \T1/ptm/m/n/10 adalah pem-bekuan lebih awal
+
+Underfull \hbox (badness 3872) in paragraph at lines 443--453
+\T1/ptm/m/n/10 mem-baca satu snap-shot yang di-tun-juk se-cara ek-splisit
+(supplementary.bbl) [5] (supplementary.aux) )
+(see the transcript file for additional information)<C:/Users/ASUS/AppData/Loca
+l/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/ASUS/AppD
+ata/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/A
+SUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/
+Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.p
+fb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
+cmmi8.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfo
+nts/cm/cmr10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/publi
+c/amsfonts/cm/cmr6.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1
+/public/amsfonts/cm/cmr7.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts
+/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX
+/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/ASUS/AppData/Local/Program
+s/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/ASUS/AppData/Local/
+Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/ASUS/AppData
+/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><C:/Users
+/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrb8a.pfb><C:/User
+s/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Use
+rs/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/User
+s/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/User
+s/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users
+/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on supplementary.pdf (5 pages, 253119 bytes).
+Transcript written on supplementary.log.
+pdflatex: major issue: So far, you have not checked for MiKTeX updates.
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex.fmt)
+ restricted \write18 enabled.
+entering extended mode
+(supplementary.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/ieeetran\IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1ptm.fd)
+-- Using 210mm x 297mm (a4) paper.
+-- Using PDF output.
+-- This is a 10 point document.
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd))
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+For additional information on amsmath, use the `?' option.
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty))
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty))
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty))
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/algorithms\algorithm.sty
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty))
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/algorithmicx\algpseudoco
+de.sty
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/algorithmicx\algorithmic
+x.sty
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+)
+Document Style - pseudocode environments for use with the `algorithmicx' style
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdft
+ex.def) (supplementary.aux)
+-- Lines per column: 58 (exact).
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1pcr.fd)
+Underfull \hbox (badness 1931) in paragraph at lines 28--36
+\T1/ptm/b/n/9 dimuat pada makalah utama karena keter-batasan ru-ang.
+
+Underfull \hbox (badness 1946) in paragraph at lines 28--36
+\T1/ptm/b/n/9 Isinya: pseu-dokode ke-dua al-go-ritma, anal-i-sis kom-plek-si-ta
+s
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd)
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd)
+[1{C:/Users/ASUS/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/ASU
+S/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}]
+Underfull \hbox (badness 10000) in paragraph at lines 218--231
+[]\T1/ptm/m/n/10 Contoh ini ter-diri dari tu-juh mata ku-liah
+
+Underfull \hbox (badness 10000) in paragraph at lines 218--231
+\T1/ptm/m/n/10 dan lima ma-ha-siswa, dibangk-itkan ulang oleh
+
+Underfull \hbox (badness 10000) in paragraph at lines 218--231
+\T1/pcr/m/n/10 src/illustrative_example.py\T1/ptm/m/n/10 ; ia bukan dari
+
+Underfull \hbox (badness 4582) in paragraph at lines 218--231
+\T1/ptm/m/n/10 dataset pendaf-taran yang di-anal-i-sis. Ke-lima ma-ha-siswa
+
+Underfull \hbox (badness 10000) in paragraph at lines 218--231
+\T1/ptm/m/n/10 dan $\OML/cmm/m/it/10 S[] \OT1/cmr/m/n/10 : \OMS/cmsy/m/n/10 f\O
+ML/cmm/m/it/10 C[]; C[]\OMS/cmsy/m/n/10 g$\T1/ptm/m/n/10 . Dari pendaf-taran in
+i tim-bul
+
+Underfull \hbox (badness 10000) in paragraph at lines 218--231
+\T1/ptm/m/n/10 sem-bi-lan sisi: $\OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\OM
+S/cmsy/m/n/10 g\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\O
+MS/cmsy/m/n/10 g\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\
+OMS/cmsy/m/n/10 g\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]
+\OMS/cmsy/m/n/10 g$\T1/ptm/m/n/10 ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 218--231
+\OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\OMS/cmsy/m/n/10 g\OML/cmm/m/it/10 ;
+ \OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\OMS/cmsy/m/n/10 g\OML/cmm/m/it/10 
+; \OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\OMS/cmsy/m/n/10 g\OML/cmm/m/it/10
+ ; \OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\OMS/cmsy/m/n/10 g\OML/cmm/m/it/1
+0 ; \OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 C[]; C[]\OMS/cmsy/m/n/10 g$\T1/ptm/m/n/1
+0 . Graf
+[2]
+
+LaTeX Font Warning: Font shape `T1/ptm/m/scit' undefined
+(Font)              using `T1/ptm/m/it' instead on input line 250.
+
+
+LaTeX Font Warning: Font shape `T1/ptm/m/scit' undefined
+(Font)              using `T1/ptm/m/it' instead on input line 250.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--277
+[]\T1/ptm/m/n/10 Bobot pop-u-lar-i-tas mata ku-liah di-am-bil dari
+
+Underfull \hbox (badness 1466) in paragraph at lines 273--277
+[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 ; [] ; \OT1/cmr/m/n/10 )$ \T1/ptm/m/n/10 
+den-gan $\OML/cmm/m/it/10  \OT1/cmr/m/n/10 = 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/1
+0 8$ \T1/ptm/m/n/10 dan banyak
+
+Underfull \hbox (badness 10000) in paragraph at lines 292--300
+[]\T1/ptm/m/n/10 Untuk Eksper-i-men C, berkas sum-bernya adalah
+
+Underfull \hbox (badness 2443) in paragraph at lines 292--300
+\T1/pcr/m/n/10 StudentSubjectUnique.csv \T1/ptm/m/n/10 dari repos-i-tori Zen-od
+o
+
+Underfull \hbox (badness 2556) in paragraph at lines 292--300
+\T1/ptm/m/n/10 ter-catat pada \T1/pcr/m/n/10 results/real_dataset.json\T1/ptm/m
+/n/10 . Kolom
+
+Underfull \hbox (badness 10000) in paragraph at lines 303--307
+[]\T1/ptm/m/n/10 Benih se-tiap in-stans di-tu-runkan de-ter-min-is-tik dari
+(tables/tab_dataset.tex) (tables/tab_stats.tex
+Underfull \vbox (badness 2042) has occurred while \output is active)
+(tables/tab_colors.tex) (tables/tab_runtime.tex) (tables/tab_certification.tex)
+(tables/tab_optimality.tex
+Overfull \hbox (63.14326pt too wide) in paragraph at lines 8--26
+ [][] 
+[3])
+
+LaTeX Font Warning: Font shape `T1/ptm/m/scit' undefined
+(Font)              using `T1/ptm/m/it' instead on input line 349.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 405--405
+ \T1/ptm/m/it/10 B. Men-gapa Tingkat Penser-ti-fikatan Bergan-tung pada
+[4]
+Underfull \hbox (badness 2401) in paragraph at lines 443--453
+[]\T1/ptm/m/n/10 Seluruh angka pada makalah dan berkas ini be-rasal
+
+Underfull \hbox (badness 7468) in paragraph at lines 443--453
+\T1/ptm/m/n/10 dari \T1/pcr/m/n/10 results/frozen/v7/\T1/ptm/m/n/10 , snap-shot
+ beku kanonik
+
+Underfull \hbox (badness 10000) in paragraph at lines 443--453
+\T1/ptm/m/n/10 yang dibaca oleh \T1/pcr/m/n/10 verify_claims.py\T1/ptm/m/n/10 .
+ Snap-shot
+
+Underfull \hbox (badness 3250) in paragraph at lines 443--453
+\T1/pcr/m/n/10 results/frozen/v6/ \T1/ptm/m/n/10 adalah pem-bekuan lebih awal
+
+Underfull \hbox (badness 3872) in paragraph at lines 443--453
+\T1/ptm/m/n/10 mem-baca satu snap-shot yang di-tun-juk se-cara ek-splisit
+(supplementary.bbl) [5] (supplementary.aux) )
+(see the transcript file for additional information)<C:/Users/ASUS/AppData/Loca
+l/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/ASUS/AppD
+ata/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/A
+SUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/
+Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.p
+fb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
+cmmi8.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfo
+nts/cm/cmr10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/publi
+c/amsfonts/cm/cmr6.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1
+/public/amsfonts/cm/cmr7.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts
+/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX
+/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/ASUS/AppData/Local/Program
+s/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/ASUS/AppData/Local/
+Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/ASUS/AppData
+/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><C:/Users
+/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrb8a.pfb><C:/User
+s/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Use
+rs/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/User
+s/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/User
+s/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users
+/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on supplementary.pdf (5 pages, 253119 bytes).
+Transcript written on supplementary.log.
+pdflatex: major issue: So far, you have not checked for MiKTeX updates.

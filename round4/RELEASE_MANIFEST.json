@@ -1,0 +1,177 @@
+{
+  "round": 4,
+  "generated_at": "2026-11-29T08:14:35.291588+00:00",
+  "git_head": "33750e66890b9ed09b5fe3a06af4bbcaffba9d65",
+  "git_dirty_file_count": 103,
+  "canonical_snapshot": "results/frozen/v8",
+  "decision": "HOLD",
+  "gate_g10": "BLOCKED",
+  "files": {
+    "paper/main.pdf": {
+      "sha256": "f8f41f4728ff3825e85c8320b5ae23b0673e4a33fc2ef758dc239ad817b6e74d",
+      "bytes": 367309
+    },
+    "paper/supplementary.pdf": {
+      "sha256": "61dc9f940d40037441ceed382405fea61d3435cf7843a263cfbecb20e139756a",
+      "bytes": 270862
+    },
+    "paper/main.tex": {
+      "sha256": "951daf78fe4da63d995d9716deef25d52c3012edcec9e4fd4aa82dd2641a2b76",
+      "bytes": 59427
+    },
+    "paper/supplementary.tex": {
+      "sha256": "eead8cfd984fdba5218ef6731e062df2b59bfae99989a424dcfb403215875151",
+      "bytes": 31121
+    },
+    "paper/references.bib": {
+      "sha256": "365442fb66cd5ae9e1902dbbeacf9ef9476dc28403d5154314c6456c8c34151d",
+      "bytes": 6811
+    },
+    "paper/tables/tab_stats.tex": {
+      "sha256": "4ea9dff81787945a4ac560ede82652a10549d27a93174c4fc2c4cc6115ee5acf",
+      "bytes": 1022
+    },
+    "paper/tables/tab_size.tex": {
+      "sha256": "b536f8971b9274b45cb4b52cbd4729a0fc6f00e8c4f3c18b83c0b8d0371873ab",
+      "bytes": 872
+    },
+    "paper/tables/tab_statsb.tex": {
+      "sha256": "588021da779da264709c8ec9ab0e018ccfc0865b09478b70bb675164b4c1c533",
+      "bytes": 923
+    },
+    "paper/tables/tab_adjusted.tex": {
+      "sha256": "291cd1a39c37dc8dc0bbe135e6e3b95a76326c6cf0ed6e49dfbc6fadcf9bf849",
+      "bytes": 962
+    },
+    "paper/tables/tab_tiebreak.tex": {
+      "sha256": "2ab8662e4ccc657af3f50825745a1e41e493194a9f336e761f6fff5d8df02c58",
+      "bytes": 1653
+    },
+    "paper/tables/tab_certification.tex": {
+      "sha256": "4b85d9c46d3f09e663278109f6194ea6d17575d502e81db48d2eb5d1e59d3dd0",
+      "bytes": 1007
+    },
+    "paper/tables/tab_relabelcert.tex": {
+      "sha256": "9302d1a53b01369ab6954c57ac26ea899c8a266ba75dabccc8106d325531e6e2",
+      "bytes": 1342
+    },
+    "paper/tables/tab_relabel.tex": {
+      "sha256": "c0953527c4199fbadf30055ccd8819a803a41a1e3dba8ed19d309da8cb356ea6",
+      "bytes": 1083
+    },
+    "paper/tables/tab_optimality.tex": {
+      "sha256": "e95169b41fc3f95803e42e5e3908ac3ee90678ff0e2f5f603d77fa4b1c3ebaeb",
+      "bytes": 1975
+    },
+    "paper/figures/fig_certified_headroom.pdf": {
+      "sha256": "a4b6d577140a19f3a93fcb0cddc460c68ca136ed8f1e4dcd50ca97740053e2a2",
+      "bytes": 18782
+    },
+    "paper/figures/fig_runtime_growth.pdf": {
+      "sha256": "6410ad64e61a41354ca0620c094148bfa32de83f47cbb2092d53f6018ad33372",
+      "bytes": 17444
+    },
+    "paper/figures/fig_optimality.pdf": {
+      "sha256": "5ec6444ef1e845009fdd91c651e263fe5c4be5c8854fe69eb4898401c6b4bcc5",
+      "bytes": 15357
+    },
+    "paper/figures/fig_example.pdf": {
+      "sha256": "48cdbd965ba74b461579e84b8cec8c7867710470827d4ced6db7994079d1be50",
+      "bytes": 32571
+    },
+    "src/analysis.py": {
+      "sha256": "78623890f5e79d907364744569ce295b3c0e2be55cc63c9905b9b53010507602",
+      "bytes": 11449
+    },
+    "src/make_tables.py": {
+      "sha256": "c677b82bcff71acb8e52f6191599222a4c702617c76c2e200b82de11fd4543a1",
+      "bytes": 37642
+    },
+    "src/tiebreak_interventions.py": {
+      "sha256": "7a11a0fcc00214c7fa0c507db3829675b911e5a7aa360c95de7911f9fdbebfe4",
+      "bytes": 12099
+    },
+    "src/verify_claims.py": {
+      "sha256": "bd9940b56b4d47963de0ad0037e45d7dc4988ad425b5601de799341989eb4757",
+      "bytes": 19446
+    },
+    "src/exact_coloring.py": {
+      "sha256": "cf28848e30123c8ddd1d0017b446b84ee78177569826c8a7795e532f0f6ff292",
+      "bytes": 6117
+    },
+    "src/freeze_results.py": {
+      "sha256": "26c277f65a8e3f4cc739d9a4265881137f99c07da4dcfc010706a329b0440c05",
+      "bytes": 4982
+    },
+    "tests/test_tiebreak_interventions.py": {
+      "sha256": "c5e7ee1f7b65303d114b0f48f7ebc79814147704002f17c32b047471ff2e76f0",
+      "bytes": 3625
+    },
+    "tests/test_exact_coloring.py": {
+      "sha256": "1460b9f2d332e01cd84774aaaf69b3b880302916d345352bfbaacab33de8b012",
+      "bytes": 5617
+    },
+    "results/frozen/v6/FROZEN_MANIFEST.json": {
+      "sha256": "11ba97a1ab88609bdad56218f80f1dfda2db99c1ad3b5e0ce2fdbac3ce1ecc80",
+      "bytes": 3558
+    },
+    "results/frozen/v7/FROZEN_MANIFEST.json": {
+      "sha256": "f7b42e3ffe5d01105a341b2ccb5e10f13d32831eb5ba2b596172909fea027da2",
+      "bytes": 3558
+    },
+    "results/frozen/v8/FROZEN_MANIFEST.json": {
+      "sha256": "3c224ee5a98389acb1b70da74174b655d7352003622c198607b22cf0ec983ea4",
+      "bytes": 3558
+    },
+    "round4/ROUND4_CLOSURE.md": {
+      "sha256": "e0d3e45c282992480f5a1b8bd4ca4918e499b229d4d7e1fe5561953918ed2958",
+      "bytes": 6067
+    },
+    "round4/ROUND4_FINDINGS.csv": {
+      "sha256": "0e15f3376260fba88b12994b318756b8543e9634336a782e95de79584a76c4ff",
+      "bytes": 11996
+    },
+    "round4/CLAIM_LEDGER.csv": {
+      "sha256": "396bb304bb75889781fcdd745818095814a76feb1e34811048ee16cd1f0ca9a5",
+      "bytes": 4964
+    },
+    "round4/PROOF_STATUS.csv": {
+      "sha256": "02922ff953dacd14cae70dc4deaa23f38462fb5e8c055b06a81e560f3a45a3e7",
+      "bytes": 35514
+    },
+    "round4/STATISTICAL_PLAN.md": {
+      "sha256": "2f267c7085b6a4e048c688b3b668a2dfaac44e314f607b664f4562631df6a723",
+      "bytes": 5108
+    },
+    "round4/RELABEL_PROTOCOLS.md": {
+      "sha256": "185e0bb06fef6645fd7403bbd03a91b93c38ad1a6bc713d376c6a99c6a69d8dd",
+      "bytes": 5895
+    },
+    "round4/REPRODUCE.md": {
+      "sha256": "58cc209a9230ca9e24331d996444fd7c0304377857e58cbcfb7efeb242e04901",
+      "bytes": 3774
+    },
+    "round4/COMMAND_LOG.md": {
+      "sha256": "cf409601cc87d27b9682c62c83a9fdebc3a868e4a95cb2d3b86f036d5124c64d",
+      "bytes": 2480
+    },
+    "round4/PDF_VISUAL_QA.md": {
+      "sha256": "8b65d5771196b9ff7825bdbc12ae2891f28916571170c84de9bbadcc197f3cba",
+      "bytes": 1388
+    },
+    "round4/pytest.log": {
+      "sha256": "40d7d546ca3c6d6bcacae4fe2652e1aca2f189c48171963498bbbecef3d97d2f",
+      "bytes": 878
+    },
+    "round4/compare_v7.out": {
+      "sha256": "0ab9059d1236c4f2da13b0d216b6f2d07db1e2e21ed5e7aba9a0a69ce4872033",
+      "bytes": 3950
+    },
+    "round4/paired_contrast.out": {
+      "sha256": "1d79b10fef261dee6c02b40b3efe3770f568f5c914880eb973ea60d710a735f9",
+      "bytes": 748
+    }
+  },
+  "missing": [],
+  "note": "v1-v7 frozen snapshots are byte-immutable; v8 differs from v7 in 4 artefacts. No submission performed."
+}

@@ -1,0 +1,206 @@
+{
+  "populations": {
+    "A": 600,
+    "B": 90,
+    "synthetic_total": 690,
+    "real_case": 1,
+    "sum_attempted_exact": 450,
+    "sum_bound_rows": 691,
+    "sum_relab_rows": 690
+  },
+  "reduction_A": {
+    "n": 600,
+    "mean_wp_colors": 11.505,
+    "mean_ds_colors": 10.596666666666666,
+    "ratio_of_means_reduction_pct": 7.895118064609604,
+    "mean_of_per_graph_relative_reduction_pct": 8.215430110942348,
+    "wins": 385,
+    "ties": 202,
+    "wp_wins": 13
+  },
+  "reduction_B": {
+    "n": 90,
+    "mean_wp_colors": 14.477777777777778,
+    "mean_ds_colors": 14.444444444444445,
+    "ratio_of_means_reduction_pct": 0.23023791250959244,
+    "mean_of_per_graph_relative_reduction_pct": 0.19510111466633207,
+    "wins": 5,
+    "ties": 83,
+    "wp_wins": 2
+  },
+  "reduction_all": {
+    "n": 690,
+    "mean_wp_colors": 11.892753623188407,
+    "mean_ds_colors": 11.09855072463768,
+    "ratio_of_means_reduction_pct": 6.678040458201324,
+    "mean_of_per_graph_relative_reduction_pct": 7.169300241862867,
+    "wins": 390,
+    "ties": 285,
+    "wp_wins": 15
+  },
+  "headroom_absorbers": {
+    "positive_H_instances": 565,
+    "mean_capture_ratio_among_positive_H": 0.26517548548391856,
+    "capture_ratio_ci": [
+      0.23843362577615573,
+      0.29207103123032324
+    ],
+    "capture_ratio_range": [
+      -1.0,
+      1.0
+    ],
+    "mean_h_pct_all_bound_rows": 29.58678886526626,
+    "mean_R_pct_all_bound_rows": 7.158924988256698,
+    "ratio_of_mean_R_over_mean_h_all_bound_rows": 0.24196356761990478,
+    "ratio_of_sum_D_over_sum_H_colors_all_bound_rows": 0.1995630007283321,
+    "mean_h_pct_A_from_bound": 33.954152087365216,
+    "mean_gain_pct_A_from_bound": 8.215430110942346,
+    "ratio_of_mean_gain_over_mean_h_A": 0.24195656807461302,
+    "ratio_of_mean_gain_over_mean_h_B": 0.24394465216415756,
+    "mean_h_pct_A": 33.954152087365216,
+    "mean_gain_pct_A": 8.215430110942346,
+    "mean_h_pct_B": 0.7997761497761497,
+    "mean_gain_pct_B": 0.19510111466633204,
+    "estimator_names": [
+      "mean h_pct",
+      "mean R_pct",
+      "ratio(mean R_pct, mean h_pct)",
+      "mean rho among H>0",
+      "ratio(sum D_colors, sum H_colors)"
+    ],
+    "note": "bound_certification.csv has 691 rows (A=600,B=90,C=1); positive-H ratios exclude zero-denominator rows; C is not part of A/B means above."
+  },
+  "relabel_estimators": {
+    "A_base_from_raw": {
+      "tie": 202,
+      "dsatur": 385,
+      "welsh_powell": 13
+    },
+    "A_base_ds_win_fraction": 0.6416666666666667,
+    "A_relabelled_graph_mean_win_share": 0.64325,
+    "A_relabelled_graph_majority_count": 419,
+    "B_relabelled_graph_mean_win_share_by_scenario": {
+      "small_program": 0.91,
+      "medium_program": 0.06666666666666667,
+      "large_program": 0.07833333333333334
+    },
+    "note": "These are different statistics; graph-mean win share may be fractional and is not an integer count."
+  },
+  "exact_cells": {
+    "A|n20_p0.1": {
+      "attempted": 30,
+      "proven": 30,
+      "unproven": 0,
+      "mean_chi_from_full_precision": 2.7
+    },
+    "A|n20_p0.3": {
+      "attempted": 30,
+      "proven": 30,
+      "unproven": 0,
+      "mean_chi_from_full_precision": 4.066666666666666
+    },
+    "A|n20_p0.5": {
+      "attempted": 30,
+      "proven": 30,
+      "unproven": 0,
+      "mean_chi_from_full_precision": 5.833333333333333
+    },
+    "A|n20_p0.7": {
+      "attempted": 30,
+      "proven": 30,
+      "unproven": 0,
+      "mean_chi_from_full_precision": 8.033333333333333
+    },
+    "A|n40_p0.1": {
+      "attempted": 30,
+      "proven": 30,
+      "unproven": 0,
+      "mean_chi_from_full_precision": 3.3333333333333335
+    },
+    "A|n40_p0.3": {
+      "attempted": 30,
+      "proven": 30,
+      "unproven": 0,
+      "mean_chi_from_full_precision": 5.866666666666666
+    },
+    "A|n40_p0.5": {
+      "attempted": 30,
+      "proven": 30,
+      "unproven": 0,
+      "mean_chi_from_full_precision": 8.266666666666667
+    },
+    "A|n40_p0.7": {
+      "attempted": 30,
+      "proven": 30,
+      "unproven": 0,
+      "mean_chi_from_full_precision": 11.9
+    },
+    "A|n60_p0.1": {
+      "attempted": 30,
+      "proven": 30,
+      "unproven": 0,
+      "mean_chi_from_full_precision": 4.0
+    },
+    "A|n60_p0.3": {
+      "attempted": 30,
+      "proven": 30,
+      "unproven": 0,
+      "mean_chi_from_full_precision": 7.033333333333333
+    },
+    "A|n60_p0.5": {
+      "attempted": 30,
+      "proven": 30,
+      "unproven": 0,
+      "mean_chi_from_full_precision": 10.766666666666667
+    },
+    "A|n80_p0.1": {
+      "attempted": 30,
+      "proven": 30,
+      "unproven": 0,
+      "mean_chi_from_full_precision": 4.5
+    },
+    "B|large_program": {
+      "attempted": 30,
+      "proven": 28,
+      "unproven": 2,
+      "mean_chi_from_full_precision": 22.3
+    },
+    "B|medium_program": {
+      "attempted": 30,
+      "proven": 30,
+      "unproven": 0,
+      "mean_chi_from_full_precision": 13.266666666666667
+    },
+    "B|small_program": {
+      "attempted": 30,
+      "proven": 30,
+      "unproven": 0,
+      "mean_chi_from_full_precision": 6.0
+    }
+  },
+  "exact_overall": {
+    "attempted": 450,
+    "proven": 448,
+    "unproven": 2,
+    "not_attempted": 240
+  },
+  "small_program_edge_counts": {
+    "n_graphs": 30,
+    "min_edges": 84.0,
+    "max_edges": 87.0,
+    "allowed_supergraph_max_edges": 87,
+    "source": "results/frozen/v7/raw_results.csv column m; maximal graph 8*C(3,2)+7*3*3=87 per review N10 assumption"
+  },
+  "runtime": {
+    "ratio_of_mean_medians": 0.32083993612615624,
+    "mean_of_per_graph_ratios": 0.3308017412321325,
+    "raw_repetitions_available": false,
+    "available_field": "wp_time_median_s and ds_time_median_s; seven raw repetitions not in frozen CSV"
+  },
+  "real_case": {
+    "density_recomputed": 0.08511166253101737,
+    "density_reported": 0.085112,
+    "match": true,
+    "chi_proven": null
+  }
+}

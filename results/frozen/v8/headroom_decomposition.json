@@ -1,0 +1,79 @@
+{
+  "by_experiment": [
+    {
+      "experiment": "A",
+      "instances": 360,
+      "true_improvement_pct": 15.065215263131929,
+      "true_improvement_ci": [
+        13.99106063689397,
+        16.149925306175305
+      ],
+      "bound_slack_pct": 10.905434842934843,
+      "bound_slack_ci": [
+        9.874132811632812,
+        11.897155313821981
+      ],
+      "total_headroom_pct": 25.97065010606677,
+      "total_headroom_ci": [
+        24.533782190032188,
+        27.428048032214697
+      ],
+      "true_improvement_share": 0.580086181963257,
+      "bound_slack_share": 0.41991381803674305
+    },
+    {
+      "experiment": "B",
+      "instances": 88,
+      "true_improvement_pct": 0.457521645021645,
+      "true_improvement_ci": [
+        0.15692640692640694,
+        0.8133116883116883
+      ],
+      "bound_slack_pct": 0.22217365967365968,
+      "bound_slack_ci": [
+        0.0,
+        0.49169580419580416
+      ],
+      "total_headroom_pct": 0.6796953046953047,
+      "total_headroom_ci": [
+        0.29707792207792205,
+        1.1049991674991675
+      ],
+      "true_improvement_share": 0.673127564455876,
+      "bound_slack_share": 0.32687243554412393
+    }
+  ],
+  "overall": {
+    "experiment": "(all)",
+    "instances": 448,
+    "true_improvement_pct": 12.195846873860265,
+    "true_improvement_ci": [
+      11.16271191606013,
+      13.19757635717457
+    ],
+    "bound_slack_pct": 8.806937110508539,
+    "bound_slack_ci": [
+      7.891951178781535,
+      9.68063000987108
+    ],
+    "total_headroom_pct": 21.002783984368808,
+    "total_headroom_ci": [
+      19.470775813967776,
+      22.483618502033682
+    ],
+    "true_improvement_share": 0.5806776322099465,
+    "bound_slack_share": 0.41932236779005333
+  },
+  "configuration": {
+    "snapshot": "results\\frozen\\v6",
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20240517,
+    "unit_of_analysis": "graph",
+    "scope": "instances with chi(G) proved exactly"
+  },
+  "notes": [
+    "h = (k_WP - chi)/k_WP + (chi - L)/k_WP; both terms are relative to k_WP and sum to h exactly.",
+    "The first term is improvement an optimal algorithm could take; the second is slack left by the clique bound even if chi(G) were reached.",
+    "Only instances with proved chi(G) are included, so the result describes that subset and is biased toward smaller, sparser graphs."
+  ]
+}

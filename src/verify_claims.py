@@ -57,7 +57,7 @@ def collected_test_count() -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", default="v2")
+    parser.add_argument("--version", default="v8")
     args = parser.parse_args(argv)
 
     frozen = ROOT / "results" / "frozen" / args.version
@@ -66,11 +66,49 @@ def main(argv: list[str] | None = None) -> int:
     frame = pd.read_csv(frozen / "raw_results.csv")
     key = json.loads((frozen / "key_numbers.json").read_text(encoding="utf-8"))
     optimality = json.loads((frozen / "optimality.json").read_text(encoding="utf-8"))
+    certification = json.loads(
+        (frozen / "bound_certification.json").read_text(encoding="utf-8")
+    )
+    relabel = json.loads((frozen / "relabel_robustness.json").read_text(encoding="utf-8"))
+    relabel_cert = json.loads(
+        (frozen / "relabel_certification.json").read_text(encoding="utf-8")
+    )
+    supplement = json.loads((frozen / "stat_supplement.json").read_text(encoding="utf-8"))
+    tiebreak = json.loads((frozen / "tiebreak_interventions.json").read_text(encoding="utf-8"))
+    decomposition = json.loads(
+        (frozen / "headroom_decomposition.json").read_text(encoding="utf-8")
+    )
+    # Numbers quoted in the paper may legitimately live in the supplementary file
+    # after the eight-page trim, so both documents are searched.
     tex = (ROOT / "paper" / "main.tex").read_text(encoding="utf-8")
+    tex += (ROOT / "paper" / "supplementary.tex").read_text(encoding="utf-8")
     # Whitespace-insensitive view so a phrase split across source lines still matches.
     tex_flat = re.sub(r"\s+", " ", tex)
 
     opt_blocks = {(row["experiment"], row["block"]): row for row in optimality["by_block"]}
+    cert_by_exp = {row["experiment"]: row for row in certification["by_experiment"]}
+    relabel_block = {row["block"]: row for row in relabel_cert["by_block"]}
+    tiebreak_small = next(
+        row for row in tiebreak["by_scenario"] if row["scenario"] == "small_program"
+    )
+    decomp = {row["experiment"]: row for row in decomposition["by_experiment"]}
+    # The manuscript's 57.2% is the Experiment B rate.  When the analysis is run
+    # with --include-a the JSON 'overall' pools A and B, so compute B separately.
+    b_rows = [row for row in relabel_cert["by_block"] if row["experiment"] == "B"]
+    b_cert_relabelled = (
+        sum(row["certified_relabelled_rate"] * row["graphs"] for row in b_rows)
+        / sum(row["graphs"] for row in b_rows)
+    )
+    # Experiment A is only present when the analysis was run with --include-a.
+    a_rows = [row for row in relabel_cert["by_block"] if row["experiment"] == "A"]
+    a_blocks_base_mean = (
+        sum(row["ds_win_share_base"] for row in a_rows) / len(a_rows) if a_rows else float("nan")
+    )
+    a_blocks_relab_mean = (
+        sum(row["ds_win_share_relabelled"] for row in a_rows) / len(a_rows)
+        if a_rows
+        else float("nan")
+    )
 
     def gap(experiment: str, block: str, field: str) -> str:
         return f"{opt_blocks[(experiment, block)][field]:.2f}"
@@ -106,7 +144,7 @@ def main(argv: list[str] | None = None) -> int:
         ("DSATUR wins", "390", str(key["overall_dsatur_wins"])),
         ("ties", "285", str(key["overall_ties"])),
         ("WP wins", "15", str(key["overall_wp_wins"])),
-        ("runtime ratio", "3.09", f"{key['overall_runtime_ratio']:.2f}"),
+        ("runtime ratio", "3,09", f"{key['overall_runtime_ratio']:.2f}".replace(".", ",")),
         ("colors p-value", "4.2\\times10^{-66}", fmt_p(key["overall_colors_p"]).strip("$")),
         ("effect size", "-0.95", f"{key['overall_colors_effect']:.2f}"),
         ("ci low", "-0.86", f"{key['overall_color_ci'][0]:.2f}"),
@@ -128,14 +166,10 @@ def main(argv: list[str] | None = None) -> int:
             f"{key['reduction_by_scenario']['medium_program']:.2f}",
         ),
         ("reduction large program", "0.11", f"{key['reduction_by_scenario']['large_program']:.2f}"),
-        ("p small program", "1.000", f"{key['p_by_scenario']['small_program']:.3f}"),
-        ("p medium program", "0.157", f"{key['p_by_scenario']['medium_program']:.3f}"),
-        ("p large program", "0.655", f"{key['p_by_scenario']['large_program']:.3f}"),
-        ("holm medium program", "0.472", f"{key['holm_p_by_scenario']['medium_program']:.3f}"),
         ("corner runtime DSATUR", "5.59", f"{corner_ds_ms:.2f}"),
         ("corner runtime WP", "1.83", f"{corner_wp_ms:.2f}"),
-        ("min runtime ratio", "2.92", f"{min(ratios):.2f}"),
-        ("max runtime ratio", "3.13", f"{max(ratios):.2f}"),
+        ("min runtime ratio", "2,92", f"{min(ratios):.2f}".replace(".", ",")),
+        ("max runtime ratio", "3,13", f"{max(ratios):.2f}".replace(".", ",")),
         ("max colors WP", "30", str(key["max_wp_colors"])),
         ("max colors DSATUR", "29", str(key["max_ds_colors"])),
         ("total conflicts", "nol konflik", "nol konflik" if key["total_conflicts"] == 0 else "X"),
@@ -143,18 +177,18 @@ def main(argv: list[str] | None = None) -> int:
         ("example students", "lima mahasiswa", "lima mahasiswa" if len(ENROLMENTS) == 5 else "X"),
         ("example edges", "sembilan sisi", "sembilan sisi" if graph.m == 9 else "X"),
         ("example WP colors", "empat slot", "empat slot" if wp.num_colors == 4 else "X"),
-        ("example DSATUR colors", "tiga slot", "tiga slot" if ds.num_colors == 3 else "X"),
+        ("example DSATUR colors", "DSATUR tiga", "DSATUR tiga" if ds.num_colors == 3 else "X"),
         ("example triangle", "segitiga", "segitiga" if triangle else "X"),
         # Exact optimality study
         ("optimality attempted", "450", str(opt["instances_attempted"])),
-        ("optimality proven", "447", str(opt["instances_proven"])),
-        ("optimality share", "99.3", f"{100.0 * opt['share_proven']:.1f}"),
-        ("optimality benchmark share", "64.8", f"{100.0 * opt['share_of_benchmark']:.1f}"),
-        ("optimality unproven", "243", str(opt["instances_without_proof"])),
-        ("gap WP", "15.75", f"{opt['mean_gap_wp_pct']:.2f}"),
+        ("optimality proven", "448", str(opt["instances_proven"])),
+        ("optimality share", "99.6", f"{100.0 * opt['share_proven']:.1f}"),
+        ("optimality benchmark share", "64.9", f"{100.0 * opt['share_of_benchmark']:.1f}"),
+        ("optimality unproven", "242", str(opt["instances_without_proof"])),
+        ("gap WP", "15.73", f"{opt['mean_gap_wp_pct']:.2f}"),
         ("gap DSATUR", "7.06", f"{opt['mean_gap_ds_pct']:.2f}"),
-        ("DS optimal share", "61.3", f"{100.0 * opt['ds_optimal_share']:.1f}"),
-        ("WP optimal share", "38.7", f"{100.0 * opt['wp_optimal_share']:.1f}"),
+        ("DS optimal share", "61.2", f"{100.0 * opt['ds_optimal_share']:.1f}"),
+        ("WP optimal share", "38.6", f"{100.0 * opt['wp_optimal_share']:.1f}"),
         ("gap n20 DS low", "1.11", gap("A", "n20_p0.1", "mean_gap_ds")),
         ("gap n20 DS high", "4.17", gap("A", "n20_p0.3", "mean_gap_ds")),
         ("gap n40 DS low", "7.50", gap("A", "n40_p0.1", "mean_gap_ds")),
@@ -164,7 +198,7 @@ def main(argv: list[str] | None = None) -> int:
         ("gap n60 DS low", "15.91", gap("A", "n60_p0.5", "mean_gap_ds")),
         ("gap n60 DS high", "17.14", gap("A", "n60_p0.3", "mean_gap_ds")),
         ("gap B low", "0.00", gap("B", "small_program", "mean_gap_wp")),
-        ("gap B high", "0.78", gap("B", "medium_program", "mean_gap_wp")),
+        ("gap B high", "1.01", gap("B", "medium_program", "mean_gap_wp")),
         # Real-world case study
         ("real courses", "156", str(real["n_courses"])),
         ("real students", "975", str(real["n_students"])),
@@ -178,13 +212,206 @@ def main(argv: list[str] | None = None) -> int:
         # Structural audit
         ("clustering experiment A", "0.397", f"{audit['clustering_experiment_a']:.3f}"),
         ("clustering experiment B", "0.776", f"{audit['clustering_experiment_b']:.3f}"),
+        # Certified headroom (bound_certification.json)
+        # The paper quotes the rate (7.8%), not the raw count, so this entry is
+        # checked against the artefact only; ``in_text=False`` skips the search.
+        ("certified A count", "47", str(cert_by_exp["A"]["certified"]), False),
+        (
+            "certified A rate",
+            "7.8",
+            f"{100.0 * cert_by_exp['A']['certification_rate']:.1f}",
+        ),
+        (
+            "headroom A",
+            "33.95",
+            f"{cert_by_exp['A']['mean_relative_headroom_pct']:.2f}",
+        ),
+        (
+            "gain A",
+            "8.215",
+            f"{cert_by_exp['A']['mean_ds_relative_gain_pct']:.3f}",
+        ),
+        ("certified B count", "78", str(cert_by_exp["B"]["certified"])),
+        (
+            "certified B rate",
+            "86.7",
+            f"{100.0 * cert_by_exp['B']['certification_rate']:.1f}",
+        ),
+        ("headroom B", "0.80", f"{cert_by_exp['B']['mean_relative_headroom_pct']:.2f}"),
+        ("gain B", "0.195", f"{cert_by_exp['B']['mean_ds_relative_gain_pct']:.3f}"),
+        # Relabelling robustness (relabel_robustness.json)
+        (
+            "WP varied share",
+            "42.2",
+            f"{100.0 * relabel['overall']['wp_varied_share']:.1f}",
+        ),
+        (
+            "DS varied share",
+            "1.1",
+            f"{100.0 * relabel['overall']['ds_varied_share']:.1f}",
+        ),
+        (
+            "winner flip share",
+            "43.3",
+            f"{100.0 * relabel['overall']['winner_flip_share']:.1f}",
+        ),
+        ("WP varied graphs", "38", str(round(90 * relabel["overall"]["wp_varied_share"]))),
+        ("flip graphs", "39", str(round(90 * relabel["overall"]["winner_flip_share"]))),
+        # Certification under relabelling (relabel_certification.json)
+        (
+            "small cert base",
+            "100",
+            f"{100.0 * relabel_block['small_program']['certified_base_rate']:.0f}",
+        ),
+        (
+            "small cert relabelled",
+            "9.0",
+            f"{100.0 * relabel_block['small_program']['certified_relabelled_rate']:.1f}",
+        ),
+        (
+            "small headroom relabelled",
+            "15.82",
+            f"{relabel_block['small_program']['headroom_relabelled_pct']:.2f}",
+        ),
+        (
+            "small DS win share",
+            "91.0",
+            f"{100.0 * relabel_block['small_program']['ds_win_share_relabelled']:.1f}",
+        ),
+        # Controlled tie-breaking interventions (tiebreak_interventions.json)
+        (
+            "tiebreak small ascending",
+            "100.0",
+            f"{100.0 * tiebreak_small['ascending']['certified_rate']:.1f}",
+        ),
+        (
+            "tiebreak small descending",
+            "96.7",
+            f"{100.0 * tiebreak_small['descending']['certified_rate']:.1f}",
+        ),
+        (
+            "tiebreak small within",
+            "100.0",
+            f"{100.0 * tiebreak_small['shuffle_within_semester']['certified_rate']:.1f}",
+        ),
+        (
+            "tiebreak small blocks",
+            "52.3",
+            f"{100.0 * tiebreak_small['shuffle_blocks']['certified_rate']:.1f}",
+        ),
+        (
+            "tiebreak small all",
+            "8.8",
+            f"{100.0 * tiebreak_small['shuffle_all']['certified_rate']:.1f}",
+        ),
+        # Headroom decomposition (headroom_decomposition.json)
+        (
+            "decomp A true",
+            "15.0652",
+            f"{decomp['A']['true_improvement_pct']:.4f}",
+        ),
+        (
+            "decomp A slack",
+            "10.9054",
+            f"{decomp['A']['bound_slack_pct']:.4f}",
+        ),
+        (
+            "decomp A total",
+            "25.9707",
+            f"{decomp['A']['total_headroom_pct']:.4f}",
+        ),
+        (
+            "decomp A share",
+            "58",
+            f"{100.0 * decomp['A']['true_improvement_share']:.0f}",
+        ),
+        (
+            "decomp B true",
+            "0.4575",
+            f"{decomp['B']['true_improvement_pct']:.4f}",
+        ),
+        (
+            "small tie share",
+            "9.0",
+            f"{100.0 * relabel_block['small_program']['tie_share_relabelled']:.1f}",
+        ),
+        (
+            "medium tie share",
+            "92.7",
+            f"{100.0 * relabel_block['medium_program']['tie_share_relabelled']:.1f}",
+        ),
+        (
+            "large tie share",
+            "87.7",
+            f"{100.0 * relabel_block['large_program']['tie_share_relabelled']:.1f}",
+        ),
+        (
+            "large WP win share",
+            "4.5",
+            f"{100.0 * relabel_block['large_program']['wp_win_share_relabelled']:.1f}",
+        ),
+        (
+            "small DS win CI low",
+            "88.5",
+            f"{100.0 * relabel_block['small_program']['ds_win_share_ci'][0]:.1f}",
+        ),
+        (
+            "small DS win CI high",
+            "93.3",
+            f"{100.0 * relabel_block['small_program']['ds_win_share_ci'][1]:.1f}",
+        ),
+        (
+            "medium cert CI low",
+            "68.7",
+            f"{100.0 * relabel_block['medium_program']['certified_relabelled_ci'][0]:.1f}",
+        ),
+        (
+            "large cert CI high",
+            "92.8",
+            f"{100.0 * relabel_block['large_program']['certified_relabelled_ci'][1]:.1f}",
+        ),
+        (
+            "medium cert relabelled",
+            "82.5",
+            f"{100.0 * relabel_block['medium_program']['certified_relabelled_rate']:.1f}",
+        ),
+        (
+            "large cert relabelled",
+            "80.0",
+            f"{100.0 * relabel_block['large_program']['certified_relabelled_rate']:.1f}",
+        ),
+        (
+            "B cert relabelled",
+            "57.2",
+            f"{100.0 * b_cert_relabelled:.1f}",
+        ),
+        # Absolute reduction and exact sign test (stat_supplement.json)
+        ("abs saved p=0.5", "1.153", f"{supplement['by_probability']['0.5']['mean_absolute_colors_saved']:.3f}"),
+        ("abs saved p=0.1", "0.573", f"{supplement['by_probability']['0.1']['mean_absolute_colors_saved']:.3f}"),
+        ("abs saved p=0.7", "1.087", f"{supplement['by_probability']['0.7']['mean_absolute_colors_saved']:.3f}"),
+        ("sign test B", "0.453", f"{supplement['exact_sign_tests']['experiment_b']['p_value']:.3f}"),
+        # Experiment A relabelling (relabel_certification.json, --include-a)
+        (
+            "A DS win share base",
+            "64.2",
+            f"{100.0 * a_blocks_base_mean:.1f}",
+        ),
+        (
+            "A DS win share relabelled",
+            "64.3",
+            f"{100.0 * a_blocks_relab_mean:.1f}",
+        ),
     ]
 
     failures: list[str] = []
-    for label, needle, computed in claims:
+    for claim in claims:
+        label, needle, computed = claim[0], claim[1], claim[2]
+        # A fourth element of False means the number is asserted against the
+        # frozen artefact only, without requiring it to appear in the prose.
+        in_text = claim[3] if len(claim) > 3 else True
         if needle != computed:
             failures.append(f"{label}: manuscript says {needle!r}, frozen data gives {computed!r}")
-        elif needle not in tex_flat:
+        elif in_text and needle not in tex_flat:
             failures.append(f"{label}: {needle!r} not found in paper/main.tex")
 
     tests = collected_test_count()

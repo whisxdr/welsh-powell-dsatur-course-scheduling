@@ -28,7 +28,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skip-benchmark", action="store_true")
     parser.add_argument("--repeats", type=int, default=7)
-    parser.add_argument("--version", default="v2")
+    parser.add_argument("--version", default="v6")
     parser.add_argument(
         "--freeze",
         action="store_true",
@@ -45,6 +45,14 @@ def main() -> int:
     run("structural audit", [python, "src/graph_audit.py"])
     run("exact optimality study", [python, "src/optimality_study.py"])
     run("real-world case study", [python, "src/real_case_study.py"])
+    # Supplementary analyses: certified headroom, relabelling robustness under
+    # both protocols, and absolute-versus-relative reporting.
+    run("certified headroom", [python, "src/bound_certification.py"])
+    run("relabelling robustness", [python, "src/relabel_robustness.py"])
+    run("certification under relabelling", [python, "src/relabel_certification.py"])
+    run("statistical supplement", [python, "src/stat_supplement.py"])
+    run("tie-break interventions", [python, "src/tiebreak_interventions.py"])
+    run("headroom decomposition", [python, "src/headroom_decomposition.py"])
     run("tables", [python, "src/make_tables.py"])
     run("figures", [python, "src/visualization.py"])
     if args.freeze:

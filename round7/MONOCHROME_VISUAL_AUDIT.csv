@@ -1,0 +1,22 @@
+object_id,kind,source_file,location_in_pdf,embedded,encoding,explicit_colours,bw_check,pass,note
+fig_certified_headroom,figure,paper/figures/fig_certified_headroom.pdf,main p8 Figure 1,yes,WP solid black line+hollow circle; DS dashed black line+filled square,#000000/#FFFFFF only,PASS,bw_check.py 0 coloured pixels; 18-page scan also clean
+fig_runtime_growth,figure,paper/figures/fig_runtime_growth.pdf,generated only (not embedded in either PDF),no,WP solid/hollow marker; DS dashed/filled marker,#000000/#FFFFFF only,PASS,bw_check.py 0 coloured pixels
+fig_optimality,figure,paper/figures/fig_optimality.pdf,generated only,no,black bars with white/hatch fills,#000000/#FFFFFF only,PASS,bw_check.py 0 coloured pixels
+fig_example,figure,paper/figures/fig_example.pdf,generated only,no,six graph colours encoded as digit labels 1-6 in white nodes/black edges,#000000/#FFFFFF only,PASS,bw_check.py 0 coloured pixels; never merged into 2 categories
+fig_density_effect,figure,paper/figures/fig_density_effect.pdf,generated only,no,WP solid/hollow; DS dashed/filled,#000000/#FFFFFF only,PASS,bw_check.py 0 coloured pixels
+fig_size_effects,figure,paper/figures/fig_size_effects.pdf,generated only,no,WP solid/hollow; DS dashed/filled,#000000/#FFFFFF only,PASS,bw_check.py 0 coloured pixels
+fig_outcomes,figure,paper/figures/fig_outcomes.pdf,generated only,no,black/white hatch bars,#000000/#FFFFFF only,PASS,bw_check.py 0 coloured pixels
+fig_relabel_robustness,figure,paper/figures/fig_relabel_robustness.pdf,generated only,no,WP solid/hollow; DS dashed/filled,#000000/#FFFFFF only,PASS,bw_check.py 0 coloured pixels
+tab_params,table,paper/supplementary.tex:286-295 (inline),supp p3 Table I (inline),yes,black text on white background; no colour highlight,none (B&W text only),PASS,18-page pixel scan 0 coloured pixels
+tab_relabelcert,table,paper/tables/tab_relabelcert.tex,main p8 Table I,yes,black text on white background; no colour highlight,none (B&W text only),PASS,18-page pixel scan 0 coloured pixels
+tab_dataset,table,paper/tables/tab_dataset.tex,supp p4 Table II,yes,black text on white background,none (B&W text only),PASS,18-page pixel scan 0 coloured pixels
+tab_stats,table,paper/tables/tab_stats.tex,supp p4 Table III,yes,black text on white background,none (B&W text only),PASS,18-page pixel scan 0 coloured pixels
+tab_size,table,paper/tables/tab_size.tex,supp p4 Table IV,yes,black text on white background,none (B&W text only),PASS,18-page pixel scan 0 coloured pixels
+tab_statsb,table,paper/tables/tab_statsb.tex,supp p4 Table V,yes,black text on white background,none (B&W text only),PASS,18-page pixel scan 0 coloured pixels
+tab_adjusted,table,paper/tables/tab_adjusted.tex,supp p4 Table VI (three families),yes,black text on white background,none (B&W text only),PASS,18-page pixel scan 0 coloured pixels
+tab_colors,table,paper/tables/tab_colors.tex,supp p4 Table VII,yes,black text on white background,none (B&W text only),PASS,18-page pixel scan 0 coloured pixels
+tab_runtime,table,paper/tables/tab_runtime.tex,supp p4 Table VIII,yes,black text on white background,none (B&W text only),PASS,18-page pixel scan 0 coloured pixels
+tab_certification,table,paper/tables/tab_certification.tex,supp p5 Table IX,yes,black text on white background,none (B&W text only),PASS,18-page pixel scan 0 coloured pixels
+tab_optimality,table,paper/tables/tab_optimality.tex,supp p6 Table X,yes,black text on white background,none (B&W text only),PASS,18-page pixel scan 0 coloured pixels
+tab_tiebreak,table,paper/tables/tab_tiebreak.tex,supp p6 Table XI,yes,black text on white background,none (B&W text only),PASS,18-page pixel scan 0 coloured pixels
+tab_wtl,table,paper/tables/tab_wtl.tex,generated only (not \input in either PDF),no,black text on white background,none (B&W text only),PASS,source .tex contains no colour commands

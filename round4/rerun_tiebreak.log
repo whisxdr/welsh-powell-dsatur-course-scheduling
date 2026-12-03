@@ -1,0 +1,11 @@
+[run a] PYTHONHASHSEED=1 -> D:\.1Kuliah\Semester 3\MTK. Diskrit\project\round4\run_a
+[run a] exit 0
+[run b] PYTHONHASHSEED=2 -> D:\.1Kuliah\Semester 3\MTK. Diskrit\project\round4\run_b
+[run b] exit 0
+
+=== determinism across processes ===
+  tiebreak_interventions.csv       3550612d643be318 vs 3550612d643be318  identical=True
+  tiebreak_interventions.json      9f0d57ca3408c26f vs 9f0d57ca3408c26f  identical=True
+
+DETERMINISTIC=True
+promoted run a into results/

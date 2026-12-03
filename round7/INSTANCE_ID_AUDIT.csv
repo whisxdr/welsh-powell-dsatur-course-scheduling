@@ -1,0 +1,8 @@
+check,value,pass,detail
+rows,690,NA,raw_results.csv v8
+identity_key,"(experiment,scenario,seed)",NA,unique row identity contract
+identity_key_unique,690/690,YES,all 690 rows uniquely keyed
+wp_ds_join_1to1,690/690,YES,one row per instance carries both algorithms
+digest_length_16hex,{16},YES,truncated identifier
+digest_unique,662/690,NO,truncated 16-hex is NOT a unique key
+collision_group_4ec9597fce0f63e6,29,EXPECTED,"experiments=['B'] m_values=['87'] identical edge sets -> same digest; use identity key, not digest"

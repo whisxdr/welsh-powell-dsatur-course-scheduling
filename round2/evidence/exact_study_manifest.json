@@ -1,0 +1,168 @@
+{
+  "purpose": "Exact optimal-study coverage: attempted / proven per cell and union of proof types.",
+  "time_limit_s": 60.0,
+  "overall": {
+    "instances_attempted": 450,
+    "instances_proven": 448,
+    "share_proven": 0.9956,
+    "share_of_benchmark": 0.6493,
+    "mean_gap_wp_pct": 15.7311,
+    "mean_gap_ds_pct": 7.0647,
+    "wall_clock_seconds": 361.2
+  },
+  "exact_cells": [
+    "n20_p0.1",
+    "n20_p0.3",
+    "n20_p0.5",
+    "n20_p0.7",
+    "n40_p0.1",
+    "n40_p0.3",
+    "n40_p0.5",
+    "n40_p0.7",
+    "n60_p0.1",
+    "n60_p0.3",
+    "n60_p0.5",
+    "n80_p0.1"
+  ],
+  "by_cell": [
+    {
+      "experiment": "A",
+      "block": "n20_p0.1",
+      "instances": 30,
+      "attempted": 30,
+      "proven": 30,
+      "mean_chi": 2.7
+    },
+    {
+      "experiment": "A",
+      "block": "n20_p0.3",
+      "instances": 30,
+      "attempted": 30,
+      "proven": 30,
+      "mean_chi": 4.0667
+    },
+    {
+      "experiment": "A",
+      "block": "n20_p0.5",
+      "instances": 30,
+      "attempted": 30,
+      "proven": 30,
+      "mean_chi": 5.8333
+    },
+    {
+      "experiment": "A",
+      "block": "n20_p0.7",
+      "instances": 30,
+      "attempted": 30,
+      "proven": 30,
+      "mean_chi": 8.0333
+    },
+    {
+      "experiment": "A",
+      "block": "n40_p0.1",
+      "instances": 30,
+      "attempted": 30,
+      "proven": 30,
+      "mean_chi": 3.3333
+    },
+    {
+      "experiment": "A",
+      "block": "n40_p0.3",
+      "instances": 30,
+      "attempted": 30,
+      "proven": 30,
+      "mean_chi": 5.8667
+    },
+    {
+      "experiment": "A",
+      "block": "n40_p0.5",
+      "instances": 30,
+      "attempted": 30,
+      "proven": 30,
+      "mean_chi": 8.2667
+    },
+    {
+      "experiment": "A",
+      "block": "n40_p0.7",
+      "instances": 30,
+      "attempted": 30,
+      "proven": 30,
+      "mean_chi": 11.9
+    },
+    {
+      "experiment": "A",
+      "block": "n60_p0.1",
+      "instances": 30,
+      "attempted": 30,
+      "proven": 30,
+      "mean_chi": 4.0
+    },
+    {
+      "experiment": "A",
+      "block": "n60_p0.3",
+      "instances": 30,
+      "attempted": 30,
+      "proven": 30,
+      "mean_chi": 7.0333
+    },
+    {
+      "experiment": "A",
+      "block": "n60_p0.5",
+      "instances": 30,
+      "attempted": 30,
+      "proven": 30,
+      "mean_chi": 10.7667
+    },
+    {
+      "experiment": "A",
+      "block": "n80_p0.1",
+      "instances": 30,
+      "attempted": 30,
+      "proven": 30,
+      "mean_chi": 4.5
+    },
+    {
+      "experiment": "B",
+      "block": "large_program",
+      "instances": 28,
+      "attempted": 30,
+      "proven": 28,
+      "mean_chi": 23.8929
+    },
+    {
+      "experiment": "B",
+      "block": "medium_program",
+      "instances": 30,
+      "attempted": 30,
+      "proven": 30,
+      "mean_chi": 13.2667
+    },
+    {
+      "experiment": "B",
+      "block": "small_program",
+      "instances": 30,
+      "attempted": 30,
+      "proven": 30,
+      "mean_chi": 6.0
+    }
+  ],
+  "unresolved": [
+    {
+      "experiment": "B",
+      "block": "large_program",
+      "instances": 28,
+      "attempted": 30,
+      "note": "2 instances at L=23, U=24 not proven within the 60 s limit"
+    }
+  ],
+  "counts_summary": {
+    "attempted": 450,
+    "proven": 448,
+    "not_attempted": 240,
+    "not_proven_within_limit": 2,
+    "benchmark_total": 690,
+    "real_case": 1
+  },
+  "proof_status_rule": "PROVEN only when a colouring with k=L is validated against a clique lower bound equal to L; may be obtained before or exactly at the time limit. A timeout flag or local bound alone is not sufficient.",
+  "source": "results/frozen/v7/optimality.json + optimality.csv + optimality_summary.csv"
+}

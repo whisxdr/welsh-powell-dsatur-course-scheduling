@@ -19,7 +19,8 @@ import shutil
 import time
 from pathlib import Path
 
-FROZEN_FILES = (
+#: Artefacts frozen by every snapshot, including the historical v1 and v2.
+BASE_FROZEN_FILES = (
     "raw_results.csv",
     "statistics.json",
     "key_numbers.json",
@@ -33,6 +34,26 @@ FROZEN_FILES = (
     "graph_audit_summary.csv",
     "real_dataset.json",
 )
+
+#: Analyses added for the revision: certified headroom, vertex-relabelling
+#: robustness under both protocols, and absolute-versus-relative reporting.
+#: Snapshots taken before these existed (v1, v2, v3) legitimately contain only
+#: ``BASE_FROZEN_FILES`` or an earlier subset.
+SUPPLEMENTARY_FROZEN_FILES = (
+    "bound_certification.csv",
+    "bound_certification.json",
+    "relabel_robustness.csv",
+    "relabel_robustness.json",
+    "relabel_certification.csv",
+    "relabel_certification.json",
+    "stat_supplement.json",
+    "tiebreak_interventions.csv",
+    "tiebreak_interventions.json",
+    "headroom_decomposition.csv",
+    "headroom_decomposition.json",
+)
+
+FROZEN_FILES = BASE_FROZEN_FILES + SUPPLEMENTARY_FROZEN_FILES
 
 MANIFEST_NAME = "FROZEN_MANIFEST.json"
 

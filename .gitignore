@@ -20,3 +20,12 @@ paper/*.synctex.gz
 results_quick/
 data_quick/
 paper/preview/
+paper/_p9.txt
+paper/p9.txt
+paper/qa_*.png
+paper/qz-*.png
+paper/qab-*.png
+paper/qam-*.png
+paper/candidate_v7*
+paper/main 2.pdf
+round*/qa/*.png

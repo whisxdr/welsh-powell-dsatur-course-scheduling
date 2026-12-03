@@ -1,0 +1,153 @@
+{
+  "configuration": {
+    "experiment_b_relabelings": 20,
+    "experiment_a_relabelings": null,
+    "include_experiment_a": false,
+    "permutation_seed": 20240517,
+    "instances": 90,
+    "timer": "no-op (colour counts only)",
+    "baseline_reproduction": "matches results/frozen/v2/raw_results.csv",
+    "wall_clock_seconds": 10.84
+  },
+  "overall": {
+    "instances": 90,
+    "wp_varied_share": 0.4222,
+    "ds_varied_share": 0.0111,
+    "winner_flip_share": 0.4333,
+    "winner_flip_share_relabel_only": 0.3778,
+    "mean_wp_span": 0.7556,
+    "mean_ds_span": 0.0111,
+    "max_wp_span": 3,
+    "max_ds_span": 1,
+    "mean_k_wp": 14.8628,
+    "mean_k_ds": 14.4383,
+    "mean_k_wp_base": 14.4778,
+    "mean_k_ds_base": 14.4444,
+    "win_tie_loss": {
+      "baseline": {
+        "dsatur_wins": 5,
+        "ties": 83,
+        "wp_wins": 2
+      },
+      "best_of_r": {
+        "dsatur_wins": 6,
+        "ties": 81,
+        "wp_wins": 3
+      },
+      "worst_of_r": {
+        "dsatur_wins": 37,
+        "ties": 52,
+        "wp_wins": 1
+      }
+    }
+  },
+  "by_block": [
+    {
+      "instances": 30,
+      "wp_varied_share": 0.1667,
+      "ds_varied_share": 0.0,
+      "winner_flip_share": 0.1667,
+      "winner_flip_share_relabel_only": 0.1667,
+      "mean_wp_span": 0.2,
+      "mean_ds_span": 0.0,
+      "max_wp_span": 2,
+      "max_ds_span": 0,
+      "mean_k_wp": 24.0383,
+      "mean_k_ds": 24.0,
+      "mean_k_wp_base": 24.0333,
+      "mean_k_ds_base": 24.0,
+      "win_tie_loss": {
+        "baseline": {
+          "dsatur_wins": 3,
+          "ties": 25,
+          "wp_wins": 2
+        },
+        "best_of_r": {
+          "dsatur_wins": 0,
+          "ties": 28,
+          "wp_wins": 2
+        },
+        "worst_of_r": {
+          "dsatur_wins": 4,
+          "ties": 25,
+          "wp_wins": 1
+        }
+      },
+      "experiment": "B",
+      "block": "large_program"
+    },
+    {
+      "instances": 30,
+      "wp_varied_share": 0.1,
+      "ds_varied_share": 0.0333,
+      "winner_flip_share": 0.1333,
+      "winner_flip_share_relabel_only": 0.1333,
+      "mean_wp_span": 0.1,
+      "mean_ds_span": 0.0333,
+      "max_wp_span": 1,
+      "max_ds_span": 1,
+      "mean_k_wp": 13.375,
+      "mean_k_ds": 13.315,
+      "mean_k_wp_base": 13.4,
+      "mean_k_ds_base": 13.3333,
+      "win_tie_loss": {
+        "baseline": {
+          "dsatur_wins": 2,
+          "ties": 28,
+          "wp_wins": 0
+        },
+        "best_of_r": {
+          "dsatur_wins": 1,
+          "ties": 28,
+          "wp_wins": 1
+        },
+        "worst_of_r": {
+          "dsatur_wins": 3,
+          "ties": 27,
+          "wp_wins": 0
+        }
+      },
+      "experiment": "B",
+      "block": "medium_program"
+    },
+    {
+      "instances": 30,
+      "wp_varied_share": 1.0,
+      "ds_varied_share": 0.0,
+      "winner_flip_share": 1.0,
+      "winner_flip_share_relabel_only": 0.8333,
+      "mean_wp_span": 1.9667,
+      "mean_ds_span": 0.0,
+      "max_wp_span": 3,
+      "max_ds_span": 0,
+      "mean_k_wp": 7.175,
+      "mean_k_ds": 6.0,
+      "mean_k_wp_base": 6.0,
+      "mean_k_ds_base": 6.0,
+      "win_tie_loss": {
+        "baseline": {
+          "dsatur_wins": 0,
+          "ties": 30,
+          "wp_wins": 0
+        },
+        "best_of_r": {
+          "dsatur_wins": 5,
+          "ties": 25,
+          "wp_wins": 0
+        },
+        "worst_of_r": {
+          "dsatur_wins": 30,
+          "ties": 0,
+          "wp_wins": 0
+        }
+      },
+      "experiment": "B",
+      "block": "small_program"
+    }
+  ],
+  "notes": [
+    "A heuristic whose colour count is constant across relabelings is label-invariant on that instance; variation means the result depends on the arbitrary vertex numbering.",
+    "best_of_r compares the smallest WP count over the R random relabelings with the as-labelled DSATUR count. The as-labelled labelling is not one of the R draws, so best_of_r can be worse than the baseline comparison for a finite R.",
+    "winner_flip means the sign of k_DS - k_WP is not constant once the as-labelled run is included alongside the R relabelings, which is the definition matching the manuscript's claim that the as-labelled comparison changes. winner_flip_relabel_only considers the R relabelings alone and is seed-dependent."
+  ]
+}
