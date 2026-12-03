@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta Proyek Interaktif — Welsh–Powell vs DSATUR</title>
+<style>
+  :root { --ink:#000; --paper:#fff; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--paper); color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  main { max-width:920px; margin:0 auto; padding:32px 20px 64px; }
+  .hero { border:3px solid var(--ink); padding:24px; display:flex; flex-wrap:wrap;
+          align-items:center; gap:24px; justify-content:space-between; }
+  .hero h1 { font-size:1.6rem; margin:0 0 6px; }
+  .hero p { margin:0; font-size:.95rem; }
+  .hero .big { font-size:3rem; font-weight:800; line-height:1; }
+  .hero .big small { display:block; font-size:.8rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+
+  .tabs { display:flex; flex-wrap:wrap; gap:0; margin:24px 0 0; border-bottom:3px solid var(--ink); }
+  .tabs button {
+    background:var(--paper); color:var(--ink); border:3px solid var(--ink);
+    border-bottom:none; padding:10px 18px; margin-right:-3px; cursor:pointer;
+    font:inherit; font-weight:700;
+  }
+  .tabs button[aria-selected="true"] { background:var(--ink); color:var(--paper); }
+  .tabs button:focus-visible { outline:3px dashed var(--ink); outline-offset:3px; }
+  .panel { border:3px solid var(--ink); border-top:none; padding:24px; }
+  .panel[hidden] { display:none; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin:20px 0; }
+  .cell { border:2px solid var(--ink); padding:14px; }
+  .cell .n { font-size:2rem; font-weight:800; line-height:1.1; }
+  .cell .l { font-weight:700; }
+  .cell .d { font-size:.85rem; }
+  .callout { border:3px solid var(--ink); padding:16px; margin-top:18px; }
+  .callout strong { display:block; margin-bottom:6px; }
+  .muted { color:var(--ink); opacity:.8; font-size:.9rem; }
+
+  .flow { list-style:none; padding:0; margin:0; counter-reset:flow; }
+  .flow li { position:relative; border:2px solid var(--ink); padding:14px 16px 14px 56px; margin:0 0 26px; }
+  .flow li::before { counter-increment:flow; content:counter(flow); position:absolute; left:14px; top:14px;
+    width:26px; height:26px; border:2px solid var(--ink); border-radius:50%; text-align:center; line-height:22px; font-weight:800; }
+  .flow li:not(:last-child)::after { content:"↓"; position:absolute; left:50%; bottom:-24px;
+    transform:translateX(-50%); font-size:20px; font-weight:800; }
+  .flow b { display:block; }
+  .flow span { font-size:.9rem; }
+
+  table { border-collapse:collapse; width:100%; margin:18px 0; }
+  th,td { border:2px solid var(--ink); padding:9px 12px; text-align:left; }
+  th { background:var(--ink); color:var(--paper); }
+  svg { display:block; width:100%; height:auto; border:2px solid var(--ink); }
+  .steps { padding-left:24px; }
+  .steps li { margin:10px 0; }
+  .steps li.current::marker { font-weight:800; }
+  pre { border:2px solid var(--ink); padding:16px; overflow:auto; background:var(--paper); color:var(--ink); }
+  code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+  footer { margin-top:32px; border-top:2px solid var(--ink); padding-top:14px; font-size:.85rem; }
+  a { color:var(--ink); text-decoration:underline; }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>
+      <h1>Welsh–Powell vs DSATUR</h1>
+      <p>Perbandingan berpasangan untuk penjadwalan mata kuliah berbasis pewarnaan graf. Pilih tab untuk menjelajah.</p>
+    </div>
+    <div class="big">690<small>benchmark</small></div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Peta proyek">
+    <button role="tab" id="t-gambaran" aria-controls="p-gambaran" aria-selected="true" tabindex="0">Gambaran</button>
+    <button role="tab" id="t-alur" aria-controls="p-alur" aria-selected="false" tabindex="-1">Alur kerja</button>
+    <button role="tab" id="t-hasil" aria-controls="p-hasil" aria-selected="false" tabindex="-1">Hasil utama</button>
+    <button role="tab" id="t-jalan" aria-controls="p-jalan" aria-selected="false" tabindex="-1">Cara menjalankan</button>
+  </nav>
+
+  <section class="panel" id="p-gambaran" role="tabpanel" aria-labelledby="t-gambaran">
+    <p>Dua heuristik pewarnaan graf diuji pada <strong>instans yang sama</strong>: Welsh–Powell berbasis derajat dan DSATUR berbasis saturasi. Tujuan utamanya bukan sekadar siapa yang lebih sedikit memakai warna, tetapi <strong>di mana</strong> keunggulan itu benar-benar ada dan dapat dibuktikan.</p>
+    <div class="grid">
+      <div class="cell"><div class="n">690</div><div class="l">Graf sintetis</div><div class="d">600 acak + 90 pendaftaran</div></div>
+      <div class="cell"><div class="n">448</div><div class="l">χ terbukti</div><div class="d">dari 450 yang dicoba</div></div>
+      <div class="cell"><div class="n">332</div><div class="l">Uji otomatis</div><div class="d">lulus</div></div>
+    </div>
+    <div class="callout"><strong>Status rilis: HOLD</strong>
+      G0–G9 lolos; G10 (audit independen) masih <code>BLOCKED_EVIDENCE</code>. Detail di
+      <a href="../round7/RELEASE_GATES.md">round7/RELEASE_GATES.md</a>. Tidak ada angka atau snapshot beku yang diubah pada putaran terakhir.
+    </div>
+  </section>
+
+  <section class="panel" id="p-alur" role="tabpanel" aria-labelledby="t-alur" hidden>
+    <h2>Dari pembangkitan graf sampai naskah</h2>
+    <ol class="flow">
+      <li><b>Bangkitkan graf</b><span>Eksperimen A: G(n,p) 600 graf. Eksperimen B: simulasi pendaftaran 90 graf. Eksperimen C: 1 graf nyata anonim.</span></li>
+      <li><b>Jalankan berpasangan</b><span>WP lalu DSATUR pada graf yang sama, 7 ulangan per instans, diringkas dengan median.</span></li>
+      <li><b>Buktikan optimum</b><span>Branch-and-bound DSATUR menghitung χ(G) pada 450 instans; 448 terbukti, 2 tidak.</span></li>
+      <li><b>Analisis berpasangan</b><span>Wilcoxon, uji tanda eksak, bootstrap graf, dan tiga keluarga koreksi Holm.</span></li>
+      <li><b>Hasilkan artefak</b><span>8 gambar hitam-putih, 13 tabel LaTeX, naskah utama 11 halaman, pendukung 7 halaman.</span></li>
+      <li><b>Verifikasi klaim</b><span><code>verify_claims.py</code> memeriksa 117 angka naskah terhadap snapshot v8 yang kekal.</span></li>
+    </ol>
+  </section>
+
+  <section class="panel" id="p-hasil" role="tabpanel" aria-labelledby="t-hasil" hidden>
+    <h2>Reduksi relatif warna per kepadatan</h2>
+    <svg viewBox="0 0 640 250" role="img" aria-label="Garis reduksi relatif: 11,14%; 8,19%; 8,04%; 5,49% untuk p 0,1 sampai 0,7">
+      <g font-family="monospace" font-size="12">
+        <line x1="70" y1="30" x2="600" y2="30" stroke="#000" stroke-width="1"/>
+        <line x1="70" y1="75" x2="600" y2="75" stroke="#000" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="70" y1="120" x2="600" y2="120" stroke="#000" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="70" y1="165" x2="600" y2="165" stroke="#000" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="70" y1="210" x2="600" y2="210" stroke="#000" stroke-width="2"/>
+        <text x="40" y="34">12</text><text x="40" y="79">9</text><text x="34" y="124">6</text><text x="34" y="169">3</text><text x="34" y="214">0</text>
+        <polyline points="70,42.9 247,87.2 423,89.4 600,127.7" fill="none" stroke="#000" stroke-width="3"/>
+        <circle cx="70" cy="42.9" r="5" fill="#000"/><circle cx="247" cy="87.2" r="5" fill="#000"/>
+        <circle cx="423" cy="89.4" r="5" fill="#000"/><circle cx="600" cy="127.7" r="5" fill="#000"/>
+        <text x="58" y="238">p=0,1</text><text x="235" y="238">p=0,3</text><text x="411" y="238">p=0,5</text><text x="588" y="238">p=0,7</text>
+        <text x="70" y="28">11,14%</text><text x="247" y="74">8,19%</text><text x="423" y="76">8,04%</text><text x="560" y="115">5,49%</text>
+      </g>
+    </svg>
+    <table>
+      <thead><tr><th>Metrik</th><th>Nilai</th></tr></thead>
+      <tbody>
+        <tr><td>Rata-rata warna WP / DSATUR</td><td>11,89 / 11,10</td></tr>
+        <tr><td>Reduksi rata-rata</td><td>7,17%</td></tr>
+        <tr><td>Menang / seri / kalah DSATUR</td><td>390 / 285 / 15</td></tr>
+        <tr><td>Rasio median waktu DSATUR : WP</td><td>3,09</td></tr>
+        <tr><td>Celah optimalitas WP / DSATUR</td><td>15,73% / 7,06%</td></tr>
+        <tr><td>Graf nyata</td><td>χ = 13 terbukti</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Keunggulan DSATUR menyusut saat kepadatan naik; pada graf pendaftaran ruang tersertifikasi hampir nol (0,80%). Hasil non-signifikan tidak dibaca sebagai kesetaraan.</p>
+  </section>
+
+  <section class="panel" id="p-jalan" role="tabpanel" aria-labelledby="t-jalan" hidden>
+    <h2>Cara menjalankan</h2>
+    <ol class="steps">
+      <li><b>Pasang dependensi</b> — Python 3.11+ dan pustaka di <code>requirements.txt</code>.</li>
+      <li class="current"><b>Verifikasi (baca-saja)</b> — jalankan pytest, <code>verify_claims</code> v8, audit, dan pemeriksa hitam-putih.</li>
+      <li><b>Bangkitkan atau kompilasi</b> — tabel dan gambar dibuat ulang; snapshot baru memakai v9, bukan menimpa v1–v8.</li>
+      <li><b>Baca bukti</b> — ledger temuan, manifes rilis, dan catatan perintah ada di <code>round7/</code>.</li>
+    </ol>
+    <pre><code>python -m pytest -o addopts="" -q
+python src/verify_claims.py --version v8
+python round7/audit.py
+python round7/bw_check.py</code></pre>
+  </section>
+
+  <footer>
+    Versi interaktif dari peta proyek. Semua angka berasal dari <code>results/frozen/v8/</code>;
+    lihat <a href="../README.md">README.md</a> untuk penjelasan lengkap.
+  </footer>
+</main>
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var next = tabs[(i + d + tabs.length) % tabs.length];
+      select(next); next.focus();
+    });
+  });
+})();
+</script>
+</body>
+</html>

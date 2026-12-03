@@ -3,6 +3,10 @@
 Implementasi, eksperimen, data, dan naskah IEEE untuk perbandingan berpasangan dua
 heuristik pewarnaan graf pada penjadwalan mata kuliah. Naskah berbahasa Indonesia.
 
+**Peta proyek interaktif:** [`presentation/project_panel.html`](presentation/project_panel.html)
+— buka langsung di browser (hero, alur kerja, hasil utama, dan cara menjalankan; navigasi
+tab pakai klik atau panah keyboard). Seluruhnya hitam-putih, tanpa dependensi eksternal.
+
 ## Ringkasan
 
 | | |
