@@ -1,254 +1,215 @@
-# Analisis Perbandingan Welsh–Powell dan DSATUR untuk Penjadwalan Mata Kuliah Berbasis Pewarnaan Graf
+# Welsh–Powell vs DSATUR: Graph Coloring for Course Scheduling
 
-Implementasi, eksperimen, data, dan naskah IEEE untuk perbandingan berpasangan dua
-heuristik pewarnaan graf pada penjadwalan mata kuliah. Naskah berbahasa Indonesia.
+This repository contains the manuscript, data, code, and reproducible experiments for a paired
+comparison of two graph-coloring heuristics on university course-scheduling conflict graphs.
+Welsh–Powell orders vertices by degree; DSATUR orders them by saturation. Both algorithms are
+run on the same graph instance, with registered measurement order, seven timing repeats, and,
+where feasible, an exact branch-and-bound certificate of the chromatic number chi(G).
 
-> # 🔬 Welsh–Powell vs DSATUR · Penjadwalan Mata Kuliah
->
-> **Proyek ini membandingkan dua heuristik pewarnaan graf pada masalah yang sama**: menjadwalkan
-> mata kuliah agar tidak bentrok. Welsh–Powell mengurutkan simpul berdasarkan derajat; DSATUR
-> memilih simpul berdasarkan saturasi warna di sekitarnya. Keduanya dijalankan **berpasangan**
-> pada graf yang identik, lalu dibuktikan secara eksak bila memungkinkan.
->
-> | 📊 Benchmark | ✅ χ terbukti | 🧪 Uji otomatis | 🏁 Rilis |
-> |---|---|---|---|
-> | **690** graf (600 acak + 90 pendaftaran + 1 nyata) | **448** dari 450 yang dicoba | **332** lulus, **117** klaim terverifikasi | **HOLD** — G0–G9 lolos, G10 butuh audit independen |
+The manuscript is written in Indonesian and built with IEEEtran. Frozen result snapshots v1-v8
+are immutable; v8 is canonical. The claim verifier checks 117 manuscript numbers against that
+snapshot.
 
-Klik untuk menjelajah (bagian dapat dibuka-tutup langsung di halaman GitHub ini):
+| Benchmark | Exact certificates | Automated tests | Release status |
+|---|---|---|---|
+| 690 graphs: 600 random Erdos-Renyi, 90 simulated registration, 1 real anonymized instance | chi(G) proven for 448 of 450 attempted | 332 tests pass; 117 claims verified | HOLD: gates G0-G9 pass, G10 requires an independent reviewer |
 
-<details>
-<summary><b>🧭 Gambaran — apa yang dipelajari dan mengapa</b></summary>
+## What this project shows
 
-Pertanyaan utamanya bukan hanya "siapa yang memakai lebih sedikit warna", tetapi **di mana**
-keunggulan itu benar-benar ada dan dapat dibuktikan. Setiap instans dijalankan dua kali pada
-graf yang sama, tujuh ulangan, diringkas dengan median. Untuk 450 instans, pencarian
-*branch-and-bound* DSATUR dijalankan untuk membuktikan bilangan kromatik $\chi(G)$; 448 berhasil.
+The central question is not merely which heuristic uses fewer colors, but where the advantage
+exists and can be proven. Each instance is solved by both algorithms on the identical graph.
+For 450 instances, an exact DSATUR branch-and-bound search certifies the chromatic number;
+448 are proven and 2 remain unresolved at the node cap.
 
-| Fakta | Angka |
+| Measure | Result |
 |---|---|
-| Rata-rata warna WP / DSATUR | 11,89 / 11,10 |
-| Reduksi rata-rata | 7,17% |
-| Menang / seri / kalah (DSATUR) | 390 / 285 / 15 |
-| Rasio median waktu DSATUR : WP | 3,09 (median dari median per instans) |
-| Celah optimalitas WP / DSATUR | 15,73% / 7,06% |
-| Graf nyata (156 mata kuliah, 975 mahasiswa) | $\chi(G)=13$ terbukti; kedua heuristik optimal |
+| Mean colors, Welsh–Powell / DSATUR | 11.89 / 11.10 |
+| Mean relative color reduction | 7.17% |
+| DSATUR wins / ties / losses | 390 / 285 / 15 of 690 |
+| Wilcoxon test on color counts | p = 4.2e-66, rank-biserial r = -0.95 |
+| Ratio of median execution times, DSATUR to Welsh–Powell | 3.09 (median of per-instance 7-repeat medians; machine-dependent) |
+| Mean optimality gap, proven subset | Welsh–Powell 15.73%, DSATUR 7.06% |
+| Real instance (156 courses, 975 students) | chi(G) = 13 proven; both heuristics optimal |
 
-Temuan bersifat **bersyarat**: keunggulan DSATUR menyusut dari 11,14% ($p=0{,}1$) menjadi
-5,49% ($p=0{,}7$), dan pada graf pendaftaran ruang tersertifikasi hampir nol (0,80%).
-Hasil non-signifikan **tidak** dibaca sebagai bukti kesetaraan. Lihat
-[`round7/RELEASE_GATES.md`](round7/RELEASE_GATES.md).
+The findings are conditional. The relative advantage of DSATUR falls from 11.14% at p=0.1 to
+5.49% at p=0.7. On registration graphs the certifiable headroom is nearly zero (0.80%), so the
+advantage disappears there. A non-significant result is never reported as evidence of
+equivalence. Release details are in round7/RELEASE_GATES.md.
 
-</details>
+## Main result figure
+
+![Certified search space and DSATUR gain on random and registration graphs](paper/figures/fig_certified_headroom_front.png)
+
+Left panel: DSATUR's relative gain versus the certified headroom (k_WP - L)/k_WP on 600 random
+graphs (open circles) and 90 registration graphs (filled squares). The dashed diagonal is the
+upper bound; a point on it means Welsh–Powell is provably optimal. Right panel: share of
+instances with k_WP = L, that is, with Welsh–Powell certified optimal: 7.8% for random graphs
+and 86.7% for registration graphs. The figure is pure black and white; the audit is in
+round7/MONOCHROME_VISUAL_AUDIT.csv. The source PDF is paper/figures/fig_certified_headroom.pdf.
+
+## Project flow
 
 <details>
-<summary><b>⚙️ Alur kerja — dari pembangkitan graf sampai naskah</b></summary>
+<summary>Expand: from graph generation to claim verification</summary>
 
 ```mermaid
 flowchart LR
-  A["Bangkitkan graf<br/>A: G(n,p) 600 · B: pendaftaran 90 · C: nyata 1"] --> B["Jalankan berpasangan<br/>WP lalu DSATUR · 7 ulangan · median"]
-  B --> C["Buktikan χ(G)<br/>branch-and-bound · 448/450"]
-  C --> D["Analisis berpasangan<br/>Wilcoxon · uji tanda · bootstrap · 3 keluarga Holm"]
-  D --> E["Artefak<br/>8 gambar hitam-putih · 13 tabel · PDF 11 + 7 halaman"]
-  E --> F["Verifikasi klaim<br/>verify_claims.py v8 · 117 angka"]
+  A["Generate graphs<br/>A: G(n,p) 600 · B: registration 90 · C: real 1"] --> B["Paired run<br/>Welsh–Powell then DSATUR · 7 repeats · median"]
+  B --> C["Exact certificate<br/>DSATUR branch-and-bound · 448 of 450"]
+  C --> D["Paired analysis<br/>Wilcoxon · sign tests · bootstrap · 3 Holm families"]
+  D --> E["Artifacts<br/>8 black-and-white figures · 13 LaTeX tables · PDFs 11 + 7 pages"]
+  E --> F["Claim verification<br/>verify_claims.py v8 · 117 numbers"]
 ```
 
-Snapshot hasil dibekukan di [`results/frozen/v8/`](results/frozen/v8/) dan tidak pernah
-ditimpa; `verify_claims.py` memeriksa setiap angka naskah terhadap snapshot itu.
+Results are frozen in results/frozen/v8/ and never overwritten. verify_claims.py checks every
+manuscript number against that snapshot.
 
 </details>
 
-<details>
-<summary><b>📈 Hasil utama — tabel ringkas</b></summary>
+## More results
 
-| Besaran | Nilai |
+<details>
+<summary>Expand: compact result table</summary>
+
+| Measure | Value |
 |---|---|
-| Rata-rata warna Welsh–Powell / DSATUR | 11,89 / 11,10 |
-| Reduksi rata-rata $R_k$ | 7,17% |
-| Uji Wilcoxon jumlah warna | $p = 4{,}2\times10^{-66}$, $r = -0{,}95$ |
-| Rasio median waktu DSATUR : WP | 3,09 |
-| Celah optimalitas rata-rata (448 instans) | WP 15,73%, DSATUR 7,06% |
-| Ruang tersertifikasi A / B | 33,95% / 0,80% |
-| Pensertifikatan di bawah penomoran acak (B) | 86,7% → 57,2% |
+| Mean colors, Welsh–Powell / DSATUR | 11.89 / 11.10 |
+| Mean relative reduction R_k | 7.17% |
+| Wilcoxon test on color counts | p = 4.2e-66, r = -0.95 |
+| Ratio of median execution times, DSATUR to Welsh–Powell | 3.09 |
+| Mean optimality gap, proven subset | Welsh–Powell 15.73%, DSATUR 7.06% |
+| Certified headroom, random / registration | 33.95% / 0.80% |
+| Certification under relabeling, registration | 86.7% to 57.2% |
 
-Versi visual penuh (hero, tab, grafik garis, alur diagram) ada di
-[`presentation/project_panel.html`](presentation/project_panel.html) dan
-[GitHub Pages](https://whisxdr.github.io/welsh-powell-dsatur-course-scheduling/presentation/project_panel.html).
+The interactive visual summary is at presentation/project_panel.html and on GitHub Pages.
 
 </details>
 
+## Running the verification
+
 <details>
-<summary><b>▶️ Cara menjalankan</b></summary>
+<summary>Expand: commands</summary>
 
 ```bash
 python -m pip install -r requirements.txt
-python -m pytest -o addopts="" -q           # 332 uji
-python src/verify_claims.py --version v8   # 117 klaim cocok
-python round7/audit.py                     # audit waktu, identitas, bukti, struktur
-python round7/bw_check.py                  # semua gambar hitam-putih
+python -m pytest -o addopts="" -q           # 332 tests
+python src/verify_claims.py --version v8   # 117 claims match
+python round7/audit.py                     # runtime, identity, proof, structure audits
+python round7/bw_check.py                  # all figures black and white
 ```
 
-Untuk menghasilkan ulang artefak, gunakan versi **v9** (v1–v8 kekal). Rincian di
-[`round7/REPRODUCE.md`](round7/REPRODUCE.md) dan
-[`round7/COMMAND_LOG.md`](round7/COMMAND_LOG.md).
+To regenerate artifacts, use a new version v9; v1-v8 remain immutable. Details are in
+round7/REPRODUCE.md and round7/COMMAND_LOG.md.
 
 </details>
 
-## Ringkasan
-
-| | |
-|---|---|
-| **Naskah utama** | [`paper/main.pdf`](paper/main.pdf) — 11 halaman, IEEEtran A4 dua kolom |
-| **Materi pendukung** | [`paper/supplementary.pdf`](paper/supplementary.pdf) — 7 halaman |
-| **Beban kerja** | 690 graf sintetis, 690 perbandingan langsung, 1.380 eksekusi algoritma, + 1 studi kasus nyata |
-| **Verifikasi eksak** | $\chi(G)$ terbukti pada 448 instans (64,9% benchmark) |
-| **Validasi** | 332 uji otomatis lulus; 117 klaim numerik diperiksa terhadap snapshot `results/frozen/v8` |
-| **Status rilis** | HOLD — G0–G9 lolos, G10 (audit independen) masih BLOCKED_EVIDENCE. Lihat [`round7/RELEASE_GATES.md`](round7/RELEASE_GATES.md) |
-
- Gambar dan tabel seluruhnya hitam-putih; lihat [`round7/MONOCHROME_VISUAL_AUDIT.csv`](round7/MONOCHROME_VISUAL_AUDIT.csv).
-
-## Hasil terukur
-
-| Besaran | Nilai |
-|---|---|
-| Rata-rata warna Welsh–Powell / DSATUR | 11,89 / 11,10 |
-| Reduksi rata-rata $R_k$ | 7,17% |
-| Menang / seri / kalah (DSATUR) | 390 / 285 / 15 dari 690 |
-| Uji Wilcoxon jumlah warna | $p = 4{,}2\times10^{-66}$, $r = -0{,}95$ |
-| Rasio median waktu DSATUR : Welsh–Powell | 3,09 (median dari median per instans; bukan konstanta algoritma) |
-| Celah optimalitas rata-rata (448 instans terbukti) | WP 15,73%, DSATUR 7,06% |
-| DSATUR mencapai $\chi(G)$ | 61,2% instans |
-| Graf nyata (156 mata kuliah, 975 mahasiswa) | $\chi(G)=13$ terbukti; kedua heuristik optimal |
-| Konflik pewarnaan pada seluruh keluaran | 0 |
-| Ruang tersertifikasi, 600 graf acak | WP optimal 7,8%, ruang 33,95%, gain DSATUR 8,22% |
-| Ruang tersertifikasi, 90 graf pendaftaran | WP optimal 86,7%, ruang 0,80%, gain 0,20% |
-| Penomoran asli tidak invarian | warna WP berubah pada 42,2% graf; arah berubah pada 43,3% |
-| Pensertifikatan di bawah penomoran acak | 86,7% → 57,2%; program kecil 100% → 9,0% |
-
-Temuan bersifat bersyarat. Keunggulan DSATUR menyusut dari 11,14% ($p=0{,}1$) menjadi
-5,49% ($p=0{,}7$) dalam ukuran **relatif**, tetapi memuncak pada $p=0{,}5$ (1,153 warna)
-dalam ukuran **absolut**. Pada graf pendaftaran, keunggulannya hilang karena ruang
-tersertifikasi hampir nol (0,80%), bukan semata karena urutan pewarnaan konvergen.
-
-Satu klaim dicabut setelah uji penomoran: pada program kecil, 30 dari 30 seri pada
-penomoran asli tidak bertahan ketika nomor simpul diacak (100% → 9,0%; DSATUR
-menang 91,0% penomoran). Klaim kesetaraan pada skenario itu gugur; klaim pada
-program menengah dan besar bertahan (80,0% → 82,5% dan 80,0% → 80,0%).
-
-## Struktur proyek
+## Repository structure
 
 ```text
 paper/
-  main.tex, supplementary.tex, references.bib   naskah IEEEtran (Bahasa Indonesia)
-  main.pdf, supplementary.pdf, main_final.pdf   hasil kompilasi
-  figures/                                      8 gambar PDF vektor + pratinjau PNG (hitam-putih)
-  tables/                                       13 tabel LaTeX hasil generate otomatis
-src/                                            model graf, algoritma, eksperimen, statistik
-tests/                                          332 uji pytest
+  main.tex, supplementary.tex, references.bib   IEEEtran manuscript (Indonesian)
+  main.pdf, supplementary.pdf, main_final.pdf   compiled PDFs
+  figures/                                      8 vector PDF figures + PNG previews, black and white
+  tables/                                       13 generated LaTeX tables
+src/                                            graph model, algorithms, experiments, statistics
+tests/                                          332 pytest tests
 data/
-  instances_metadata.csv                        metadata 690 instans
-  external/StudentSubjectUnique.csv             data pendaftaran nyata (CC BY 4.0, SHA-256 dipin)
+  instances_metadata.csv                        metadata for 690 instances
+  external/StudentSubjectUnique.csv             real registration data (CC BY 4.0, pinned SHA-256)
 results/
   raw_results.csv, statistics.json, optimality.*, graph_audit.*, ...
-  frozen/v1..v8/                                 snapshot hasil + FROZEN_MANIFEST.json (v8 kanonis)
-round2/..round7/                                audit tim sejawat & catatan penutupan rilis
-review/                                         tinjauan awal + ledger
-presentation/naskah_presentasi.md               naskah presentasi 12 slide + Q&A
+  frozen/v1..v8/                                 frozen snapshots with FROZEN_MANIFEST.json (v8 canonical)
+round2/..round7/                                peer-review audits and release Closure notes
+review/                                         initial review and ledger
+presentation/                                   slide script and interactive project panel
 run_all.py, pyproject.toml, requirements.txt
 ```
 
-Modul inti di `src/`: `graph_model.py`, `welsh_powell.py`, `dsatur.py`,
-`exact_coloring.py`, `graph_generator.py`, `enrollment_generator.py`,
-`real_dataset.py`, `graph_audit.py`, `illustrative_example.py`, `benchmark.py`,
-`optimality_study.py`, `real_case_study.py`, `analysis.py`,
-`bound_certification.py`, `relabel_robustness.py`, `relabel_certification.py`,
-`stat_supplement.py`, `tiebreak_interventions.py`, `headroom_decomposition.py`,
-`make_tables.py`, `plot_figures.py`, `visualization.py`, `freeze_results.py`,
-`verify_claims.py`.
+Core modules in src/: graph_model.py, welsh_powell.py, dsatur.py, exact_coloring.py,
+graph_generator.py, enrollment_generator.py, real_dataset.py, graph_audit.py,
+illustrative_example.py, benchmark.py, optimality_study.py, real_case_study.py, analysis.py,
+bound_certification.py, relabel_robustness.py, relabel_certification.py, stat_supplement.py,
+tiebreak_interventions.py, headroom_decomposition.py, make_tables.py, plot_figures.py,
+visualization.py, freeze_results.py, verify_claims.py.
 
-## Kebutuhan
+## Requirements
 
-- Python 3.11+ (diuji pada 3.13.15)
-- Pustaka pada `requirements.txt`
-- Untuk kompilasi naskah: distribusi TeX dengan `IEEEtran.cls`, `amsmath`,
-  `booktabs`, `algorithm`, `algpseudocode` (diuji dengan MiKTeX 25.12)
-- Poppler (`pdftoppm`, `pdftotext`) untuk pemeriksaan visual PDF
+- Python 3.11+ (tested on 3.13.15)
+- Packages in requirements.txt
+- For PDF builds: a TeX distribution with IEEEtran.cls, amsmath, booktabs, algorithm,
+  algpseudocode (tested with MiKTeX 25.12)
+- Poppler (pdftoppm, pdftotext) for visual PDF checks
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## Data pendaftaran nyata
+## Real registration data
 
-Eksperimen C memakai **Dataset for ETP** (P. C. Le, Zenodo, 2025,
-`doi:10.5281/zenodo.17129990`, CC BY 4.0). Unduh `StudentSubjectUnique.csv`
-ke `data/external/`:
+Experiment C uses the Dataset for ETP (P. C. Le, Zenodo, 2025, doi:10.5281/zenodo.17129990,
+CC BY 4.0). Download StudentSubjectUnique.csv into data/external/:
 
 ```bash
 curl -L -o data/external/StudentSubjectUnique.csv \
   https://zenodo.org/api/records/17129990/files/StudentSubjectUnique.csv/content
 ```
 
-Berkas diverifikasi terhadap SHA-256 yang dipin di `src/real_dataset.py`
-(`b1833dc0…`); pemuat menolak berkas yang berbeda. Berkas ini adalah matriks
-975 × 156 berisi 0/1 tanpa baris header — hanya kehadiran mahasiswa–mata kuliah,
-tanpa nama, nilai, atau atribut pribadi. Uji yang bergantung pada data ini
-dilewati otomatis bila berkas tidak ada.
+The file is verified against the SHA-256 pinned in src/real_dataset.py (b1833dc0...); the loader
+rejects a mismatched file. It is a headerless 975 x 156 binary matrix containing only
+student-course attendance, with no names, grades, or personal attributes. Tests depending on
+this file are skipped when it is absent.
 
-Kandidat lain ditolak dengan alasan yang dapat diverifikasi: arsip Cornell
-(arXiv:2409.04959) tidak menyatakan lisensi; arsip MUJ (Zenodo
-23093611/23093609) masih embargo; *Complete Examination Dataset* (Zenodo
-18324561) hanya memuat jadwal ujian yang sudah tersusun. Studi ini memakai
-satu instans nyata; batas validitas eksternalnya dinyatakan terbuka di naskah.
+Other candidates were rejected for verifiable reasons: the Cornell archive (arXiv:2409.04959)
+states no license; the MUJ archives (Zenodo 23093611/23093609) are under embargo; and the
+Complete Examination Dataset (Zenodo 18324561) contains already-constructed exam schedules.
+This study uses one real instance; the limit on external validity is stated in the manuscript.
 
-## Reproduksi
+## Reproduction
 
-Jalur **verifikasi** (hanya membaca; v1–v8 tidak diubah):
+Verification path (read-only; v1-v8 unchanged):
 
 ```bash
-python -m pytest -o addopts="" -q          # 332 uji; -o addopts="" menampilkan ringkasan
-python src/verify_claims.py --version v8  # 23 artefak, 117 klaim cocok
-python round7/audit.py                    # estimasi waktu, identitas, bukti, struktur
-python round7/bw_check.py                 # semua gambar hitam-putih
+python -m pytest -o addopts="" -q          # 332 tests; -o addopts="" shows the summary
+python src/verify_claims.py --version v8  # 23 artifacts, 117 claims match
+python round7/audit.py                    # runtime, identity, proof, structure audits
+python round7/bw_check.py                 # all figures black and white
 ```
 
-Jalur **pembangkitan** (menulis; hasil baru **jangan** menimpa v1–v8):
+Generation path (writes; new results must not overwrite v1-v8):
 
 ```bash
-python run_all.py                                 # alur lengkap: uji → eksperimen → tabel → gambar → verifikasi
-python src/make_tables.py --results results       # tabel LaTeX + key_numbers.json
-python src/plot_figures.py                        # 8 gambar hitam-putih
+python run_all.py                                 # full pipeline: tests -> experiments -> tables -> figures -> verification
+python src/make_tables.py --results results       # LaTeX tables + key_numbers.json
+python src/plot_figures.py                        # 8 black-and-white figures
 python src/visualization.py --results results --figures paper/figures
-python src/freeze_results.py --version v9         # v9 belum terpakai; v1–v8 kekal
+python src/freeze_results.py --version v9         # v9 unused; v1-v8 immutable
 ```
 
-Tahap tertentu:
+Individual stages:
 
 ```bash
 python -m ruff check src tests                    # lint
-python src/benchmark.py --repeats 7               # eksperimen penuh (~20–40 s)
-python src/graph_audit.py                         # audit struktur
-python src/optimality_study.py                    # celah optimalitas eksak
-python src/real_case_study.py                     # studi kasus nyata
-python src/bound_certification.py                 # ruang tersertifikasi
-python src/relabel_robustness.py                  # kepekaan penomoran (B)
-python src/relabel_certification.py               # sertifikasi × penomoran
-python src/stat_supplement.py                     # reduksi absolut/relatif + uji tanda
-python src/tiebreak_interventions.py              # lima intervensi pemecah seri
-python src/headroom_decomposition.py              # dekomposisi ruang tersertifikasi
+python src/benchmark.py --repeats 7               # full experiment (~20-40 s)
+python src/graph_audit.py                         # structure audit
+python src/optimality_study.py                    # exact optimality gaps
+python src/real_case_study.py                     # real case study
+python src/bound_certification.py                 # certified search space
+python src/relabel_robustness.py                  # relabeling sensitivity (B)
+python src/relabel_certification.py               # certification x relabeling
+python src/stat_supplement.py                     # absolute/relative reduction + sign tests
+python src/tiebreak_interventions.py              # five tie-break interventions
+python src/headroom_decomposition.py              # certified-headroom decomposition
 ```
 
-> **Catatan waktu.** Waktu tidak dapat direproduksi persis. Menjalankan ulang
-> benchmark akan mengubah angka milidetik; `verify_claims.py` memeriksa naskah
-> terhadap `results/frozen/v8/`, bukan pengukuran baru, dan menandai setiap
-> ketidakcocokan. Bekukan snapshot baru (v9) alih-alih menimpa yang lama.
+Note on timing. Absolute runtimes are not exactly reproducible. Rerunning the benchmark changes
+millisecond-level numbers; verify_claims.py checks the manuscript against results/frozen/v8/, not
+against a new measurement, and reports any mismatch. Freeze a new snapshot (v9) instead of
+overwriting an old one. Actual commands, exit codes, and outputs are in round7/COMMAND_LOG.md and
+round7/REPRODUCE.md.
 
-Rincian perintah, exit code, dan keluaran aktual ada di
-[`round7/COMMAND_LOG.md`](round7/COMMAND_LOG.md) dan
-[`round7/REPRODUCE.md`](round7/REPRODUCE.md).
+## Building the manuscript
 
-## Kompilasi naskah
-
-Dari direktori `paper/` (urutan `pdflatex` — `latexmk` memerlukan Perl):
+From the paper/ directory (pdflatex sequence; latexmk requires Perl):
 
 ```bash
 cd paper
@@ -261,77 +222,41 @@ pdflatex -interaction=nonstopmode supplementary.tex
 pdflatex -interaction=nonstopmode supplementary.tex
 ```
 
-Hasil: `main.pdf` (11 halaman) dan `supplementary.pdf` (7 halaman). Panduan
-JISEBI tidak menetapkan batas halaman keras, hanya kisaran 3000–6000 kata;
-naskah tidak memakai trik font/margin untuk memaksa 8 halaman.
+Output: main.pdf (11 pages) and supplementary.pdf (7 pages). The JISEBI guidelines impose no
+hard page limit, only a typical range of 3000-6000 words; the manuscript uses no font or margin
+tricks to force eight pages.
 
-## Rancangan eksperimen
+## Experimental design
 
-- **Eksperimen A — graf acak.** Erdős–Rényi $G(n,p)$,
-  $|V|\in\{20,40,60,80,100\}$, $p\in\{0{,}1,0{,}3,0{,}5,0{,}7\}$, 30 ulangan
-  per sel = 600 instans. Benih PCG64 diturunkan deterministik dari $(|V|,p,u)$.
-- **Eksperimen B — simulasi pendaftaran.** Tabel pendaftaran disimulasikan
-  (bobot Dirichlet, jendela semester, beban studi acak), lalu graf diturunkan
-  dari pendaftaran bersama. 3 skenario × 30 benih = 90 instans; seluruhnya sintetis.
-- **Eksperimen C — graf nyata.** Satu graf teranonimisasi (156 mata kuliah,
-  975 mahasiswa, 1.029 sisi), dilaporkan deskriptif, bukan uji hipotesis.
-- **Ruang tersertifikasi.** $h_f=(k_{\mathrm{WP}}-L)/k_{\mathrm{WP}}$ dengan
-  $L$ batas bawah klika; $h=100\,h_f$. Karena $L\le\chi(G)\le k_H$, nilai $h$
-  adalah batas atas perbaikan yang masih mungkin; $h=0$ membuktikan
-  Welsh–Powell optimal. Terdefinisi pada 691 instans, termasuk 242 yang
-  $\chi(G)$-nya tidak terbukti.
-- **Kepekaan penomoran.** 20 permutasi label per graf; graf dibangun ulang,
-  kedua heuristik dijalankan. Satuan analisis tetap graf, bukan penomoran.
-- **Audit struktur.** Kepadatan, derajat, komponen, koefisien klaster, dan
-  batas bawah klika. Graf Erdős–Rényi klaster ≈ $p$ (0,397); graf pendaftaran
-  jauh lebih tinggi (0,776 sintetis, 0,649 nyata).
-- **Verifikasi eksak.** Pencarian *branch-and-bound* berurut DSATUR, batas
-  60 detik / 2.000.000 simpul. Dari 450 instans yang dicoba, 448 terbukti
-  (99,6%), 2 tidak terbukti (batas bawah 23, batas atas 24) — bukan optimum.
-- **Protokol waktu.** `time.perf_counter`, tujuh pengulangan per algoritma
-  per instans, ringkasan median, urutan Welsh–Powell lalu DSATUR tanpa
-  pemanasan eksplisit, pembangkitan graf diukur terpisah.
-- **Analisis statistik.** Rancangan berpasangan; dua luaran dipakai sebagai
-  uji primer (jumlah warna dan waktu) dan dilaporkan terpisah. Wilcoxon
-  dua sisi dengan `zero_method="wilcox"` (seri dibuang), $\alpha=0{,}05$,
-  selang bootstrap persentil 95% (10.000 resampel, benih 20240517).
-  Tiga keluarga koreksi Holm: A-kepadatan ($m=4$), A-ukuran ($m=5$),
-  B-tanda ($m=2$). Subkelompok dengan sedikit pasangan tak-nol memakai uji
-  tanda eksak; hasil non-signifikan **bukan** klaim ekuivalensi. Rincian di
-  [`round7/STATISTICAL_PLAN.md`](round7/STATISTICAL_PLAN.md).
+- Experiment A, random graphs: Erdos-Renyi G(n,p), |V| in {20,40,60,80,100}, p in {0.1,0.3,0.5,0.7}, 30 repeats per cell = 600 instances. The PCG64 seed is derived deterministically from (|V|, p, repeat).
+- Experiment B, simulated registration: registration tables are simulated with Dirichlet weights, semester windows, and random course loads, then converted to conflict graphs. Three scenarios x 30 seeds = 90 instances, all synthetic.
+- Experiment C, real graph: one anonymized instance (156 courses, 975 students, 1029 edges), reported descriptively rather than as a hypothesis test.
+- Certified headroom: h_f = (k_WP - L)/k_WP with L the clique lower bound; h = 100 h_f. Since L <= chi(G) <= k_H, h is an upper bound on possible improvement; h = 0 proves Welsh–Powell optimal. Defined on 691 instances, including 242 whose chi(G) is not proven.
+- Relabeling sensitivity: 20 label permutations per graph; graphs are rebuilt and both heuristics rerun. The unit of analysis remains the graph, not the permutation.
+- Structure audit: density, degree, components, clustering coefficient, and clique lower bound. Erdos-Renyi graphs cluster near p (0.397); registration graphs cluster much higher (0.776 synthetic, 0.649 real).
+- Exact verification: DSATUR-ordered branch-and-bound with a 60-second / 2,000,000-node cap. Of 450 attempted instances, 448 are proven (99.6%) and 2 remain unresolved (lower bound 23, upper bound 24), which is not a claim of optimality.
+- Timing protocol: time.perf_counter, seven repeats per algorithm per instance, median summary, Welsh–Powell then DSATUR order with no explicit warm-up; graph generation is timed separately.
+- Statistical analysis: paired design; two outcomes are treated as primary (color count and time) and reported separately. Two-sided Wilcoxon with zero_method="wilcox" (ties discarded), alpha=0.05, 95% percentile bootstrap intervals (10,000 resamples, seed 20240517). Three Holm families: A-density (m=4), A-size (m=5), B-sign (m=2). Subgroups with few non-tied pairs use exact sign tests; non-significant results are not equivalence claims. Details are in round7/STATISTICAL_PLAN.md.
 
-## Integritas dan batasan
+## Integrity and limitations
 
-- Tidak ada angka dikarang: tabel dan gambar dihasilkan dari `results/`,
-  dan `src/verify_claims.py` memeriksa setiap angka naskah terhadap `results/frozen/v8/`.
-- Tidak ada rujukan dikarang: metadata 20 entri `references.bib` diverifikasi
-  melalui Crossref (kecuali Erdős–Rényi 1960 tanpa DOI; dataset Zenodo
-  memiliki DOI terdaftar).
-- Kedua algoritma adalah heuristik. Celah optimalitas hanya dilaporkan untuk
-  instans yang $\chi(G)$-nya terbukti; untuk lainnya berlaku
-  $\omega(G)\le\chi(G)\le\min(k_{\mathrm{WP}},k_{\mathrm{DS}})$.
-- Model hanya memuat kendala konflik mata kuliah. Ketersediaan dosen,
-  kapasitas ruang, durasi, dan preferensi waktu tidak dimodelkan.
-- Bukti nyata terbatas pada satu institusi dan satu potret pendaftaran ujian;
-  generalisasi memerlukan data konflik dari institusi lain.
-- Waktu absolut dan rasio bergantung pada mesin uji (Windows 11 ARM64,
-  Qualcomm Snapdragon, 8 inti logis), bahasa, dan implementasi. Yang lebih
-  dapat digeneralisasi adalah pola pertumbuhan asimtotik, bukan milidetik.
-- Status rilis saat ini **HOLD_EVIDENCE**: satu-satunya blocker adalah G10,
-  audit independen. Rencana eksperimen lanjutan (pengukuran waktu
-  terkounterbalance, |V| hingga 2000, dataset Toronto/Carter, algoritma RLF,
-  portofolio adaptif, DOI publik) tercatat OPEN di
-  [`round7/CHANGELOG.md`](round7/CHANGELOG.md) dan memerlukan keputusan penulis.
+- No fabricated numbers: tables and figures are generated from results/, and src/verify_claims.py checks every manuscript number against results/frozen/v8/.
+- No fabricated references: the 20 entries in references.bib were verified through Crossref, except Erdos-Renyi 1960 without a DOI; the Zenodo dataset has a registered DOI.
+- Both algorithms are heuristics. Optimality gaps are reported only for instances with a proven chi(G); for the rest, omega(G) <= chi(G) <= min(k_WP, k_DS).
+- The model includes only course-conflict constraints. Instructor availability, room capacity, duration, and time preferences are not modeled.
+- Real evidence is limited to one institution and one registration snapshot; generalization requires conflict data from other institutions.
+- Absolute times and ratios depend on the test machine (Windows 11 ARM64, Qualcomm Snapdragon, 8 logical cores), language, and implementation. The asymptotic growth pattern, not milliseconds, is the generalizable result.
+- Current release status is HOLD_EVIDENCE: the only blocker is G10, independent audit. Further experiment plans (counterbalanced timing, |V| up to 2000, Toronto/Carter datasets, the RLF algorithm, an adaptive portfolio, and a public DOI) are recorded as OPEN in round7/CHANGELOG.md and require an author decision.
 
-## Metadata penulis
+## Author metadata
 
-Blok `\author` di `paper/main.tex` memuat metadata penulis tunggal:
+The \author block in paper/main.tex lists a single author:
 
-- **Nama:** Muhammad Akbar Yurizal Saputra
-- **Program studi:** Teknik Informatika
-- **Fakultas:** Fakultas Matematika dan IPA
-- **Institusi:** Universitas Negeri Semarang
-- **Lokasi:** Semarang, Indonesia
-- **Surel:** akbaryurizal@students.unnes.ac.id
+- Name: Muhammad Akbar Yurizal Saputra
+- Study program: Teknik Informatika
+- Faculty: Fakultas Matematika dan IPA
+- Institution: Universitas Negeri Semarang
+- Location: Semarang, Indonesia
+- Email: akbaryurizal@students.unnes.ac.id
 
-Tidak ada nomor keanggotaan IEEE, ORCID, atau afiliasi tambahan.
+No IEEE membership number, ORCID, or additional affiliation is listed.
