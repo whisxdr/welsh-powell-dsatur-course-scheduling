@@ -3,9 +3,95 @@
 Implementasi, eksperimen, data, dan naskah IEEE untuk perbandingan berpasangan dua
 heuristik pewarnaan graf pada penjadwalan mata kuliah. Naskah berbahasa Indonesia.
 
-**Peta proyek interaktif:** [`presentation/project_panel.html`](presentation/project_panel.html)
-— buka langsung di browser (hero, alur kerja, hasil utama, dan cara menjalankan; navigasi
-tab pakai klik atau panah keyboard). Seluruhnya hitam-putih, tanpa dependensi eksternal.
+> # 🔬 Welsh–Powell vs DSATUR · Penjadwalan Mata Kuliah
+>
+> **Proyek ini membandingkan dua heuristik pewarnaan graf pada masalah yang sama**: menjadwalkan
+> mata kuliah agar tidak bentrok. Welsh–Powell mengurutkan simpul berdasarkan derajat; DSATUR
+> memilih simpul berdasarkan saturasi warna di sekitarnya. Keduanya dijalankan **berpasangan**
+> pada graf yang identik, lalu dibuktikan secara eksak bila memungkinkan.
+>
+> | 📊 Benchmark | ✅ χ terbukti | 🧪 Uji otomatis | 🏁 Rilis |
+> |---|---|---|---|
+> | **690** graf (600 acak + 90 pendaftaran + 1 nyata) | **448** dari 450 yang dicoba | **332** lulus, **117** klaim terverifikasi | **HOLD** — G0–G9 lolos, G10 butuh audit independen |
+
+Klik untuk menjelajah (bagian dapat dibuka-tutup langsung di halaman GitHub ini):
+
+<details>
+<summary><b>🧭 Gambaran — apa yang dipelajari dan mengapa</b></summary>
+
+Pertanyaan utamanya bukan hanya "siapa yang memakai lebih sedikit warna", tetapi **di mana**
+keunggulan itu benar-benar ada dan dapat dibuktikan. Setiap instans dijalankan dua kali pada
+graf yang sama, tujuh ulangan, diringkas dengan median. Untuk 450 instans, pencarian
+*branch-and-bound* DSATUR dijalankan untuk membuktikan bilangan kromatik $\chi(G)$; 448 berhasil.
+
+| Fakta | Angka |
+|---|---|
+| Rata-rata warna WP / DSATUR | 11,89 / 11,10 |
+| Reduksi rata-rata | 7,17% |
+| Menang / seri / kalah (DSATUR) | 390 / 285 / 15 |
+| Rasio median waktu DSATUR : WP | 3,09 (median dari median per instans) |
+| Celah optimalitas WP / DSATUR | 15,73% / 7,06% |
+| Graf nyata (156 mata kuliah, 975 mahasiswa) | $\chi(G)=13$ terbukti; kedua heuristik optimal |
+
+Temuan bersifat **bersyarat**: keunggulan DSATUR menyusut dari 11,14% ($p=0{,}1$) menjadi
+5,49% ($p=0{,}7$), dan pada graf pendaftaran ruang tersertifikasi hampir nol (0,80%).
+Hasil non-signifikan **tidak** dibaca sebagai bukti kesetaraan. Lihat
+[`round7/RELEASE_GATES.md`](round7/RELEASE_GATES.md).
+
+</details>
+
+<details>
+<summary><b>⚙️ Alur kerja — dari pembangkitan graf sampai naskah</b></summary>
+
+```mermaid
+flowchart LR
+  A["Bangkitkan graf<br/>A: G(n,p) 600 · B: pendaftaran 90 · C: nyata 1"] --> B["Jalankan berpasangan<br/>WP lalu DSATUR · 7 ulangan · median"]
+  B --> C["Buktikan χ(G)<br/>branch-and-bound · 448/450"]
+  C --> D["Analisis berpasangan<br/>Wilcoxon · uji tanda · bootstrap · 3 keluarga Holm"]
+  D --> E["Artefak<br/>8 gambar hitam-putih · 13 tabel · PDF 11 + 7 halaman"]
+  E --> F["Verifikasi klaim<br/>verify_claims.py v8 · 117 angka"]
+```
+
+Snapshot hasil dibekukan di [`results/frozen/v8/`](results/frozen/v8/) dan tidak pernah
+ditimpa; `verify_claims.py` memeriksa setiap angka naskah terhadap snapshot itu.
+
+</details>
+
+<details>
+<summary><b>📈 Hasil utama — tabel ringkas</b></summary>
+
+| Besaran | Nilai |
+|---|---|
+| Rata-rata warna Welsh–Powell / DSATUR | 11,89 / 11,10 |
+| Reduksi rata-rata $R_k$ | 7,17% |
+| Uji Wilcoxon jumlah warna | $p = 4{,}2\times10^{-66}$, $r = -0{,}95$ |
+| Rasio median waktu DSATUR : WP | 3,09 |
+| Celah optimalitas rata-rata (448 instans) | WP 15,73%, DSATUR 7,06% |
+| Ruang tersertifikasi A / B | 33,95% / 0,80% |
+| Pensertifikatan di bawah penomoran acak (B) | 86,7% → 57,2% |
+
+Versi visual penuh (hero, tab, grafik garis, alur diagram) ada di
+[`presentation/project_panel.html`](presentation/project_panel.html) dan
+[GitHub Pages](https://whisxdr.github.io/welsh-powell-dsatur-course-scheduling/presentation/project_panel.html).
+
+</details>
+
+<details>
+<summary><b>▶️ Cara menjalankan</b></summary>
+
+```bash
+python -m pip install -r requirements.txt
+python -m pytest -o addopts="" -q           # 332 uji
+python src/verify_claims.py --version v8   # 117 klaim cocok
+python round7/audit.py                     # audit waktu, identitas, bukti, struktur
+python round7/bw_check.py                  # semua gambar hitam-putih
+```
+
+Untuk menghasilkan ulang artefak, gunakan versi **v9** (v1–v8 kekal). Rincian di
+[`round7/REPRODUCE.md`](round7/REPRODUCE.md) dan
+[`round7/COMMAND_LOG.md`](round7/COMMAND_LOG.md).
+
+</details>
 
 ## Ringkasan
 
